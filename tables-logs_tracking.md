@@ -1,6 +1,6 @@
 # `logs_tracking` table
 
-Description of table [`logs_tracking`](./tables/logs_tracking.sql) which is used to adjust what is logged and what not.
+Description of table [`logs_tracking`](../blob/master/tables/logs_tracking.sql) which is used to adjust what is logged and what not.
 
 You can adjust tracking for specific users, flags and/or modules by using blacklisted or whitelisted records.\
 Whitelisted row (`track` = "Y") precedes blacklisted (`track` = "N") row and you can use "%" as LIKE in SQL.
