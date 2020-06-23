@@ -1,6 +1,18 @@
 ## Table of content
-  - [`err`](./#err) package
-    - [`err.log_module`](./#err.log_module)
-    - [`err.log_action`](./#err.log_action)
-  - [`ctx`](./#ctx) package
+  - overview
+  - tables
+    - logs
+    - logs_tracking
+    - logs_lobs
+  - views
+    - logs_tree
+    - logs_check_modules
+  - packages
+    - [`err`](./#err)
+      - [`err.log_module`](./#err.log_module)
+      - [`err.log_action`](./#err.log_action)
+    - [`ctx`](./#ctx)
+  - install guide
+
+<br />
 
