@@ -1,6 +1,6 @@
 ## Table `logs`
 
-Description of main table [`logs`](../tables/logs.sql) with daily partitions based on `create_at` column.
+Description of main table [`logs`](../blob/master/tables/logs.sql) with daily partitions based on `create_at` column.
 
 | ID | Column name                    | Data type        | NN | PK | Comment |
 | -: | :----------------------------- | :--------------- | -- | -- | :------ |
