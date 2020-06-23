@@ -1,6 +1,6 @@
 # `logs_lobs` table
 
-Description of table [`logs_lobs`](../tables/logs_lobs.sql) which holds large objects.
+Description of table [`logs_lobs`](../blob/master/tables/logs_lobs.sql) which holds large objects.
 
 | ID | Column name                    | Data type        | NN | PK | Comment |
 | -: | :----------------------------- | :--------------- | -- | -- | :------ |
