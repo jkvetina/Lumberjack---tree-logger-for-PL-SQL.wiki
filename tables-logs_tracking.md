@@ -1,4 +1,4 @@
-## Table `logs_tracking`
+# `logs_tracking` table
 
 Description of table [`logs_tracking`](./tables/logs_tracking.sql) which is used to adjust what is logged and what not.
 
