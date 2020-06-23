@@ -1,4 +1,4 @@
-## Table `logs`
+# `logs` table
 
 Description of main table [`logs`](../blob/master/tables/logs.sql) with daily partitions based on `create_at` column.
 
