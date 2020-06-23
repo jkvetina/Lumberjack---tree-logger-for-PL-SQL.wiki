@@ -1,4 +1,4 @@
-## Table `logs_lobs`
+# `logs_lobs` table
 
 Description of table [`logs_lobs`](../tables/logs_lobs.sql) which holds large objects.
 
