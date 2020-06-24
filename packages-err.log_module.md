@@ -1,10 +1,10 @@
 ## `err.log_module`
 
-To access log tree you have to add [`err.log_module`](../packages/err.spec.sql#log_module) calls to beginning of your every procedure.
+To access log tree you have to add [`err.log_module`](../blob/master/packages/err.spec.sql#log_module) calls to beginning of your every procedure.
 You are supposed to call this procedure (or function) exactly once in each module.
-You can skip functions called in SQL queries to avoid too many rows in [`logs`](../tables/logs.md).
+You can skip functions called in SQL queries to avoid too many rows in [`logs`](./tables-logs).
 
-There is an aid view [`logs_check_modules`](../views/logs_check_modules.sql) which will help you to track missing occurrences.
+There is an aid view [`logs_check_modules`](./views-logs_check_modules) which will help you to track missing occurrences.
 
 <br />
 
