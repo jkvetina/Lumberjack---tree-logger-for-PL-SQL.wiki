@@ -1,6 +1,8 @@
 # `debug_log_lobs` table
 
-Description of table [`debug_log_lobs`](../blob/master/tables/debug_log_lobs.sql) which holds large objects.
+Source code: [`debug_log_lobs`](../blob/master/tables/debug_log_lobs.sql)
+
+Description of table which holds large objects related to existing `debug_log` record (via `parent_log` column).
 
 | ID | Column name                    | Data type        | NN | PK | Comment |
 | -: | :----------------------------- | :--------------- | -- | -- | :------ |
