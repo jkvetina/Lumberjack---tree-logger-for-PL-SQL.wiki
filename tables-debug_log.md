@@ -76,13 +76,13 @@ Every flag has its own `bug.log_*` modules.
 > Logging can be adjusted per flag, see [`debug_log_tracking`](./tables-debug_log_tracking) table.
 
 |  Flag | Used by     | Description |
-| ----: | :---------- | :---------- |
-|     M | [`bug.log_module`](./packages-bug.log_module) | Called at start of you every procedure |
-|     A | [`bug.log_action`](./packages-bug.log_action) | To distinguish different parts of longer modules |
-|     D | [`bug.log_debug`](./packages-bug.log_debug) | To store any debug info |
-|     I | [`bug.log_context`](./packages-bug.log_context)<br />[`bug.log_userenv`](./packages-bug.log_userenv)<br />[`bug.log_cgi`](./packages-bug.log_cgi) | To store various enviroment variables |
-|     R | [`bug.log_result`](./packages-bug.log_result) | To store your calculation results |
-|     W | [`bug.log_warning`](./packages-bug.log_warning) | To store warning with optional action_name |
-|     E | [`bug.log_error`](./packages-bug.log_error) | To store error with optional action_name |
+| :---: | :---------- | :---------- |
+|   `M` | [`bug.log_module`](./packages-bug.log_module) | Called at start of you every procedure |
+|   `A` | [`bug.log_action`](./packages-bug.log_action) | To distinguish different parts of longer modules |
+|   `D` | [`bug.log_debug`](./packages-bug.log_debug) | To store any debug info |
+|   `I` | [`bug.log_context`](./packages-bug.log_context)<br />[`bug.log_userenv`](./packages-bug.log_userenv)<br />[`bug.log_cgi`](./packages-bug.log_cgi) | To store various enviroment variables |
+|   `R` | [`bug.log_result`](./packages-bug.log_result) | To store your calculation results |
+|   `W` | [`bug.log_warning`](./packages-bug.log_warning) | To store warning with optional action_name |
+|   `E` | [`bug.log_error`](./packages-bug.log_error) | To store error with optional action_name |
 
 <br />
