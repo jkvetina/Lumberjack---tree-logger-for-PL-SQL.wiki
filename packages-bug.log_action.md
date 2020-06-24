@@ -1,6 +1,8 @@
 # `bug.log_action`
 
-The [`bug.log_action`](../blob/master/packages/bug.spec.sql#log_action) call is especially useful in long procedures. You can think about it as an inner `bug.log_module`.\
+Source code: [`bug.log_action`](../blob/master/packages/bug.spec.sql#log_action)
+
+The function/procedure is especially useful in long modules. You can think about it as an inner `bug.log_module`.\
 It allows you to store passed `in_action` name in `debug_log.action_name` column with optional 8 arguments.
 
 All following `bug` calls will be linked to this action (`debug_log.log_parent`) instead of last `bug.log_module` call.
@@ -9,7 +11,7 @@ All following `bug` calls will be linked to this action (`debug_log.log_parent`)
 
 
 
-#### Source code (18 lines)
+#### Source code
 
 ```sql
 FUNCTION log_action (
