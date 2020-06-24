@@ -46,8 +46,8 @@ Description of table which holds large objects related to existing `debug_log` r
 #### `debug_log_lobs.clob_content`, `debug_log_lobs.blob_content`
 
 `debug_log_lobs.clob_content` can be populated via calls to overloaded
-[`err.attach_clob`](./packages-err.attach_clob) procedure with `CLOB` or `XMLTYPE` arguments and optional `debug_log_lobs.lob_name`.
+[`bug.attach_clob`](./packages-bug.attach_clob) procedure with `CLOB` or `XMLTYPE` arguments and optional `debug_log_lobs.lob_name`.
 
-For binary LOBs use `debug_log_lobs.blob_content` resp. [`err.attach_blob`](./packages-err.attach_blob) procedure.
+For binary LOBs use `debug_log_lobs.blob_content` resp. [`bug.attach_blob`](./packages-bug.attach_blob) procedure.
 
 <br />
