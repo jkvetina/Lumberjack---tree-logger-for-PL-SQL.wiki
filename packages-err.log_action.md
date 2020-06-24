@@ -1,6 +1,6 @@
 ## `err.log_action`
 
-The [`err.log_action`](../packages/err.spec.sql#log_action) calls are especially useful in long procedures.\
+The [`err.log_action`](../blob/master/packages/err.spec.sql#log_action) calls are especially useful in long procedures.\
 They allow you to store passed `in_action` name in `logs.action_name` column and also up to 8 arguments.
 
 All following `err` calls will be linked to this action (`logs.log_parent`) instead of last `err.log_module` call.
