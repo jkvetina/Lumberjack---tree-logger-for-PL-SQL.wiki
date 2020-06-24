@@ -8,7 +8,7 @@ Source code: [`debug_log_tree`](../blob/master/tables/debug_log_tree.sql)
 
 ### How to use it
 
-#### 1) run your code
+#### 1) run your code or get `log_id` from `debug_log` table
 
 ```sql
 BEGIN
