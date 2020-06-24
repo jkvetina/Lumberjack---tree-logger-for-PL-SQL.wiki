@@ -1,6 +1,8 @@
 # `bug.log_module`
 
-To access log tree you have to add [`bug.log_module`](../blob/master/packages/bug.spec.sql#log_module) calls to beginning of your every procedure.
+Source code: [`bug.log_module`](../blob/master/packages/bug.spec.sql#log_module)
+
+To make this whole project useful and see your logs as a tree you have to add `bug.log_module` calls to beginning of your every procedure.
 You are supposed to call this procedure (or function) exactly once in each module.
 You can skip functions called in SQL queries to avoid too many rows in [`debug_log`](./tables-debug_log).
 
@@ -10,7 +12,7 @@ There is an aid view [`debug_log_check_modules`](./views-debug_log_check_modules
 
 
 
-#### Source code (18 lines)
+#### Source code
 
 ```sql
 FUNCTION log_module (
