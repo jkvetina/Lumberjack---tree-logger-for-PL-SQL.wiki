@@ -23,9 +23,9 @@ BEGIN
     --
     rec.log_id          := log_id.NEXTVAL;
     rec.parent_log      := NVL(in_log_id, recent_log_id);
+    rec.blob_content    := in_payload;
     rec.lob_name        := in_lob_name;
     rec.lob_length      := DBMS_LOB.GETLENGTH(rec.blob_content);
-    rec.blob_content    := in_payload;
     --
     INSERT INTO debug_log_lobs VALUES rec;
 END;
