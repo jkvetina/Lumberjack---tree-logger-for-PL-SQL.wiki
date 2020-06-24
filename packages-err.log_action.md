@@ -1,4 +1,4 @@
-## `err.log_action`
+# `err.log_action`
 
 The [`err.log_action`](../blob/master/packages/err.spec.sql#log_action) calls are especially useful in long procedures.\
 They allow you to store passed `in_action` name in `logs.action_name` column and also up to 8 arguments.
