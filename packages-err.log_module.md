@@ -1,4 +1,4 @@
-## `err.log_module`
+# `err.log_module`
 
 To access log tree you have to add [`err.log_module`](../blob/master/packages/err.spec.sql#log_module) calls to beginning of your every procedure.
 You are supposed to call this procedure (or function) exactly once in each module.
