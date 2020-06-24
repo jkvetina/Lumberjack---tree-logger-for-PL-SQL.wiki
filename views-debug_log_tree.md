@@ -17,7 +17,7 @@ END;
 /
 ```
 
-#### 2) assign latest (or any desired) `log_id` via `bug.set_tree_id`
+#### 2) assign latest (or selected) `log_id` via `bug.set_tree_id`
 
 ```sql
 BEGIN
