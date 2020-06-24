@@ -31,8 +31,6 @@ BEGIN
 END;
 ```
 
-> This function also exists as a procedure which calles this function but without returning `log_id` value.
-
 <br />
 
 
