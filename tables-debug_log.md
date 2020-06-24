@@ -1,6 +1,8 @@
 # `debug_log` table
 
-Description of main table [`debug_log`](../blob/master/tables/debug_log.sql) with daily partitions based on `create_at` column.
+Source code: [`debug_log`](../blob/master/tables/debug_log.sql)
+
+Description of main table with daily partitions based on `create_at` column.
 
 | ID | Column name                    | Data type        | NN | PK | Comment |
 | -: | :----------------------------- | :--------------- | -- | -- | :------ |
