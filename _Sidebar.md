@@ -22,6 +22,7 @@
       - [`bug.attach_clob`](./packages-bug.attach_clob)
       - [`bug.attach_blob`](./packages-bug.attach_blob)
       - [`bug.update_timer`](./packages-bug.update_timer)
+      - [`bug.update_progress`](./packages-bug.update_progress)
     - [`ctx`](./packages-ctx)
   - Install guide
 
