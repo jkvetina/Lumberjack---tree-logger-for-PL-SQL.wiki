@@ -29,19 +29,37 @@ If you like my work, please consider donation.
 
 ### Basic functionality
 
-#### Log different kind of messages
-  - [`bug.log_module`](), [`bug.log_action`]()
-  - [`bug.log_debug`](), [`bug.log_result`]()
-  - [`bug.log_warning`](), [`bug.log_error`]()
+| Module name | Function | Procedure | Description |
+| :---------- | :------: | :-------: | :---------- |
+| [`bug.log_module`]()   | Y | Y | Used at start of your every module |
+| [`bug.log_action`]()   | Y | Y | Used in longer modules or to highlight something in log |
+| [`bug.log_debug`]()    | Y | Y | Used for any debug info |
+| [`bug.log_result`]()   | Y | Y | Used to store results of your calculations |
+| [`bug.log_warning`]()  | Y | Y | Used to log warning messages with callstacks attached |
+| [`bug.log_error`]()    | Y | Y | User to store errors with callstacks attached |
 
-#### Log environment variables
-  - [`bug.log_context`](), [`bug.log_userenv`](), [`bug.log_cgi`]()
+<br />
 
-#### Track time for current module/action or selected log record
-  - [`bug.update_timer`]()
 
-#### Track long operations with single call
-  - [`bug.update_progress`]()
+
+### Logging environment variables
+
+| Module name | Function | Procedure | Description |
+| :---------- | :------: | :-------: | :---------- |
+| [`bug.log_context`]()   | Y | Y | Logging `SYS_CONTEXT` values with `LIKE` filter |
+| [`bug.log_userenv`]()   | Y | Y | Logging `USERENV` values with `LIKE` filter |
+| [`bug.log_cgi`]()       | Y | Y | Logging `CGI_ENV` browser values with `LIKE` filter |
+
+<br />
+
+
+
+### Tracking time and progress of long operations
+
+| Module name | Function | Procedure | Description |
+| :---------- | :------: | :-------: | :---------- |
+| [`bug.update_timer`]()    |  | Y | Track time for current module/action or selected log record |
+| [`bug.update_progress`]() |  | Y | Track long operations progress with single call |
 
 <br />
 
