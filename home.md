@@ -11,23 +11,47 @@ If you like my work, please consider donation.
 
 
 
-### Overview
+### Describe objects
+- [tables]() overview
+  - [`debug_log`]()
+  - [`debug_log_lobs`]()
+  - [`debug_log_tracking`]()
+- [views]() overview
+  - [`debug_log_tree`]()
+  - [`debug_log_check_modules`]()
+- [packages]() overview
+  - [`bug`]() overview
+  - [`ctx`]() overview
 
-- log different kind of messages
-  - [`debug_log`]() table, flags...
+<br />
+
+
+
+### Basic functionality
+
+#### Log different kind of messages
   - [`bug.log_module`](), [`bug.log_action`]()
   - [`bug.log_debug`](), [`bug.log_result`]()
   - [`bug.log_warning`](), [`bug.log_error`]()
-- log environment variables
+
+#### Log environment variables
   - [`bug.log_context`](), [`bug.log_userenv`](), [`bug.log_cgi`]()
-- simple time tracker for selected operations
+
+#### Track time for current module/action or selected log record
   - [`bug.update_timer`]()
-- track longops with single call
+
+#### Track long operations with single call
   - [`bug.update_progress`]()
+
+<br />
+
+
+
+<!--
 - raise application errors thru single point
   - [`bug.raise_error`]()
 - log large objects
   - [`bug.attach_clob`](), [`bug.attach_blob`]()
 - DML error support with bind variables
 - supports app contexts, APEX...
-
+-->
