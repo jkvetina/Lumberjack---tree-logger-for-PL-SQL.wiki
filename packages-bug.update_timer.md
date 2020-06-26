@@ -75,3 +75,23 @@ END;
 
 <br />
 
+
+
+#### Track time for specific log record
+
+```sql
+PROCEDURE your_procedure AS
+    log_id debug_log.log_id%TYPE;
+BEGIN
+    bug.log_module();
+
+    -- your code
+    log_id := bug.log_debug('STARTING_SOMETHING_LONG');  -- any log_* function
+    NULL;
+
+    -- update debug_log.timer for specific log_id
+    bug.update_timer(log_id);
+END;
+```
+
+<br />
