@@ -12,9 +12,32 @@ If you pass `0` or `NULL` as `in_progress` it starts new tracking. You will see 
 
 
 #### Signature <!-- SIGNATURE -->
+
+```sql
+    PROCEDURE update_progress (
+        in_progress         NUMBER := NULL  -- in percent (0-1)
+    );
+```
 <!-- END -->
 
 <details><summary>Show code</summary><p><!-- SOURCE_CODE -->
+
+```sql
+    PROCEDURE update_progress (
+        in_progress         NUMBER := NULL
+    ) AS
+        PRAGMA AUTONOMOUS_TRANSACTION;
+        --
+        slno                BINARY_INTEGER;
+        rec                 debug_log%ROWTYPE;
+    BEGIN
+        bug.get_caller_info (   -- basically who called this
+            out_module_name     => rec.module_name,
+            out_module_line     => rec.module_line,
+            out_module_depth    => rec.module_depth,
+            out_parent_id       => rec.log_parent
+        );
+```
 <!-- END -->
 </p></details>
 <br />
