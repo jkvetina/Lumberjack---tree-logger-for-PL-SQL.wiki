@@ -12,16 +12,16 @@ If you like my work, please consider donation.
 
 
 ### Describe objects
-- [tables](../tables) overview
-  - [`debug_log`](../tables-debug_log)
-  - [`debug_log_lobs`](../tables-debug_log_lobs)
-  - [`debug_log_tracking`](../tables-debug_log_tracking)
-- [views](../views) overview
-  - [`debug_log_tree`](../views-debug_log_tree)
-  - [`debug_log_check_modules`](../views-debug_log_check_modules)
-- [packages](../packages) overview
-  - [`bug`](../packages-bug) overview
-  - [`ctx`](../packages-ctx) overview
+- [tables](./tables) overview
+  - [`debug_log`](./tables-debug_log)
+  - [`debug_log_lobs`](./tables-debug_log_lobs)
+  - [`debug_log_tracking`](./tables-debug_log_tracking)
+- [views](./views) overview
+  - [`debug_log_tree`](./views-debug_log_tree)
+  - [`debug_log_check_modules`](./views-debug_log_check_modules)
+- [packages](./packages) overview
+  - [`bug`](./packages-bug) overview
+  - [`ctx`](./packages-ctx) overview
 
 <br />
 
@@ -31,12 +31,12 @@ If you like my work, please consider donation.
 
 | Module name | Function | Procedure | Description |
 | :---------- | :------: | :-------: | :---------- |
-| [`bug.log_module`](../packages-bug.log_module)   | Y | Y | Used at start of your every module |
-| [`bug.log_action`](../packages-bug.log_action)   | Y | Y | Used in longer modules or to highlight something in log |
-| [`bug.log_debug`](../packages-bug.log_debug)     | Y | Y | Used for any debug info |
-| [`bug.log_result`](../packages-bug.log_result)   | Y | Y | Used to store results of your calculations |
-| [`bug.log_warning`](../packages-bug.log_warning) | Y | Y | Used to log warning messages with callstacks attached |
-| [`bug.log_error`](../packages-bug.log_error)     | Y | Y | User to store errors with callstacks attached |
+| [`bug.log_module`](./packages-bug.log_module)   | Y | Y | Used at start of your every module |
+| [`bug.log_action`](./packages-bug.log_action)   | Y | Y | Used in longer modules or to highlight something in log |
+| [`bug.log_debug`](./packages-bug.log_debug)     | Y | Y | Used for any debug info |
+| [`bug.log_result`](./packages-bug.log_result)   | Y | Y | Used to store results of your calculations |
+| [`bug.log_warning`](./packages-bug.log_warning) | Y | Y | Used to log warning messages with callstacks attached |
+| [`bug.log_error`](./packages-bug.log_error)     | Y | Y | User to store errors with callstacks attached |
 
 <br />
 
@@ -46,8 +46,8 @@ If you like my work, please consider donation.
 
 | Module name | Function | Procedure | Description |
 | :---------- | :------: | :-------: | :---------- |
-| [`bug.update_timer`](../packages-bug.update_timer)       |  | Y | Track time for current module/action or selected log record |
-| [`bug.update_progress`](../packages-bug.update_progress) |  | Y | Track long operations progress with single call |
+| [`bug.update_timer`](./packages-bug.update_timer)       |  | Y | Track time for current module/action or selected log record |
+| [`bug.update_progress`](./packages-bug.update_progress) |  | Y | Track long operations progress with single call |
 
 <br />
 
@@ -57,9 +57,9 @@ If you like my work, please consider donation.
 
 | Module name | Function | Procedure | Description |
 | :---------- | :------: | :-------: | :---------- |
-| [`bug.log_context`](../packages-bug.log_context) | Y | Y | Logging `SYS_CONTEXT` values with `LIKE` filter |
-| [`bug.log_userenv`](../packages-bug.log_userenv) | Y | Y | Logging `USERENV` values with `LIKE` filter |
-| [`bug.log_cgi`](../packages-bug.log_cgi)         | Y | Y | Logging `CGI_ENV` browser values with `LIKE` filter |
+| [`bug.log_context`](./packages-bug.log_context) | Y | Y | Logging `SYS_CONTEXT` values with `LIKE` filter |
+| [`bug.log_userenv`](./packages-bug.log_userenv) | Y | Y | Logging `USERENV` values with `LIKE` filter |
+| [`bug.log_cgi`](./packages-bug.log_cgi)         | Y | Y | Logging `CGI_ENV` browser values with `LIKE` filter |
 
 <br />
 
@@ -69,8 +69,8 @@ If you like my work, please consider donation.
 
 | Module name | Function | Procedure | Description |
 | :---------- | :------: | :-------: | :---------- |
-| [`bug.attach_clob`](../packages-bug.attach_clob) |  | Y | Attach `CLOB` or `XMLTYPE` payload to previous log record |
-| [`bug.attach_blob`](../packages-bug.attach_blob) |  | Y | Attach `BLOB` payload to previous log record |
+| [`bug.attach_clob`](./packages-bug.attach_clob) |  | Y | Attach `CLOB` or `XMLTYPE` payload to previous log record |
+| [`bug.attach_blob`](./packages-bug.attach_blob) |  | Y | Attach `BLOB` payload to previous log record |
 
 <br />
 
