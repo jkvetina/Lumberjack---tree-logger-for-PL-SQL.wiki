@@ -1,6 +1,6 @@
 # `bug`
 
-Source code: [`bug`](./blob/master/packages/bug.spec.sql)
+Source code: [`bug`](../blob/master/packages/bug.spec.sql)
 
 <br />
 
