@@ -4,14 +4,8 @@ Source code: [`debug_log_lobs`](../blob/master/tables/debug_log_lobs.sql)
 
 Description of table which holds large objects related to existing `debug_log` record (via `parent_log` column).
 
-| ID | Column name                    | Data type        | NN | PK | Comment |
-| -: | :----------------------------- | :--------------- | -- | -- | :------ |
-|  1 | `log_id`                       | NUMBER           | Y | Y | ID to have multiple LOBs attached to single row in LOGS |
-|  2 | `parent_log`                   | NUMBER           | Y | N | Referenced log_id in LOBS table |
-|  3 | `lob_name`                     | VARCHAR2(255)    | N | N | Optional name of the object/file |
-|  4 | `lob_length`                   | NUMBER           | N | N | Length in bytes |
-|  5 | `blob_content`                 | BLOB             | N | N | BLOB |
-|  6 | `clob_content`                 | CLOB             | N | N | CLOB |
+<!-- TABLE -->
+<!-- END -->
 
 <br />
 
