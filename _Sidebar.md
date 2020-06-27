@@ -2,16 +2,16 @@
 
 [Overview](./)
 
-[Tables](./tables)
+#### Tables
 - [`debug_log`](./tables-debug_log)
 - [`debug_log_tracking`](./tables-debug_log_tracking)
 - [`debug_log_lobs`](./tables-debug_log_lobs)
 
-[Views](./views)
+#### Views
 - [`debug_log_tree`](./views-debug_log_tree)
 - [`debug_log_check_modules`](./views-debug_log_check_modules)
 
-[Packages](./packages)
+#### Packages
 - [`bug`](./packages-bug)
   - [`log_module`](./packages-bug.log_module)
   - [`log_action`](./packages-bug.log_action)
@@ -29,6 +29,8 @@
   - [`update_progress`](./packages-bug.update_progress)
 - [`ctx`](./packages-ctx)
 
-[Install guide](./install_guide)
+#### Guides
+- [Install guide](./guides-install)
+- [Uninstall guide](./guides-uninstall)
 
 <br />
