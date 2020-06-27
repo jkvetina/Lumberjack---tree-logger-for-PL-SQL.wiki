@@ -10,37 +10,11 @@ For this purposes you can call `bug.attach_blob` with binary payload and optiona
 
 
 
-#### Signature
+#### Signature <!-- SIGNATURE -->
+<!-- END -->
 
-```sql
-PROCEDURE attach_blob (
-    in_payload          BLOB,
-    in_lob_name         debug_log_lobs.lob_name%TYPE    := NULL,
-    in_log_id           debug_log_lobs.log_id%TYPE      := NULL
-);
-```
-
-<details><summary>Show code</summary><p>
-
-```sql
-PROCEDURE attach_blob (
-    in_payload          BLOB,
-    in_lob_name         debug_log_lobs.lob_name%TYPE    := NULL,
-    in_log_id           debug_log_lobs.log_id%TYPE      := NULL
-) AS
-    rec                 debug_log_lobs%ROWTYPE;
-BEGIN
-    bug.log_module(in_log_id, in_lob_name);
-    --
-    rec.log_id          := log_id.NEXTVAL;
-    rec.parent_log      := NVL(in_log_id, recent_log_id);
-    rec.blob_content    := in_payload;
-    rec.lob_name        := in_lob_name;
-    rec.lob_length      := DBMS_LOB.GETLENGTH(rec.blob_content);
-    --
-    INSERT INTO debug_log_lobs VALUES rec;
-END;
-```
+<details><summary>Show code</summary><p><!-- SOURCE_CODE -->
+<!-- END -->
 </p></details>
 <br />
 
