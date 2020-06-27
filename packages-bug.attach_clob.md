@@ -13,34 +13,34 @@ For this purposes you can call `bug.attach_clob` with `CLOB` or `XMLTYPE` payloa
 #### Signature <!-- SIGNATURE -->
 
 ```sql
-    PROCEDURE attach_clob (
-        in_payload          CLOB,
-        in_lob_name         debug_log_lobs.lob_name%TYPE    := NULL,
-        in_log_id           debug_log_lobs.log_id%TYPE      := NULL
-    );
+PROCEDURE attach_clob (
+    in_payload          CLOB,
+    in_lob_name         debug_log_lobs.lob_name%TYPE    := NULL,
+    in_log_id           debug_log_lobs.log_id%TYPE      := NULL
+);
 ```
 <!-- END -->
 
 <details><summary>Show code</summary><p><!-- SOURCE_CODE -->
 
 ```sql
-    PROCEDURE attach_clob (
-        in_payload          CLOB,
-        in_lob_name         debug_log_lobs.lob_name%TYPE    := NULL,
-        in_log_id           debug_log_lobs.log_id%TYPE      := NULL
-    ) AS
-        rec                 debug_log_lobs%ROWTYPE;
-    BEGIN
-        bug.log_module(in_log_id, in_lob_name);
-        --
-        rec.log_id          := log_id.NEXTVAL;
-        rec.parent_log      := NVL(in_log_id, recent_log_id);
-        rec.payload_clob    := in_payload;
-        rec.lob_name        := in_lob_name;
-        rec.lob_length      := DBMS_LOB.GETLENGTH(rec.payload_clob);
-        --
-        INSERT INTO debug_log_lobs VALUES rec;
-    END;
+PROCEDURE attach_clob (
+    in_payload          CLOB,
+    in_lob_name         debug_log_lobs.lob_name%TYPE    := NULL,
+    in_log_id           debug_log_lobs.log_id%TYPE      := NULL
+) AS
+    rec                 debug_log_lobs%ROWTYPE;
+BEGIN
+    bug.log_module(in_log_id, in_lob_name);
+    --
+    rec.log_id          := log_id.NEXTVAL;
+    rec.parent_log      := NVL(in_log_id, recent_log_id);
+    rec.payload_clob    := in_payload;
+    rec.lob_name        := in_lob_name;
+    rec.lob_length      := DBMS_LOB.GETLENGTH(rec.payload_clob);
+    --
+    INSERT INTO debug_log_lobs VALUES rec;
+END;
 ```
 <!-- END -->
 </p></details>
@@ -51,34 +51,34 @@ For this purposes you can call `bug.attach_clob` with `CLOB` or `XMLTYPE` payloa
 #### Signature for overloaded variant with `XMLTYPE` <!-- SIGNATURE 2 -->
 
 ```sql
-    PROCEDURE attach_clob (
-        in_payload          XMLTYPE,
-        in_lob_name         debug_log_lobs.lob_name%TYPE    := NULL,
-        in_log_id           debug_log_lobs.log_id%TYPE      := NULL
-    );
+PROCEDURE attach_clob (
+    in_payload          XMLTYPE,
+    in_lob_name         debug_log_lobs.lob_name%TYPE    := NULL,
+    in_log_id           debug_log_lobs.log_id%TYPE      := NULL
+);
 ```
 <!-- END -->
 
 <details><summary>Show code</summary><p><!-- SOURCE_CODE 2 -->
 
 ```sql
-    PROCEDURE attach_clob (
-        in_payload          XMLTYPE,
-        in_lob_name         debug_log_lobs.lob_name%TYPE    := NULL,
-        in_log_id           debug_log_lobs.log_id%TYPE      := NULL
-    ) AS
-        rec                 debug_log_lobs%ROWTYPE;
-    BEGIN
-        bug.log_module(in_log_id, in_lob_name);
-        --
-        rec.log_id          := log_id.NEXTVAL;
-        rec.parent_log      := NVL(in_log_id, recent_log_id);
-        rec.payload_clob    := in_payload.GETCLOBVAL();
-        rec.lob_name        := in_lob_name;
-        rec.lob_length      := DBMS_LOB.GETLENGTH(rec.payload_clob);
-        --
-        INSERT INTO debug_log_lobs VALUES rec;
-    END;
+PROCEDURE attach_clob (
+    in_payload          XMLTYPE,
+    in_lob_name         debug_log_lobs.lob_name%TYPE    := NULL,
+    in_log_id           debug_log_lobs.log_id%TYPE      := NULL
+) AS
+    rec                 debug_log_lobs%ROWTYPE;
+BEGIN
+    bug.log_module(in_log_id, in_lob_name);
+    --
+    rec.log_id          := log_id.NEXTVAL;
+    rec.parent_log      := NVL(in_log_id, recent_log_id);
+    rec.payload_clob    := in_payload.GETCLOBVAL();
+    rec.lob_name        := in_lob_name;
+    rec.lob_length      := DBMS_LOB.GETLENGTH(rec.payload_clob);
+    --
+    INSERT INTO debug_log_lobs VALUES rec;
+END;
 ```
 <!-- END -->
 </p></details>
