@@ -1,6 +1,7 @@
 # `bug.attach_blob`
 
-Source code: [`bug.attach_blob`](../blob/master/packages/bug.spec.sql#attach_blob)
+Repository spec: [`bug.attach_blob`](../blob/master/packages/bug.spec.sql#attach_blob),
+body: [`bug.attach_blob`](../blob/master/packages/bug.sql#attach_blob)
 
 If you want to investigate large objects you want be able to do that with 4000 chars limit on `debug_log.message` nor `debug_log.arguments`.
 For this purposes you can call `bug.attach_blob` with binary payload and optional name and it will be attached to your recent `debug_log.log_id`.
@@ -9,7 +10,17 @@ For this purposes you can call `bug.attach_blob` with binary payload and optiona
 
 
 
-#### Source code
+#### Signature
+
+```sql
+PROCEDURE attach_blob (
+    in_payload          BLOB,
+    in_lob_name         debug_log_lobs.lob_name%TYPE    := NULL,
+    in_log_id           debug_log_lobs.log_id%TYPE      := NULL
+);
+```
+
+<details><summary>Show code</summary><p>
 
 ```sql
 PROCEDURE attach_blob (
@@ -30,7 +41,7 @@ BEGIN
     INSERT INTO debug_log_lobs VALUES rec;
 END;
 ```
-
+</p></details>
 <br />
 
 
