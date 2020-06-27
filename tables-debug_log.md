@@ -5,6 +5,26 @@ Source code: [`debug_log`](../blob/master/tables/debug_log.sql)
 Description of main table with daily partitions based on `create_at` column.
 
 <!-- TABLE -->
+|  1 | LOG_ID                         | NUMBER           | Y | Y | Error ID generated from sequence LOG_ID |
+|  2 | LOG_PARENT                     | NUMBER           | N | N | Parent error to easily create tree; dont use FK to avoid deadlocks |
+|  3 | APP_ID                         | NUMBER(4)        | N | N | APEX Application ID |
+|  4 | PAGE_ID                        | NUMBER(6)        | N | N | APEX Application PAGE ID |
+|  5 | USER_ID                        | VARCHAR2(30)     | Y | N | User ID |
+|  6 | FLAG                           | CHAR(1)          | Y | N | Type of error listed in ERR package specification; FK missing for performance reasons |
+|  7 | ACTION_NAME                    | VARCHAR2(32)     | Y | N | Action name to distinguish position in module or warning and error names |
+|  8 | MODULE_NAME                    | VARCHAR2(64)     | Y | N | Module name (procedure or function name) |
+|  9 | MODULE_LINE                    | NUMBER(8)        | Y | N | Line in the module |
+| 10 | MODULE_DEPTH                   | NUMBER(4)        | Y | N | Depth of module in callstack |
+| 11 | ARGUMENTS                      | VARCHAR2(1000)   | N | N | Arguments passed to module |
+| 12 | MESSAGE                        | VARCHAR2(4000)   | N | N | Formatted call stack, error stack or query with DML error |
+| 13 | CONTEXTS                       | VARCHAR2(1000)   | N | N | Your APP contexts in time of creating log record |
+| 14 | SCHEDULER_NAME                 | VARCHAR2(30)     | N | N | Scheduler name when log was initiated from DBMS_SCHEDULER |
+| 15 | SCHEDULER_ID                   | NUMBER           | N | N | Scheduler ID to track down details |
+| 16 | SESSION_APEX                   | NUMBER           | N | N | APEX session ID |
+| 17 | SESSION_DB                     | NUMBER           | N | N | Database session ID |
+| 18 | SCN                            | NUMBER           | N | N | System change number |
+| 19 | TIMER                          | VARCHAR2(15)     | N | N | Timer for current row in seconds |
+| 20 | CREATED_AT                     | TIMESTAMP        | Y | N | Timestamp of creation |
 <!-- END -->
 
 <br />

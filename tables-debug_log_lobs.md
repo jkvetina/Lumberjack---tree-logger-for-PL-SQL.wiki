@@ -5,6 +5,12 @@ Source code: [`debug_log_lobs`](../blob/master/tables/debug_log_lobs.sql)
 Description of table which holds large objects related to existing `debug_log` record (via `parent_log` column).
 
 <!-- TABLE -->
+|  1 | LOG_ID                         | NUMBER           | Y | Y | ID to have multiple LOBs attached to single row in LOGS |
+|  2 | PARENT_LOG                     | NUMBER           | Y | N | Referenced log_id in LOBS table |
+|  3 | LOB_NAME                       | VARCHAR2(255)    | N | N | Optional name of the object/file |
+|  4 | LOB_LENGTH                     | NUMBER           | N | N | Length in bytes |
+|  5 | PAYLOAD_BLOB                   | BLOB             | N | N | BLOB payload |
+|  6 | PAYLOAD_CLOB                   | CLOB             | N | N | CLOB payload |
 <!-- END -->
 
 <br />
