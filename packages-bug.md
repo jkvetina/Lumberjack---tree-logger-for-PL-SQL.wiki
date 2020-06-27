@@ -1,6 +1,6 @@
 # `bug`
 
-Source code: [`bug`](../blob/master/packages/bug.spec.sql)
+Source code: [`bug`](./blob/master/packages/bug.spec.sql)
 
 <br />
 
@@ -10,12 +10,12 @@ Source code: [`bug`](../blob/master/packages/bug.spec.sql)
 
 | Module name | Function | Procedure | Description |
 | :---------- | :------: | :-------: | :---------- |
-| [`bug.log_module`](../packages-bug.log_module)   | Y | Y | Used at start of your every module |
-| [`bug.log_action`](../packages-bug.log_action)   | Y | Y | Used in longer modules or to highlight something in log |
-| [`bug.log_debug`](../packages-bug.log_debug)     | Y | Y | Used for any debug info |
-| [`bug.log_result`](../packages-bug.log_result)   | Y | Y | Used to store results of your calculations |
-| [`bug.log_warning`](../packages-bug.log_warning) | Y | Y | Used to log warning messages with callstacks attached |
-| [`bug.log_error`](../packages-bug.log_error)     | Y | Y | User to store errors with callstacks attached |
+| [`bug.log_module`](./packages-bug.log_module)   | Y | Y | Used at start of your every module |
+| [`bug.log_action`](./packages-bug.log_action)   | Y | Y | Used in longer modules or to highlight something in log |
+| [`bug.log_debug`](./packages-bug.log_debug)     | Y | Y | Used for any debug info |
+| [`bug.log_result`](./packages-bug.log_result)   | Y | Y | Used to store results of your calculations |
+| [`bug.log_warning`](./packages-bug.log_warning) | Y | Y | Used to log warning messages with callstacks attached |
+| [`bug.log_error`](./packages-bug.log_error)     | Y | Y | User to store errors with callstacks attached |
 
 <br />
 
@@ -25,8 +25,8 @@ Source code: [`bug`](../blob/master/packages/bug.spec.sql)
 
 | Module name | Function | Procedure | Description |
 | :---------- | :------: | :-------: | :---------- |
-| [`bug.update_timer`](../packages-bug.update_timer)       |  | Y | Track time for current module/action or selected log record |
-| [`bug.update_progress`](../packages-bug.update_progress) |  | Y | Track long operations progress with single call |
+| [`bug.update_timer`](./packages-bug.update_timer)       |  | Y | Track time for current module/action or selected log record |
+| [`bug.update_progress`](./packages-bug.update_progress) |  | Y | Track long operations progress with single call |
 
 <br />
 
@@ -36,9 +36,9 @@ Source code: [`bug`](../blob/master/packages/bug.spec.sql)
 
 | Module name | Function | Procedure | Description |
 | :---------- | :------: | :-------: | :---------- |
-| [`bug.log_context`](../packages-bug.log_context) | Y | Y | Logging `SYS_CONTEXT` values with `LIKE` filter |
-| [`bug.log_userenv`](../packages-bug.log_userenv) | Y | Y | Logging `USERENV` values with `LIKE` filter |
-| [`bug.log_cgi`](../packages-bug.log_cgi)         | Y | Y | Logging `CGI_ENV` browser values with `LIKE` filter |
+| [`bug.log_context`](./packages-bug.log_context) | Y | Y | Logging `SYS_CONTEXT` values with `LIKE` filter |
+| [`bug.log_userenv`](./packages-bug.log_userenv) | Y | Y | Logging `USERENV` values with `LIKE` filter |
+| [`bug.log_cgi`](./packages-bug.log_cgi)         | Y | Y | Logging `CGI_ENV` browser values with `LIKE` filter |
 
 <br />
 
@@ -48,8 +48,8 @@ Source code: [`bug`](../blob/master/packages/bug.spec.sql)
 
 | Module name | Function | Procedure | Description |
 | :---------- | :------: | :-------: | :---------- |
-| [`bug.attach_clob`](../packages-bug.attach_clob) |  | Y | Attach `CLOB` or `XMLTYPE` payload to previous log record |
-| [`bug.attach_blob`](../packages-bug.attach_blob) |  | Y | Attach `BLOB` payload to previous log record |
+| [`bug.attach_clob`](./packages-bug.attach_clob) |  | Y | Attach `CLOB` or `XMLTYPE` payload to previous log record |
+| [`bug.attach_blob`](./packages-bug.attach_blob) |  | Y | Attach `BLOB` payload to previous log record |
 
 <br />
 
