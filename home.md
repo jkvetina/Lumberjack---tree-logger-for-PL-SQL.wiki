@@ -12,16 +12,16 @@ If you like my work, please consider donation.
 
 
 ### Objects
-- [tables](./tables) overview
+- [Tables](./tables)
   - [`debug_log`](./tables-debug_log)
   - [`debug_log_lobs`](./tables-debug_log_lobs)
   - [`debug_log_tracking`](./tables-debug_log_tracking)
-- [views](./views) overview
+- [Views](./views)
   - [`debug_log_tree`](./views-debug_log_tree)
   - [`debug_log_check_modules`](./views-debug_log_check_modules)
-- [packages](./packages) overview
-  - [`bug`](./packages-bug) overview
-  - [`ctx`](./packages-ctx) overview
+- [Packages](./packages)
+  - [`bug`](./packages-bug)
+  - [`ctx`](./packages-ctx)
 
 <br />
 
