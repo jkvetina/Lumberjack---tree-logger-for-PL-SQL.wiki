@@ -1,6 +1,7 @@
 # `bug.attach_clob`
 
-Source code: [`bug.attach_clob`](../blob/master/packages/bug.spec.sql#attach_clob)
+Repository spec: [`bug.attach_clob`](../blob/master/packages/bug.spec.sql#attach_clob),
+body: [`bug.attach_clob`](../blob/master/packages/bug.sql#attach_clob)
 
 If you want to investigate large objects you want be able to do that with 4000 chars limit on `debug_log.message` nor `debug_log.arguments`.
 For this purposes you can call `bug.attach_clob` with `CLOB` or `XMLTYPE` payload and optional name and it will be attached to your recent `debug_log.log_id`.
@@ -9,7 +10,17 @@ For this purposes you can call `bug.attach_clob` with `CLOB` or `XMLTYPE` payloa
 
 
 
-#### Source code
+#### Signature
+
+```sql
+PROCEDURE attach_clob (
+    in_payload          CLOB,
+    in_lob_name         debug_log_lobs.lob_name%TYPE    := NULL,
+    in_log_id           debug_log_lobs.log_id%TYPE      := NULL
+);
+```
+
+<details><summary>Show code</summary><p>
 
 ```sql
 PROCEDURE attach_clob (
@@ -30,6 +41,10 @@ BEGIN
     INSERT INTO debug_log_lobs VALUES rec;
 END;
 ```
+</p></details>
+<br />
+
+
 
 #### Signature for overloaded variant with `XMLTYPE`
 
@@ -41,6 +56,28 @@ PROCEDURE attach_clob (
 );
 ```
 
+<details><summary>Show code</summary><p>
+
+```sql
+PROCEDURE attach_clob (
+    in_payload          XMLTYPE,
+    in_lob_name         debug_log_lobs.lob_name%TYPE    := NULL,
+    in_log_id           debug_log_lobs.log_id%TYPE      := NULL
+) AS
+    rec                 debug_log_lobs%ROWTYPE;
+BEGIN
+    bug.log_module(in_log_id, in_lob_name);
+    --
+    rec.log_id          := log_id.NEXTVAL;
+    rec.parent_log      := NVL(in_log_id, recent_log_id);
+    rec.clob_content    := in_payload.GETCLOBVAL();
+    rec.lob_name        := in_lob_name;
+    rec.lob_length      := DBMS_LOB.GETLENGTH(rec.clob_content);
+    --
+    INSERT INTO debug_log_lobs VALUES rec;
+END;
+```
+</p></details>
 <br />
 
 
