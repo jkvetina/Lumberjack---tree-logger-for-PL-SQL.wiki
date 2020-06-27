@@ -1,4 +1,4 @@
-# `bug.update_progress`
+# `bug.update_progress` <!-- PACKAGE -->
 
 Repository spec: [`bug.update_progress`](../blob/master/packages/bug.spec.sql#update_progress),
 body: [`bug.update_progress`](../blob/master/packages/bug.sql#update_progress)
@@ -11,7 +11,7 @@ If you pass `0` or `NULL` as `in_progress` it starts new tracking. You will see 
 
 
 
-#### Signature
+#### Signature <!-- SIGNATURE 1 -->
 
 ```sql
 PROCEDURE update_progress (
@@ -19,7 +19,7 @@ PROCEDURE update_progress (
 );
 ```
 
-<details><summary>Show code</summary><p>
+<details><summary>Show code</summary><p><!-- SOURCE_CODE 1 -->
 
 ```sql
 PROCEDURE update_progress (
