@@ -3,6 +3,7 @@
 Repository: [`debug_log_tree`](../blob/master/tables/debug_log_tree.sql)
 
 <details><summary>Show code</summary><p><!-- VIEW -->
+
 ```sql
 CREATE OR REPLACE VIEW debug_log_tree AS
 SELECT
