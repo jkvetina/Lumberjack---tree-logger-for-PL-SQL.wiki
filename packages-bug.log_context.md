@@ -21,7 +21,7 @@ RETURN debug_log.log_id%TYPE;
 <!-- END -->
 
 <!-- SOURCE_CODE -->
-<details><summary>Show code (24 lines)</summary><p>
+<details><summary>Show code (26 lines)</summary><p>
 
 ```sql
 FUNCTION log_context (
@@ -32,7 +32,9 @@ RETURN debug_log.log_id%TYPE AS
     payload             VARCHAR2(32767);
 BEGIN
     FOR c IN (
-        SELECT x.namespace || '.' || x.attribute || bug.splitter_values || x.value AS key_value_pair
+        SELECT
+            x.namespace || bug.splitter_package ||
+            x.attribute || bug.splitter_values || x.value AS key_value_pair
         FROM session_context x
         WHERE x.namespace   LIKE in_namespace
             AND x.attribute LIKE in_filter

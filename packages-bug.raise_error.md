@@ -28,7 +28,7 @@ PROCEDURE raise_error (
 <!-- END -->
 
 <!-- SOURCE_CODE -->
-<details><summary>Show code (29 lines)</summary><p>
+<details><summary>Show code (33 lines)</summary><p>
 
 ```sql
 PROCEDURE raise_error (
@@ -58,7 +58,11 @@ BEGIN
         in_arg8     => in_arg8
     );
     --
-    RAISE_APPLICATION_ERROR(-20000, out_action || bug.splitter || out_log_id, TRUE);
+    --RAISE bug.app_exception;
+    -- we could raise this^, but without custom message
+    -- so we append same code but with message to current err_stack
+    -- and we can intercept this code in calls above
+    RAISE_APPLICATION_ERROR(bug.app_exception_code, out_action || bug.splitter || out_log_id, TRUE);
 END;
 ```
 </p></details>
