@@ -20,13 +20,11 @@ Description of main table with daily partitions based on `create_at` column.
 | 11 | ARGUMENTS                      | VARCHAR2(1000)   | N | N | Arguments passed to module |
 | 12 | MESSAGE                        | VARCHAR2(4000)   | N | N | Formatted call stack, error stack or query with DML error |
 | 13 | CONTEXTS                       | VARCHAR2(1000)   | N | N | Your APP contexts in time of creating log record |
-| 14 | SCHEDULER_NAME                 | VARCHAR2(30)     | N | N | Scheduler name when log was initiated from DBMS_SCHEDULER |
-| 15 | SCHEDULER_ID                   | NUMBER           | N | N | Scheduler ID to track down details |
-| 16 | SESSION_APEX                   | NUMBER           | N | N | APEX session ID |
-| 17 | SESSION_DB                     | NUMBER           | N | N | Database session ID |
-| 18 | SCN                            | NUMBER           | N | N | System change number |
-| 19 | TIMER                          | VARCHAR2(15)     | N | N | Timer for current row in seconds |
-| 20 | CREATED_AT                     | TIMESTAMP        | Y | N | Timestamp of creation |
+| 14 | SESSION_APEX                   | NUMBER           | N | N | APEX session ID |
+| 15 | SESSION_DB                     | NUMBER           | N | N | Database session ID |
+| 16 | SCN                            | NUMBER           | N | N | System change number |
+| 17 | TIMER                          | VARCHAR2(15)     | N | N | Timer for current row in seconds |
+| 18 | CREATED_AT                     | TIMESTAMP        | Y | N | Timestamp of creation |
 <!-- END -->
 
 <br />
