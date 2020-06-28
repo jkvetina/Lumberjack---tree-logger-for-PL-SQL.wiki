@@ -14,47 +14,22 @@ There is an aid view [`debug_log_check_modules`](./views-debug_log_check_modules
 
 
 #### Signature <!-- SIGNATURE -->
-
-```sql
-FUNCTION log_module (
-    in_arg1         debug_log.arguments%TYPE    := NULL,
-    in_arg2         debug_log.arguments%TYPE    := NULL,
-    in_arg3         debug_log.arguments%TYPE    := NULL,
-    in_arg4         debug_log.arguments%TYPE    := NULL,
-    in_arg5         debug_log.arguments%TYPE    := NULL,
-    in_arg6         debug_log.arguments%TYPE    := NULL,
-    in_arg7         debug_log.arguments%TYPE    := NULL,
-    in_arg8         debug_log.arguments%TYPE    := NULL
-)
-RETURN debug_log.log_id%TYPE;
-```
 <!-- END -->
 
 <!-- SOURCE_CODE -->
-<details><summary>Show code (18 lines)</summary><p>
-
-```sql
-FUNCTION log_module (
-    in_arg1         debug_log.arguments%TYPE    := NULL,
-    in_arg2         debug_log.arguments%TYPE    := NULL,
-    in_arg3         debug_log.arguments%TYPE    := NULL,
-    in_arg4         debug_log.arguments%TYPE    := NULL,
-    in_arg5         debug_log.arguments%TYPE    := NULL,
-    in_arg6         debug_log.arguments%TYPE    := NULL,
-    in_arg7         debug_log.arguments%TYPE    := NULL,
-    in_arg8         debug_log.arguments%TYPE    := NULL
-)
-RETURN debug_log.log_id%TYPE AS
-BEGIN
-    RETURN bug.log__ (
-        in_action_name  => bug.empty_action,
-        in_flag         => bug.flag_module,
-        in_arguments    => bug.get_arguments(in_arg1, in_arg2, in_arg3, in_arg4, in_arg5, in_arg6, in_arg7, in_arg8)
-    );
-END;
-```
-</p></details>
 <!-- END -->
+<br />
+
+
+
+#### Overloaded variant used inside schedulers <!-- SIGNATURE 2 -->
+<!-- END -->
+
+<!-- SOURCE_CODE 2 -->
+<!-- END -->
+
+For scheduler demo see [`bug.log_scheduler`](./packages-bug.log_scheduler).
+
 <br />
 
 
