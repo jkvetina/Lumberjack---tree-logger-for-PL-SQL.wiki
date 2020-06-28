@@ -1,0 +1,84 @@
+# `bug.raise_error`
+
+Repository spec: [`bug.raise_error`](../blob/master/packages/bug.spec.sql#raise_error),
+body: [`bug.raise_error`](../blob/master/packages/bug.sql#raise_error)
+
+This function/procedure is used when you need to log error and raise application exception.
+
+<br />
+
+
+
+#### Signature <!-- SIGNATURE FUNCTION -->
+
+```sql
+PROCEDURE raise_error (
+    in_action       debug_log.action_name%TYPE  := NULL,
+    in_arg1         debug_log.arguments%TYPE    := NULL,
+    in_arg2         debug_log.arguments%TYPE    := NULL,
+    in_arg3         debug_log.arguments%TYPE    := NULL,
+    in_arg4         debug_log.arguments%TYPE    := NULL,
+    in_arg5         debug_log.arguments%TYPE    := NULL,
+    in_arg6         debug_log.arguments%TYPE    := NULL,
+    in_arg7         debug_log.arguments%TYPE    := NULL,
+    in_arg8         debug_log.arguments%TYPE    := NULL
+);
+```
+<!-- END -->
+
+<!-- SOURCE_CODE -->
+<details><summary>Show code (29 lines)</summary><p>
+
+```sql
+PROCEDURE raise_error (
+    in_action       debug_log.action_name%TYPE  := NULL,
+    in_arg1         debug_log.arguments%TYPE    := NULL,
+    in_arg2         debug_log.arguments%TYPE    := NULL,
+    in_arg3         debug_log.arguments%TYPE    := NULL,
+    in_arg4         debug_log.arguments%TYPE    := NULL,
+    in_arg5         debug_log.arguments%TYPE    := NULL,
+    in_arg6         debug_log.arguments%TYPE    := NULL,
+    in_arg7         debug_log.arguments%TYPE    := NULL,
+    in_arg8         debug_log.arguments%TYPE    := NULL
+) AS
+    out_log_id      debug_log.log_id%TYPE;
+    out_action      debug_log.action_name%TYPE;
+BEGIN
+    out_action := COALESCE(in_action, bug.get_caller_name(1), 'UNEXPECTED_ERROR');
+    out_log_id := bug.log_error (
+        in_action   => out_action,
+        in_arg1     => in_arg1,
+        in_arg2     => in_arg2,
+        in_arg3     => in_arg3,
+        in_arg4     => in_arg4,
+        in_arg5     => in_arg5,
+        in_arg6     => in_arg6,
+        in_arg7     => in_arg7,
+        in_arg8     => in_arg8
+    );
+    --
+    RAISE_APPLICATION_ERROR(-20000, out_action || bug.splitter || out_log_id, TRUE);
+END;
+```
+</p></details>
+<!-- END -->
+<br />
+
+
+
+#### Minimal example
+
+```sql
+PROCEDURE your_procedure AS
+BEGIN
+    bug.log_module();
+
+    -- your code
+    NULL;
+
+    -- log error name/code with up to 8 arguments and raise exception
+    bug.raise_error('ERROR_CODE');
+END;
+```
+
+<br />
