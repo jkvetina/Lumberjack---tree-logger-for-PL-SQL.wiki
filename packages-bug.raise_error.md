@@ -83,3 +83,26 @@ END;
 ```
 
 <br />
+
+
+
+#### Intercept app expcetions to avoid stacking in log
+
+```sql
+PROCEDURE your_procedure AS
+BEGIN
+    bug.log_module();
+
+    -- call code with raise_error inside
+    BEGIN
+        bug.log_module();
+        bug.raise_error('ERROR_CODE');
+    END;
+EXCEPTION
+WHEN bug.app_exception THEN  -- intercept app exception
+    NULL;
+    DBMS_OUTPUT.PUT_LINE('ALREADY STORED IN LOG');
+END;
+```
+
+<br />
