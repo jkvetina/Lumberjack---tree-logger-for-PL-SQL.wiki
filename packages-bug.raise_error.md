@@ -3,7 +3,8 @@
 Repository spec: [`bug.raise_error`](../blob/master/packages/bug.spec.sql#raise_error),
 body: [`bug.raise_error`](../blob/master/packages/bug.sql#raise_error)
 
-This function/procedure is used when you need to log error and raise application exception.
+This function/procedure is used when you need to log error
+and raise application exception with code `-20000` and `in_action|log_id` as name.
 
 <br />
 
