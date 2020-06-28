@@ -23,6 +23,7 @@
   - [`log_context`](./packages-bug.log_context)
   - [`log_userenv`](./packages-bug.log_userenv)
   - [`log_cgi`](./packages-bug.log_cgi)
+  - [`log_scheduler`](./packages-bug.log_scheduler)
   - [`attach_clob`](./packages-bug.attach_clob)
   - [`attach_blob`](./packages-bug.attach_blob)
   - [`update_timer`](./packages-bug.update_timer)
