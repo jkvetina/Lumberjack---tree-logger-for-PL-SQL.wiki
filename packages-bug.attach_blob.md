@@ -21,8 +21,8 @@ PROCEDURE attach_blob (
 ```
 <!-- END -->
 
-<details><summary>Show code</summary><p><!-- SOURCE_CODE -->
-
+<!-- SOURCE_CODE -->
+<details><summary>Show code (17 lines)</summary><p>
 ```sql
 PROCEDURE attach_blob (
     in_payload          BLOB,
@@ -42,8 +42,8 @@ BEGIN
     INSERT INTO debug_log_lobs VALUES rec;
 END;
 ```
-<!-- END -->
 </p></details>
+<!-- END -->
 <br />
 
 

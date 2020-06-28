@@ -21,8 +21,8 @@ PROCEDURE attach_clob (
 ```
 <!-- END -->
 
-<details><summary>Show code</summary><p><!-- SOURCE_CODE -->
-
+<!-- SOURCE_CODE -->
+<details><summary>Show code (17 lines)</summary><p>
 ```sql
 PROCEDURE attach_clob (
     in_payload          CLOB,
@@ -42,8 +42,8 @@ BEGIN
     INSERT INTO debug_log_lobs VALUES rec;
 END;
 ```
-<!-- END -->
 </p></details>
+<!-- END -->
 <br />
 
 
@@ -60,7 +60,7 @@ PROCEDURE attach_clob (
 <!-- END -->
 
 <details><summary>Show code</summary><p><!-- SOURCE_CODE 2 -->
-
+<details><summary>Show code (17 lines)</summary><p>
 ```sql
 PROCEDURE attach_clob (
     in_payload          XMLTYPE,
@@ -80,7 +80,8 @@ BEGIN
     INSERT INTO debug_log_lobs VALUES rec;
 END;
 ```
-<!-- END -->
+</p></details>
+</p></details></p></details></p></details></p></details><!-- END -->
 </p></details>
 <br />
 

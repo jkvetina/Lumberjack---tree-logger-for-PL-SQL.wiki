@@ -28,8 +28,8 @@ RETURN debug_log.log_id%TYPE;
 ```
 <!-- END -->
 
-<details><summary>Show code</summary><p><!-- SOURCE_CODE -->
-
+<!-- SOURCE_CODE -->
+<details><summary>Show code (19 lines)</summary><p>
 ```sql
 FUNCTION log_error (
     in_action       debug_log.action_name%TYPE  := NULL,
@@ -51,8 +51,8 @@ BEGIN
     );
 END;
 ```
-<!-- END -->
 </p></details>
+<!-- END -->
 <br />
 
 

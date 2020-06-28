@@ -20,8 +20,8 @@ PROCEDURE update_progress (
 ```
 <!-- END -->
 
-<details><summary>Show code</summary><p><!-- SOURCE_CODE -->
-
+<!-- SOURCE_CODE -->
+<details><summary>Show code (70 lines)</summary><p>
 ```sql
 PROCEDURE update_progress (
     in_progress         NUMBER := NULL
@@ -94,8 +94,8 @@ WHEN OTHERS THEN
     RAISE;
 END;
 ```
-<!-- END -->
 </p></details>
+<!-- END -->
 <br />
 
 

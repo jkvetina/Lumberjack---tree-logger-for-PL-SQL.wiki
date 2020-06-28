@@ -18,8 +18,8 @@ PROCEDURE update_timer (
 ```
 <!-- END -->
 
-<details><summary>Show code</summary><p><!-- SOURCE_CODE -->
-
+<!-- SOURCE_CODE -->
+<details><summary>Show code (32 lines)</summary><p>
 ```sql
 PROCEDURE update_timer (
     in_log_id           debug_log.log_id%TYPE := NULL
@@ -54,8 +54,8 @@ WHEN OTHERS THEN
     RAISE;
 END;
 ```
-<!-- END -->
 </p></details>
+<!-- END -->
 <br />
 
 
