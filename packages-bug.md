@@ -15,7 +15,8 @@ Source code: [`bug`](../blob/master/packages/bug.spec.sql)
 | [`bug.log_debug`](./packages-bug.log_debug)     | Y | Y | Used for any debug info |
 | [`bug.log_result`](./packages-bug.log_result)   | Y | Y | Used to store results of your calculations |
 | [`bug.log_warning`](./packages-bug.log_warning) | Y | Y | Used to log warning messages with callstacks attached |
-| [`bug.log_error`](./packages-bug.log_error)     | Y | Y | User to store errors with callstacks attached |
+| [`bug.log_error`](./packages-bug.log_error)     | Y | Y | Used to store errors with callstacks attached |
+| [`bug.raise_error`](./packages-bug.raise_error) |   | Y | Used to log error and raise exception |
 
 <br />
 
