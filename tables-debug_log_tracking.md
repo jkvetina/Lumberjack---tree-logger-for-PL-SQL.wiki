@@ -5,8 +5,8 @@ Source code: [`debug_log_tracking`](../blob/master/tables/debug_log_tracking.sql
 Description of table which is used to adjust what is logged and what not.
 
 <!-- TABLE -->
-| ID | Column name                    | Data type        | NN | PK | Comment |
-| -: | :----------------------------- | :--------------- | -- | -- | :------ |
+| ID | Column name                    | Data type        | NN  | PK  | Comment |
+| -: | :----------------------------- | :--------------- | :-: | :-: | :------ |
 |  1 | USER_ID                        | VARCHAR2(30)     | Y | Y | User ID; % for any user |
 |  2 | MODULE_NAME                    | VARCHAR2(30)     | Y | Y | Module name in LOGS table; % for any module |
 |  3 | FLAG                           | CHAR(1)          | Y | Y | Flag used in LOGS table; % for any flag |
