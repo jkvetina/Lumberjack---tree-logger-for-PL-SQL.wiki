@@ -20,6 +20,7 @@ PROCEDURE update_timer (
 
 <!-- SOURCE_CODE -->
 <details><summary>Show code (32 lines)</summary><p>
+
 ```sql
 PROCEDURE update_timer (
     in_log_id           debug_log.log_id%TYPE := NULL

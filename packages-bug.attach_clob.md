@@ -23,6 +23,7 @@ PROCEDURE attach_clob (
 
 <!-- SOURCE_CODE -->
 <details><summary>Show code (17 lines)</summary><p>
+
 ```sql
 PROCEDURE attach_clob (
     in_payload          CLOB,
@@ -61,6 +62,7 @@ PROCEDURE attach_clob (
 
 <details><summary>Show code</summary><p><!-- SOURCE_CODE 2 -->
 <details><summary>Show code (17 lines)</summary><p>
+
 ```sql
 PROCEDURE attach_clob (
     in_payload          XMLTYPE,

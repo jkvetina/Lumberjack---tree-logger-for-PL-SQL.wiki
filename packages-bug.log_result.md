@@ -28,6 +28,7 @@ RETURN debug_log.log_id%TYPE;
 
 <!-- SOURCE_CODE -->
 <details><summary>Show code (18 lines)</summary><p>
+
 ```sql
 FUNCTION log_result (
     in_arg1         debug_log.arguments%TYPE    := NULL,

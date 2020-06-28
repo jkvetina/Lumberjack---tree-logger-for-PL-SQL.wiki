@@ -23,6 +23,7 @@ PROCEDURE attach_blob (
 
 <!-- SOURCE_CODE -->
 <details><summary>Show code (17 lines)</summary><p>
+
 ```sql
 PROCEDURE attach_blob (
     in_payload          BLOB,

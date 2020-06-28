@@ -22,6 +22,7 @@ PROCEDURE update_progress (
 
 <!-- SOURCE_CODE -->
 <details><summary>Show code (70 lines)</summary><p>
+
 ```sql
 PROCEDURE update_progress (
     in_progress         NUMBER := NULL
