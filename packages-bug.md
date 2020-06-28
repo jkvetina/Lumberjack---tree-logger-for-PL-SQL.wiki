@@ -56,12 +56,11 @@ Source code: [`bug`](../blob/master/packages/bug.spec.sql)
 
 
 
+### Linking scheduler to correct user
 
-<!--
-- raise application errors thru single point
-  - [`bug.raise_error`]()
-- log large objects
-  - [`bug.attach_clob`](), [`bug.attach_blob`]()
-- DML error support with bind variables
-- supports app contexts, APEX...
--->
+| Module name | Function | Procedure | Description |
+| :---------- | :------: | :-------: | :---------- |
+| [`bug.log_scheduler`](./packages-bug.log_scheduler) | Y |  | Used to link `DBMS_SCHEDULER` calls to this `log_id` |
+
+<br />
+
