@@ -69,34 +69,31 @@ PROCEDURE log_module (
 <!-- END -->
 
 <!-- SOURCE_CODE P 3 -->
-<details><summary>Show code (28 lines)</summary><p>
+<details><summary>Show code (25 lines)</summary><p>
 
 ```sql
 PROCEDURE log_module (
     in_scheduler_id     debug_log.log_id%TYPE
 ) AS
-    user_id             debug_log.user_id%TYPE;
-    action_name         debug_log.action_name%TYPE;
-    --
+    rec_user_id         debug_log.user_id%TYPE;
+    rec_action_name     debug_log.action_name%TYPE;
+    rec_contexts        debug_log.contexts%TYPE;
     out_log_id          debug_log.log_id%TYPE;
 BEGIN
-    SELECT e.user_id, e.action_name
-    INTO user_id, action_name
+    SELECT e.user_id, e.action_name, e.contexts
+    INTO rec_user_id, rec_action_name, rec_contexts
     FROM debug_log e
     WHERE e.log_id = in_scheduler_id;
-    --
-    ctx.load_contexts (  -- everything called in this procedure has wrong/empty parent_id
-        in_user_id => user_id
-    );
-    --
-    -- bug.set_session()
-    --
+
+    -- recover app context values from log and set user
+    ctx.apply_contexts(rec_contexts);
+    ctx.set_user_id(rec_user_id);
 
     -- create log as the last action in this procedure
     out_log_id := bug.log__ (
-        in_action_name  => action_name,
-        in_flag         => bug.flag_module,  -- keep M flag here for children calls
-        in_arguments    => action_name || '_' || in_scheduler_id,
+        in_action_name  => rec_action_name,
+        in_flag         => bug.flag_module,
+        in_arguments    => rec_action_name || '_' || in_scheduler_id,
         in_parent_id    => in_scheduler_id
     );
 END;
