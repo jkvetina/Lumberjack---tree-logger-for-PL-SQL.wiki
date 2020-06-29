@@ -89,3 +89,28 @@ END;
 ```
 
 <br />
+
+
+
+#### Simple job
+
+```sql
+CREATE OR REPLACE PROCEDURE run_job_something (
+    in_log_id       debug_log.log_id%TYPE
+) AS
+BEGIN
+    bug.log_module (  -- mandatory part
+        in_scheduler_id => in_log_id
+    );
+
+    -- your code
+    NULL;
+    --
+    bug.update_timer();  -- optional
+EXCEPTION
+WHEN OTHERS THEN
+    bug.raise_error();
+END;
+```
+
+<br />
