@@ -26,8 +26,8 @@ Source code: [`bug`](../blob/master/packages/bug.spec.sql)
 
 | Module name | Function | Procedure | Description |
 | :---------- | :------: | :-------: | :---------- |
-| [`bug.update_timer`](./packages-bug.update_timer)       |  | Y | Track time for current module/action or selected log record |
-| [`bug.update_progress`](./packages-bug.update_progress) |  | Y | Track long operations progress with single call |
+| [`bug.update_timer`](./packages-bug.update_timer)  |  | Y | Track time for current module/action or selected log record |
+| [`bug.log_progress`](./packages-bug.log_progress)  |  | Y | Track long operations progress with single call |
 
 <br />
 
@@ -56,7 +56,7 @@ Source code: [`bug`](../blob/master/packages/bug.spec.sql)
 
 
 
-### Linking scheduler to correct user
+### Linking scheduler to correct `user_id` and `log_id`
 
 | Module name | Function | Procedure | Description |
 | :---------- | :------: | :-------: | :---------- |
