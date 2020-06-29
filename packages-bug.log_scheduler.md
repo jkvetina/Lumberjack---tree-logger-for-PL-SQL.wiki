@@ -61,6 +61,31 @@ END;
 #### Minimal example
 
 ```sql
+DECLARE
+    log_id      debug_log.log_id%TYPE;
+    job_name    debug_log.action_name%TYPE  := 'JUST_CHILLING';
+BEGIN
+    bug.log_module('CREATE_ONE_TIME_JOB_BY_USER');
+
+    -- login and store store contexts to table so they can be accessed by different session
+    ctx.set_user_id('JKVETINA');
+    ctx.update_contexts();
+
+    -- create log record, return assigned id and pass this to job to use it as parent
+    log_id := bug.log_scheduler(job_name);
+    --
+    DBMS_SCHEDULER.CREATE_JOB(job_name || '_' || log_id,
+        job_type            => 'PLSQL_BLOCK',
+        job_action          => 'BEGIN run_job_something(' || log_id || '); END;',
+        start_date          => SYSDATE,
+        enabled             => TRUE,
+        auto_drop           => TRUE
+    );
+    COMMIT;
+    --
+    bug.update_timer();
+    bug.set_tree_id(bug.get_root_id(log_id));
+END;
 ```
 
 <br />
