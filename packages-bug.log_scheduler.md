@@ -91,11 +91,14 @@ DECLARE
     log_id      debug_log.log_id%TYPE;
     job_name    debug_log.action_name%TYPE  := 'JUST_CHILLING';
 BEGIN
-    bug.log_module('CREATE_ONE_TIME_JOB_BY_USER');
+    ctx.init();
+    bug.log_module('SCHEDULE_JOB');
 
-    -- login and store store contexts to table so they can be accessed by different session
+    -- login user for anonymous blocks, otherwise user should be set by app
     ctx.set_user_id('JKVETINA');
-    ctx.update_contexts();
+
+    -- setup contexts which can be accessed by different session (job)
+    ctx.set_context('NAME', 'VALUE');
 
     -- create log record, return assigned id and pass this to job to use it as parent
     log_id := bug.log_scheduler(job_name);
@@ -126,8 +129,8 @@ FROM debug_log_tree t;
 | LOG_ID | USER_ID | FLAG | ACTION_NAME | MODULE_NAME | SESSION_DB | DESCRIPTION |
 | -----: | :------ | :--: | :---------- | :---------- | ---------: | :---------- |
 | 10000 | JKVETINA | `M` |                | `__anonymous_block`                       | 29.31589  | |
-| 10001 | JKVETINA | `M` |                | &emsp; `CTX.SET_USER_ID`                  | 29.31589  | |
-| 10002 | JKVETINA | `M` |                | &emsp; `CTX.UPDATE_CONTEXTS`              | 29.31589  | |
+| 10001 | JKVETINA | `X` |                | &emsp; `CTX.SET_USER_ID`                  | 29.31589  | |
+| 10002 | JKVETINA | `X` |                | &emsp; `CTX.UPDATE_CONTEXTS`              | 29.31589  | |
 | 10003 | JKVETINA | `S` | JUST_CHILLING  | &emsp; `__anonymous_block`                | 29.31589  | *Job scheduled* |
 | 10006 | JKVETINA | `M` | JUST_CHILLING  | &emsp; &emsp; `RUN_JOB_SOMETHING`         | 369.24997 | *Job started* |
 | 10007 | JKVETINA | `R` |                | &emsp; &emsp; &emsp; `RUN_JOB_SOMETHING`  | 369.24997 | |
