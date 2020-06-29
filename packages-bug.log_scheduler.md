@@ -122,13 +122,13 @@ SELECT t.log_id, t.user_id, t.flag, t.action_name, t.module_name, t.contexts, t.
 FROM debug_log_tree t;
 ```
 
-| LOG_ID | USER_ID | FLAG | ACTION_NAME | MODULE_NAME | CONTEXTS | SESSION_DB |
-| -----: | :------ | :--: | :---------- | :---------- | :------: | ---------: |
-| 10000 | JKVETINA | M |                | `__anonymous_block`                       | Y | 29.31589  |
-| 10001 | JKVETINA | M |                | &emsp; `CTX.SET_USER_ID`                  | Y | 29.31589  |
-| 10002 | JKVETINA | M |                | &emsp; `CTX.UPDATE_CONTEXTS`              | Y | 29.31589  |
-| 10003 | JKVETINA | S | JUST_CHILLING  | &emsp; `__anonymous_block`                |   | 29.31589  |
-| 10006 | JKVETINA | M | JUST_CHILLING  | &emsp; &emsp; `RUN_JOB_SOMETHING`         | Y | 369.24997 |
-| 10007 | JKVETINA | R |                | &emsp; &emsp; &emsp; `RUN_JOB_SOMETHING`  | Y | 369.24997 |
+| LOG_ID | USER_ID | FLAG | ACTION_NAME | MODULE_NAME | SESSION_DB | DESCRIPTION |
+| -----: | :------ | :--: | :---------- | :---------- | ---------: | :---------- |
+| 10000 | JKVETINA | `M` |                | `__anonymous_block`                       | 29.31589  | |
+| 10001 | JKVETINA | `M` |                | &emsp; `CTX.SET_USER_ID`                  | 29.31589  | |
+| 10002 | JKVETINA | `M` |                | &emsp; `CTX.UPDATE_CONTEXTS`              | 29.31589  | |
+| 10003 | JKVETINA | `S` | JUST_CHILLING  | &emsp; `__anonymous_block`                | 29.31589  | *Job scheduled* |
+| 10006 | JKVETINA | `M` | JUST_CHILLING  | &emsp; &emsp; `RUN_JOB_SOMETHING`         | 369.24997 | *Job started* |
+| 10007 | JKVETINA | `R` |                | &emsp; &emsp; &emsp; `RUN_JOB_SOMETHING`  | 369.24997 | |
 
 <br />
