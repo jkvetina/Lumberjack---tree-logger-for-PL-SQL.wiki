@@ -45,7 +45,7 @@ PROCEDURE raise_error (
     out_log_id      debug_log.log_id%TYPE;
     out_action      debug_log.action_name%TYPE;
 BEGIN
-    out_action := COALESCE(in_action, bug.get_caller_name(1), 'UNEXPECTED_ERROR');
+    out_action := COALESCE(in_action, bug.get_caller_name(), 'UNEXPECTED_ERROR');
     out_log_id := bug.log_error (
         in_action   => out_action,
         in_arg1     => in_arg1,

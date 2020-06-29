@@ -69,7 +69,7 @@ PROCEDURE log_module (
 <!-- END -->
 
 <!-- SOURCE_CODE P 3 -->
-<details><summary>Show code (25 lines)</summary><p>
+<details><summary>Show code (29 lines)</summary><p>
 
 ```sql
 PROCEDURE log_module (
@@ -88,6 +88,10 @@ BEGIN
     -- recover app context values from log and set user
     ctx.apply_contexts(rec_contexts);
     ctx.set_user_id(rec_user_id);
+    --
+    -- FIX THIS SHIT^ missing parent_id
+    -- cant put it after out_log_id either because it break tree
+    --
 
     -- create log as the last action in this procedure
     out_log_id := bug.log__ (

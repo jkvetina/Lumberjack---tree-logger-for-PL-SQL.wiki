@@ -1,7 +1,7 @@
-# `bug.update_progress`
+# `bug.log_progress`
 
-Repository spec: [`bug.update_progress`](../blob/master/packages/bug.spec.sql#update_progress),
-body: [`bug.update_progress`](../blob/master/packages/bug.sql#update_progress)
+Repository spec: [`bug.log_progress`](../blob/master/packages/bug.spec.sql#log_progress),
+body: [`bug.log_progress`](../blob/master/packages/bug.sql#log_progress)
 
 This procedure allow you to easily track long operations thru `debug_log` records (`bug.flags_longops` flag) and also in system views `v$session` and `v$session_longops` as you would call `DBMS_APPLICATION_INFO.SET_SESSION_LONGOPS` yourself.
 
@@ -14,7 +14,7 @@ If you pass `0` or `NULL` as `in_progress` it starts new tracking. You will see 
 #### Signature <!-- SIGNATURE -->
 
 ```sql
-PROCEDURE update_progress (
+PROCEDURE log_progress (
     in_progress         NUMBER := NULL  -- in percent (0-1)
 );
 ```
@@ -24,7 +24,7 @@ PROCEDURE update_progress (
 <details><summary>Show code (70 lines)</summary><p>
 
 ```sql
-PROCEDURE update_progress (
+PROCEDURE log_progress (
     in_progress         NUMBER := NULL
 ) AS
     PRAGMA AUTONOMOUS_TRANSACTION;
@@ -32,7 +32,7 @@ PROCEDURE update_progress (
     slno                BINARY_INTEGER;
     rec                 debug_log%ROWTYPE;
 BEGIN
-    bug.get_caller_info (   -- basically who called this
+    bug.get_caller (   -- basically who called this
         out_module_name     => rec.module_name,
         out_module_line     => rec.module_line,
         out_module_depth    => rec.module_depth,
@@ -110,7 +110,7 @@ BEGIN
 
     -- create as many steps you need
     FOR i IN 0 .. 100 LOOP
-        bug.update_progress (
+        bug.log_progress (
             in_progress => i / 100  -- track percentage
         );
 

@@ -30,7 +30,7 @@ PROCEDURE update_timer (
     rec                 debug_log%ROWTYPE;
 BEGIN
     IF in_log_id IS NULL THEN
-        bug.get_caller_info (   -- basically who called this
+        bug.get_caller (   -- basically who called this
             out_module_name     => rec.module_name,
             out_module_line     => rec.module_line,
             out_module_depth    => rec.module_depth,

@@ -24,10 +24,10 @@
   - [`log_userenv`](./packages-bug.log_userenv)
   - [`log_cgi`](./packages-bug.log_cgi)
   - [`log_scheduler`](./packages-bug.log_scheduler)
+  - [`log_progress`](./packages-bug.log_progress)
+  - [`update_timer`](./packages-bug.update_timer)
   - [`attach_clob`](./packages-bug.attach_clob)
   - [`attach_blob`](./packages-bug.attach_blob)
-  - [`update_timer`](./packages-bug.update_timer)
-  - [`update_progress`](./packages-bug.update_progress)
 - [`ctx`](./packages-ctx)
 
 #### Guides
