@@ -118,17 +118,17 @@ END;
 ##### 3) check log table
 
 ```sql
-SELECT t.log_id, t.user_id, t.flag, t.action_name, t.module_name, t.arguments, t.contexts, t.session_db
+SELECT t.log_id, t.user_id, t.flag, t.action_name, t.module_name, t.contexts, t.session_db
 FROM debug_log_tree t;
 ```
 
-| LOG_ID | USER_ID | FLAG | ACTION_NAME | MODULE_NAME | ARGUMENTS | CONTEXTS | SESSION_DB |
-| -----: | :------ | :--: | :---------- | :---------- | :-------- | :------- | ---------: |
-| 10000 | JKVETINA | M |                | `__anonymous_block`                       | CREATE_ONE_TIME_JOB_BY_USER   | Y | 29.31589  |
-| 10001 | JKVETINA | M |                | &emsp; `CTX.SET_USER_ID`                  | JKVETINA                      | Y | 29.31589  |
-| 10002 | JKVETINA | M |                | &emsp; `CTX.UPDATE_CONTEXTS`              | JKVETINA|0|29.31589           | Y | 29.31589  |
-| 10003 | JKVETINA | S | JUST_CHILLING  | &emsp; `__anonymous_block`                |                               |   | 29.31589  |
-| 10006 | JKVETINA | M | JUST_CHILLING  | &emsp; &emsp; `RUN_JOB_SOMETHING`         | JUST_CHILLING_10003           | Y | 369.24997 |
-| 10007 | JKVETINA | R |                | &emsp; &emsp; &emsp; `RUN_JOB_SOMETHING`  | YOUR_CODE                     | Y | 369.24997 |
+| LOG_ID | USER_ID | FLAG | ACTION_NAME | MODULE_NAME | CONTEXTS | SESSION_DB |
+| -----: | :------ | :--: | :---------- | :---------- | :------- | ---------: |
+| 10000 | JKVETINA | M |                | `__anonymous_block`                       | Y | 29.31589  |
+| 10001 | JKVETINA | M |                | &emsp; `CTX.SET_USER_ID`                  | Y | 29.31589  |
+| 10002 | JKVETINA | M |                | &emsp; `CTX.UPDATE_CONTEXTS`              | Y | 29.31589  |
+| 10003 | JKVETINA | S | JUST_CHILLING  | &emsp; `__anonymous_block`                |   | 29.31589  |
+| 10006 | JKVETINA | M | JUST_CHILLING  | &emsp; &emsp; `RUN_JOB_SOMETHING`         | Y | 369.24997 |
+| 10007 | JKVETINA | R |                | &emsp; &emsp; &emsp; `RUN_JOB_SOMETHING`  | Y | 369.24997 |
 
 <br />
