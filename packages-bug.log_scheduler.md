@@ -123,7 +123,7 @@ FROM debug_log_tree t;
 ```
 
 | LOG_ID | USER_ID | FLAG | ACTION_NAME | MODULE_NAME | CONTEXTS | SESSION_DB |
-| -----: | :------ | :--: | :---------- | :---------- | :------- | ---------: |
+| -----: | :------ | :--: | :---------- | :---------- | :------: | ---------: |
 | 10000 | JKVETINA | M |                | `__anonymous_block`                       | Y | 29.31589  |
 | 10001 | JKVETINA | M |                | &emsp; `CTX.SET_USER_ID`                  | Y | 29.31589  |
 | 10002 | JKVETINA | M |                | &emsp; `CTX.UPDATE_CONTEXTS`              | Y | 29.31589  |
