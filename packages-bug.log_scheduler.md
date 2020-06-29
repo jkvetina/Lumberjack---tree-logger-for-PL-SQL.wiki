@@ -67,14 +67,15 @@ CREATE OR REPLACE PROCEDURE run_job_something (
     in_log_id       debug_log.log_id%TYPE
 ) AS
 BEGIN
-    bug.log_module (  -- mandatory part to link job to existing log_id
+    bug.log_module (                    -- mandatory part to link job to existing log_id
         in_scheduler_id => in_log_id
     );
 
     -- your code
-    bug.log_result('YOUR_CODE');
+    NULL;
     --
-    bug.update_timer();  -- optional
+    bug.log_result('JOB_FINISHED');     -- optional
+    bug.update_timer();                 -- optional
 EXCEPTION
 WHEN OTHERS THEN
     bug.raise_error();
@@ -109,7 +110,7 @@ BEGIN
     COMMIT;
     --
     bug.update_timer();
-    bug.set_tree_id(bug.get_root_id(log_id));
+    bug.set_tree_id(bug.get_root_id(log_id));  -- to prepare debug_log_tree view
 END;
 ```
 
