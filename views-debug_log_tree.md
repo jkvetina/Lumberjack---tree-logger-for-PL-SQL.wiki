@@ -36,7 +36,7 @@ ORDER SIBLINGS BY e.log_id;
 
 
 
-#### How to use it
+### Minimal example
 
 ##### 1) run your code or get `log_id` from `debug_log` table
 
@@ -53,7 +53,7 @@ END;
 
 ```sql
 BEGIN
-    bug.set_tree_id(bug.get_log_id());
+    bug.set_tree_id(bug.get_root_id());
 END;
 /
 ```
