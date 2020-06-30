@@ -60,7 +60,7 @@ PROCEDURE attach_clob (
 ```
 <!-- END -->
 
-<details><summary>Show code</summary><p><!-- SOURCE_CODE 2 -->
+<!-- SOURCE_CODE 2 -->
 <details><summary>Show code (17 lines)</summary><p>
 
 ```sql
@@ -83,8 +83,7 @@ BEGIN
 END;
 ```
 </p></details>
-</p></details></p></details></p></details></p></details><!-- END -->
-</p></details>
+<!-- END -->
 <br />
 
 
@@ -101,8 +100,8 @@ BEGIN
 
     -- attaching file to recent log (in this case log_module call)
     bug.attach_clob (
-        in_payload  => XMLTYPE('<root></root>'),
-        in_name     => 'FILE_NAME'  -- optional name
+        in_payload  => XMLTYPE('<root></root>'),    -- your XML
+        in_name     => 'FILE_NAME'                  -- optional name
     );
 END;
 ```
