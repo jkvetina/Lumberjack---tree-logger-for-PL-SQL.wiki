@@ -55,7 +55,7 @@ END;
 
 
 
-#### Minimal example
+### Minimal example
 
 ```sql
 PROCEDURE your_procedure AS

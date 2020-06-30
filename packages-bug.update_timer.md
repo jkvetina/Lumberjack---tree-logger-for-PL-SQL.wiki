@@ -61,7 +61,7 @@ END;
 
 
 
-#### Minimal example
+### Minimal example
 
 ```sql
 PROCEDURE your_procedure AS
@@ -80,7 +80,7 @@ END;
 
 
 
-#### Track time for specific log record
+### Track time for specific log record
 
 ```sql
 PROCEDURE your_procedure AS

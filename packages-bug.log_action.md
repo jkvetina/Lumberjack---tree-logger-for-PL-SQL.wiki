@@ -60,13 +60,13 @@ END;
 
 
 
-#### Split long procedure into several actions
+### Minimal example
 
 ```sql
 PROCEDURE your_procedure AS
 BEGIN
     bug.log_action();
-    bug.log_action('1ST_PART');
+    bug.log_action('1ST_PART');  -- split long procedure into several actions
 
     -- your code
     NULL;

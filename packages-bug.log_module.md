@@ -111,7 +111,7 @@ For scheduler demo see [`bug.log_scheduler`](./packages-bug.log_scheduler).
 
 
 
-#### Minimal example
+### Minimal example
 
 ```sql
 PROCEDURE your_procedure AS
@@ -127,7 +127,7 @@ END;
 
 
 
-#### Track module with arguments and optional timer
+### Track module with arguments and optional timer
 
 ```sql
 PROCEDURE your_procedure (
@@ -149,7 +149,7 @@ END;
 
 
 
-#### Using assigned `log_id`
+### Using assigned `log_id`
 
 ```sql
 PROCEDURE your_procedure

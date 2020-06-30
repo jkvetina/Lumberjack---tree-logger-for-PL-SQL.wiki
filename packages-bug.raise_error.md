@@ -71,7 +71,7 @@ END;
 
 
 
-#### Minimal example
+### Minimal example
 
 ```sql
 PROCEDURE your_procedure AS
@@ -90,7 +90,7 @@ END;
 
 
 
-#### Intercept app expcetions to avoid stacking in log
+### Intercept app expcetions to avoid stacking in log
 
 ```sql
 PROCEDURE your_procedure AS
