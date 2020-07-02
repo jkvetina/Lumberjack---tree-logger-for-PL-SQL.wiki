@@ -38,6 +38,8 @@ Source code: [`ctx`](../blob/master/packages/ctx.spec.sql)
 
 ### Storing and retrieving
 
+Best way to start is with [`contexts`](./tables-contexts) table.
+
 | Module name | Function | Procedure | Description |
 | :---------- | :------: | :-------: | :---------- |
 | [`get_contexts`](./packages-ctx.get_contexts)         |   | Y | Get contexts from `contexts` table and set them as current |
