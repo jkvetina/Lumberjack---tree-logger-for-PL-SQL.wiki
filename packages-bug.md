@@ -73,9 +73,9 @@ Source code: [`bug`](../blob/master/packages/bug.spec.sql)
 | Module name | Function | Procedure | Description |
 | :---------- | :------: | :-------: | :---------- |
 | [`get_dml_query`](./packages-bug.get_dml_query)                   | Y |   | Creates `MERGE` query for selected `_E$` table and row |
-| [`process_dml_errors`](./packages-bug.process_dml_errors)         | Y |   | Maps existing DML errors to proper branches in `debug_log` table |
-| [`drop_dml_tables`](./packages-bug.drop_dml_tables)               | Y |   | Drops DML ERR tables |
-| [`create_dml_tables`](./packages-bug.create_dml_tables)           | Y |   | Recreates DML ERR tables |
-| [`create_dml_errors_view`](./packages-bug.create_dml_errors_view) | Y |   | Recreates `debug_log_dml_errors` view for all `_E$` tables |
+| [`process_dml_errors`](./packages-bug.process_dml_errors)         |   | Y | Maps existing DML errors to proper branches in `debug_log` table |
+| [`drop_dml_tables`](./packages-bug.drop_dml_tables)               |   | Y | Drops DML ERR tables |
+| [`create_dml_tables`](./packages-bug.create_dml_tables)           |   | Y | Recreates DML ERR tables |
+| [`create_dml_errors_view`](./packages-bug.create_dml_errors_view) |   | Y | Recreates `debug_log_dml_errors` view for all `_E$` tables |
 
 <br />
