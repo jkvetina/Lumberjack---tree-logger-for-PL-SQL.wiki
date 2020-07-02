@@ -68,8 +68,8 @@
 - [`get_context_number`](./packages-ctx.get_context_number)
 - [`get_context_date`](./packages-ctx.get_context_date)
 - [`set_context`](./packages-ctx.set_context)
-- [`load_contexts`](./packages-ctx.load_contexts)
-- [`apply_contexts`](./packages-ctx.apply_contexts)
+- [`get_contexts`](./packages-ctx.get_contexts)
+- [`set_contexts`](./packages-ctx.set_contexts)
 - [`update_contexts`](./packages-ctx.update_contexts)
 - [`get_payload`](./packages-ctx.get_payload)
 
