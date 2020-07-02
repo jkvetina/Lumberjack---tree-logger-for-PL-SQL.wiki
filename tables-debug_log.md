@@ -9,7 +9,7 @@ Description of main table with daily partitions based on `create_at` column.
 | -: | :----------------------------- | :--------------- | :-: | :-: | :------ |
 |  1 | LOG_ID                         | NUMBER           | Y | Y | Error ID generated from sequence LOG_ID |
 |  2 | LOG_PARENT                     | NUMBER           | N | N | Parent error to easily create tree; dont use FK to avoid deadlocks |
-|  3 | APP_ID                         | NUMBER(4)        | N | N | APEX Application ID |
+|  3 | APP_ID                         | NUMBER(4)        | Y | N | APEX Application ID |
 |  4 | PAGE_ID                        | NUMBER(6)        | N | N | APEX Application PAGE ID |
 |  5 | USER_ID                        | VARCHAR2(30)     | Y | N | User ID |
 |  6 | FLAG                           | CHAR(1)          | Y | N | Type of error listed in ERR package specification; FK missing for performance reasons |
