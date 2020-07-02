@@ -37,9 +37,11 @@ Source code: [`bug`](../blob/master/packages/bug.spec.sql)
 
 | Module name | Function | Procedure | Description |
 | :---------- | :------: | :-------: | :---------- |
-| [`bug.log_context`](./packages-bug.log_context) | Y | Y | Logging `SYS_CONTEXT` values with `LIKE` filter |
-| [`bug.log_userenv`](./packages-bug.log_userenv) | Y | Y | Logging `USERENV` values with `LIKE` filter |
-| [`bug.log_cgi`](./packages-bug.log_cgi)         | Y | Y | Logging `CGI_ENV` browser values with `LIKE` filter |
+| [`bug.log_context`](./packages-bug.log_context)           | Y | Y | Logging `SYS_CONTEXT` values with `LIKE` filter |
+| [`bug.log_nls`](./packages-bug.log_userenv)               | Y | Y | Logging `NLS` settings for current session |
+| [`bug.log_userenv`](./packages-bug.log_userenv)           | Y | Y | Logging `USERENV` values with `LIKE` filter |
+| [`bug.log_apex_items`](./packages-bug.log_apex_items)     | Y | Y | Logging APEX items for selected/current page |
+| [`bug.log_apex_globals`](./packages-bug.log_apex_globals) | Y | Y | Logging APEX global items for current app |
 
 <br />
 
@@ -64,3 +66,16 @@ Source code: [`bug`](../blob/master/packages/bug.spec.sql)
 
 <br />
 
+
+
+### Procedures related to DML error handling
+
+| Module name | Function | Procedure | Description |
+| :---------- | :------: | :-------: | :---------- |
+| [`get_dml_query`](./packages-bug.get_dml_query)                   | Y |   | Creates `MERGE` query for selected `_E$` table and row |
+| [`process_dml_errors`](./packages-bug.process_dml_errors)         | Y |   | Maps existing DML errors to proper branches in `debug_log` table |
+| [`drop_dml_tables`](./packages-bug.drop_dml_tables)               | Y |   | Drops DML ERR tables |
+| [`create_dml_tables`](./packages-bug.create_dml_tables)           | Y |   | Recreates DML ERR tables |
+| [`create_dml_errors_view`](./packages-bug.create_dml_errors_view) | Y |   | Recreates `debug_log_dml_errors` view for all `_E$` tables |
+
+<br />
