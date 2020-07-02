@@ -8,6 +8,8 @@ Source code: [`bug`](../blob/master/packages/bug.spec.sql)
 
 ### Basic functionality
 
+Best way to start is with [`debug_log`](./tables-debug_log) table.
+
 | Module name | Function | Procedure | Description |
 | :---------- | :------: | :-------: | :---------- |
 | [`bug.log_module`](./packages-bug.log_module)   | Y | Y | Used at start of your every module |
@@ -49,6 +51,8 @@ Source code: [`bug`](../blob/master/packages/bug.spec.sql)
 
 ### Logging large objects
 
+Best way to start is with [`debug_log_lobs`](./tables-debug_log_lobs) table.
+
 | Module name | Function | Procedure | Description |
 | :---------- | :------: | :-------: | :---------- |
 | [`bug.attach_clob`](./packages-bug.attach_clob) |  | Y | Attach `CLOB` or `XMLTYPE` payload to previous log record |
@@ -69,6 +73,8 @@ Source code: [`bug`](../blob/master/packages/bug.spec.sql)
 
 
 ### Procedures related to DML error handling
+
+Best way to start is with [`debug_log_dml_errors`](./views-debug_log_dml_errors) view.
 
 | Module name | Function | Procedure | Description |
 | :---------- | :------: | :-------: | :---------- |
