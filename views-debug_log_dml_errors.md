@@ -133,7 +133,7 @@ END;
 
 
 
-##### 5) check log and generated MERGE statement
+##### 5) check log and generated zMERGE statement
 
 ```sql
 SELECT
@@ -150,4 +150,52 @@ WHERE l.log_id IS NOT NULL
 ORDER BY e.log_id DESC;
 ```
 
+Example of generated `MERGE` queries:
+
+<table><tr><td>
+
+```sql
+MERGE INTO demo_dml_errors t
+USING (
+    SELECT
+        'NOT_A_NUMBER'  AS id,      -- NUMBER
+        'NAME'          AS name,    -- VARCHAR2(30)
+        ''              AS rid
+    FROM DUAL
+) s ON (s.rid = t.ROWID)
+WHEN NOT MATCHED
+THEN INSERT (
+    t.id,
+    t.name
+)
+VALUES (
+    'NOT_A_NUMBER',
+    'NAME'
+);
+```
+
+</td>
+<td>
+
+```sql
+MERGE INTO demo_dml_errors t
+USING (
+    SELECT
+        'NOT_A_NUMBER'          AS id,      -- NUMBER
+        'AAAhE1AAHAAABD/AAA'    AS rid
+    FROM DUAL
+    UNION ALL
+    SELECT
+        TO_CHAR(id),
+        '^' AS rid
+    FROM demo_dml_errors
+    WHERE ROWID = 'AAAhE1AAHAAABD/AAA'
+) s ON (s.rid = t.ROWID)
+WHEN MATCHED
+THEN UPDATE SET
+    t.id = s.id;
+```
+<br />
+
+</td></tr></table>
 <br />
