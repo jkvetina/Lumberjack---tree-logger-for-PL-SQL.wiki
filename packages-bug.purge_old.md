@@ -15,7 +15,7 @@ PROCEDURE purge_old;
 <!-- END -->
 
 <!-- SOURCE_CODE -->
-<details><summary>Show code (63 lines)</summary><p>
+<details><summary>Show code (45 lines)</summary><p>
 
 ```sql
 PROCEDURE purge_old AS
