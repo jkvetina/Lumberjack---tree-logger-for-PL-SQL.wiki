@@ -63,24 +63,6 @@ BEGIN
         bug.log_result(c.partition_name, partition_date, count_before, count_after);
     END LOOP;
 END;
-
-BEGIN
-
--- prepare collections when session starts
--- load whitelist/blacklist data from logs_tracing table
-SELECT t.*
-BULK COLLECT INTO rows_whitelist
-FROM debug_log_tracking t
-WHERE t.track   = 'Y'
-    AND ROWNUM  <= rows_limit;
---
-SELECT t.*
-BULK COLLECT INTO rows_blacklist
-FROM debug_log_tracking t
-WHERE t.track   = 'N'
-    AND ROWNUM  <= rows_limit;
-
-END;
 ```
 </p></details>
 <!-- END -->
