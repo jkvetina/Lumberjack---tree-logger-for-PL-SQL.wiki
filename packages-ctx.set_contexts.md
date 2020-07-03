@@ -12,9 +12,49 @@ You might want to check also [`ctx.get_contexts`](./packages-ctx.get_contexts) p
 
 
 #### Signature <!-- SIGNATURE -->
+
+```sql
+PROCEDURE set_contexts (
+    in_payload          contexts.payload%TYPE
+);
+```
 <!-- END -->
 
 <!-- SOURCE_CODE -->
+<details><summary>Show code (29 lines)</summary><p>
+
+```sql
+PROCEDURE set_contexts (
+    in_payload          contexts.payload%TYPE
+) AS
+BEGIN
+    IF in_payload IS NULL THEN
+        RETURN;
+    END IF;
+
+    -- parse payload and store it in SYS_CONTEXT
+    FOR c IN (
+        WITH r AS (
+            SELECT REGEXP_SUBSTR(in_payload, '[^' || ctx.splitter_rows || ']+', 1, LEVEL) AS row_
+            FROM DUAL
+            CONNECT BY LEVEL <= REGEXP_COUNT(in_payload, '[' || ctx.splitter_rows || ']')
+        )
+        SELECT
+            SUBSTR(r.row_, 1, INSTR(r.row_, ctx.splitter_values) - 1)   AS attribute,
+            SUBSTR(r.row_, INSTR(r.row_, ctx.splitter_values) + 1)      AS value
+        FROM r
+    ) LOOP
+        ctx.set_context (
+            in_name     => c.attribute,
+            in_value    => c.value
+        );
+    END LOOP;
+EXCEPTION
+WHEN NO_DATA_FOUND THEN
+    NULL;
+END;
+```
+</p></details>
 <!-- END -->
 <br />
 

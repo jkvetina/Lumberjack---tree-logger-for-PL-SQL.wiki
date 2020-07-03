@@ -86,7 +86,7 @@ BEGIN
     WHERE e.log_id = in_scheduler_id;
 
     -- recover app context values from log and set user
-    ctx.apply_contexts(rec_contexts);
+    ctx.get_contexts(rec_contexts);
     ctx.set_user_id(rec_user_id);
     --
     -- FIX THIS SHIT^ missing parent_id

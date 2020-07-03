@@ -10,9 +10,45 @@ This procedure stores current contexts into [`contexts`](./tables-contexts) tabl
 
 
 #### Signature <!-- SIGNATURE -->
+
+```sql
+PROCEDURE update_contexts;
+```
 <!-- END -->
 
 <!-- SOURCE_CODE -->
+<details><summary>Show code (27 lines)</summary><p>
+
+```sql
+PROCEDURE update_contexts
+AS
+    PRAGMA AUTONOMOUS_TRANSACTION;
+    --
+    rec                 contexts%ROWTYPE;
+BEGIN
+    rec.app_id          := NVL(ctx.get_app_id(), 0);
+    rec.user_id         := ctx.get_user_id();
+    rec.session_apex    := NVL(ctx.get_session_apex(),  0);
+    rec.session_db      := NVL(ctx.get_session_db(),    0);
+    rec.payload         := ctx.get_payload();
+    rec.updated_at      := SYSTIMESTAMP;
+    --
+    bug.log_module(rec.user_id, rec.session_apex, rec.session_db);
+    --
+    UPDATE contexts SET ROW = rec;
+    --
+    IF SQL%ROWCOUNT = 0 THEN
+        INSERT INTO contexts VALUES rec;
+    END IF;
+    --
+    COMMIT;
+EXCEPTION
+WHEN OTHERS THEN
+    ROLLBACK;
+    RAISE;
+END;
+```
+</p></details>
 <!-- END -->
 <br />
 
