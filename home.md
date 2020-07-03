@@ -11,7 +11,7 @@ If you like my work, please consider donation.
 
 
 
-### Objects
+### Objects to start with
 
 #### Tables
 - [`debug_log`](./tables-debug_log)
