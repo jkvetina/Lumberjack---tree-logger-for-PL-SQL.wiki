@@ -41,12 +41,12 @@ ORDER BY total_time DESC, p.name, p.module_name, p.overload;
 <!-- TABLE -->
 | ID | Column name                    | Data type        | NN  | PK  | Comment |
 | -: | :----------------------------- | :--------------- | :-: | :-: | :------ |
-|  1 | NAME                           | VARCHAR2(128)    | N | N |  |
-|  2 | MODULE_NAME                    | VARCHAR2(128)    | N | N |  |
-|  3 | MODULE_TYPE                    | VARCHAR2(18)     | N | N |  |
-|  4 | OVERLOAD                       | NUMBER           | N | N |  |
-|  5 | TOTAL_TIME                     | NUMBER           | N | N |  |
-|  6 | MODULE_PERC                    | NUMBER           | N | N |  |
+|  1 | NAME                           | VARCHAR2(128)    | N | N | Object/package name |
+|  2 | MODULE_NAME                    | VARCHAR2(128)    | N | N | Name of module (function/procedure) |
+|  3 | MODULE_TYPE                    | VARCHAR2(18)     | N | N | Module type |
+|  4 | OVERLOAD                       | NUMBER           | N | N | Overload ID |
+|  5 | TOTAL_TIME                     | NUMBER           | N | N | Time spent on module |
+|  6 | MODULE_PERC                    | NUMBER           | N | N | Percentage of total time spent on module |
 <!-- END -->
 <br />
 
