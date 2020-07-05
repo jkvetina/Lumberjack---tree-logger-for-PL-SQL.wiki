@@ -1,4 +1,4 @@
-# `debug_log_tracking` table
+# `debug_log_setup` table
 
 Source code: [`debug_log_tracking`](../blob/master/tables/debug_log_tracking.sql)
 
