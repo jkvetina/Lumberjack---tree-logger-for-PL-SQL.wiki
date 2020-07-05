@@ -12,7 +12,6 @@
 - [`debug_log_tree`](./views-debug_log_tree)
 - [`debug_log_dml`](./views-debug_log_dml)
 - [`debug_log_profiler`](./views-debug_log_profiler)
-- [`debug_log_check_modules`](./views-debug_log_check_modules)
 
 #### Packages overview
 - [`bug`](./packages-bug)
