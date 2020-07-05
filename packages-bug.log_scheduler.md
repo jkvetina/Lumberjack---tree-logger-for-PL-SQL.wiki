@@ -60,7 +60,7 @@ END;
 
 ### Minimal example
 
-##### 1) create job procedure
+#### 1) create job procedure
 
 ```sql
 CREATE OR REPLACE PROCEDURE run_job_something (
@@ -84,7 +84,7 @@ END;
 
 
 
-##### 2) create and start job by user
+#### 2) create and start job by user
 
 ```sql
 DECLARE
@@ -119,7 +119,7 @@ END;
 
 
 
-##### 3) check log table
+#### 3) check log table
 
 ```sql
 SELECT t.log_id, t.user_id, t.flag, t.action_name, t.module_name, t.contexts, t.session_db

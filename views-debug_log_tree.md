@@ -38,7 +38,7 @@ ORDER SIBLINGS BY e.log_id;
 
 ### Minimal example
 
-##### 1) run your code or get `log_id` from `debug_log` table
+#### 1) run your code or get `log_id` from `debug_log` table
 
 ```sql
 BEGIN
@@ -49,7 +49,7 @@ END;
 
 
 
-##### 2) assign latest (or selected) `log_id` via `bug.set_tree_id`
+#### 2) assign latest (or selected) `log_id` via `bug.set_tree_id`
 
 ```sql
 BEGIN
@@ -60,7 +60,7 @@ END;
 
 
 
-##### 3) select `debug_log_tree` view
+#### 3) select `debug_log_tree` view
 
 ```sql
 SELECT

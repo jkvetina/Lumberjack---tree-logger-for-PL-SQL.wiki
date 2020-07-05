@@ -42,7 +42,7 @@ WHERE ROWNUM = 0;
 
 ### Minimal example
 
-##### 1) create testing table (or use any you already have)
+#### 1) create testing table (or use any you already have)
 
 ```sql
 --DROP TABLE demo_dml_errors PURGE;
@@ -62,7 +62,7 @@ CREATE TABLE demo_dml_errors (
 
 
 
-##### 2) create DML ERR table
+#### 2) create DML ERR table
 
 The `debug_log_dml` view is refreshed automatically.
 
@@ -77,7 +77,7 @@ END;
 
 
 
-##### 3) create insert or update with `LOG ERRORS INTO` clause and value error
+#### 3) create insert or update with `LOG ERRORS INTO` clause and value error
 
 Following `INSERT` will fail because you cant store strings in number column.
 
@@ -117,7 +117,7 @@ END;
 
 
 
-##### 4) process rows in `demo_dml_errors_e$` table
+#### 4) process rows in `demo_dml_errors_e$` table
 
 With `LOG ERRORS INTO` clause you will have record in `demo_dml_errors_e$` table with passed values.
 The added value is in `bug.process_dml_errors` procedure will convert this row to `MERGE` statement
@@ -138,7 +138,7 @@ END;
 
 
 
-##### 5) check log and generated zMERGE statement
+#### 5) check log and generated zMERGE statement
 
 ```sql
 SELECT
