@@ -12,7 +12,11 @@ CREATE OR REPLACE VIEW debug_log_dml (
     log_id, action, table_name, table_rowid, dml_rowid, err_message
 ) AS
 SELECT 0, '-', '-', 'UROWID', ROWID, '-'
-FROM DUAL;
+FROM DUAL
+--
+-- THIS VIEW IS GENERATED
+--
+WHERE ROWNUM = 0;
 ```
 <!-- END -->
 </p></details>
@@ -22,15 +26,16 @@ FROM DUAL;
 
 #### View description
 
-| ID | Column name                    | Data type        | Comment |
-| -: | :----------------------------- | :--------------- | :------ |
-|  1 | LOG_ID                         | NUMBER           | Related log_id from debug_log table |
-|  2 | ACTION                         | VARCHAR2(1)      | I, U, D as DML action/operation |
-|  3 | TABLE_NAME                     | VARCHAR2(30)     | Table name where error occured |
-|  4 | TABLE_ROWID                    | VARCHAR2(30)     | ROWID from target table |
-|  5 | DML_ROWID                      | ROWID            | ROWID from DML ERR table |
-|  6 | ERR_MESSAGE                    | VARCHAR2(2000)   | Error message |
-
+<!-- TABLE -->
+| ID | Column name                    | Data type        | NN  | PK  | Comment |
+| -: | :----------------------------- | :--------------- | :-: | :-: | :------ |
+|  1 | LOG_ID                         | NUMBER           | N | N | Related log_id from debug_log table |
+|  2 | ACTION                         | CHAR(1)          | N | N | I, U, D as DML action/operation |
+|  3 | TABLE_NAME                     | CHAR(1)          | N | N | Table name where error occured |
+|  4 | TABLE_ROWID                    | CHAR(6)          | N | N | ROWID from target table |
+|  5 | DML_ROWID                      | ROWID            | N | N | ROWID from DML ERR table |
+|  6 | ERR_MESSAGE                    | CHAR(1)          | N | N | Error message |
+<!-- END -->
 <br />
 
 
