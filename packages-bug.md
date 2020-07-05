@@ -74,7 +74,7 @@ Best way to start is with [`debug_log_lobs`](./tables-debug_log_lobs) table.
 
 ### Procedures related to DML error handling
 
-Best way to start is with [`debug_log_dml_errors`](./views-debug_log_dml_errors) view.
+Best way to start is with [`debug_log_dml`](./views-debug_log_dml) view.
 
 | Module name | Function | Procedure | Description |
 | :---------- | :------: | :-------: | :---------- |
@@ -82,6 +82,6 @@ Best way to start is with [`debug_log_dml_errors`](./views-debug_log_dml_errors)
 | [`process_dml_errors`](./packages-bug.process_dml_errors)         |   | Y | Maps existing DML errors to proper branches in `debug_log` table |
 | [`drop_dml_tables`](./packages-bug.drop_dml_tables)               |   | Y | Drops DML ERR tables |
 | [`create_dml_tables`](./packages-bug.create_dml_tables)           |   | Y | Recreates DML ERR tables |
-| [`create_dml_errors_view`](./packages-bug.create_dml_errors_view) |   | Y | Recreates `debug_log_dml_errors` view for all `_E$` tables |
+| [`create_dml_errors_view`](./packages-bug.create_dml_errors_view) |   | Y | Recreates `debug_log_dml` view for all `_E$` tables |
 
 <br />
