@@ -62,18 +62,18 @@ WHERE p.runid           = x.profiler_id
 <!-- TABLE -->
 | ID | Column name                    | Data type        | NN  | PK  | Comment |
 | -: | :----------------------------- | :--------------- | :-: | :-: | :------ |
-|  1 | NAME                           | VARCHAR2(128)    | N | N |  |
-|  2 | TYPE                           | VARCHAR2(12)     | N | N |  |
-|  3 | LINE                           | NUMBER           | N | N |  |
-|  4 | TOTAL_OCCUR                    | NUMBER           | N | N |  |
-|  5 | TOTAL_TIME                     | NUMBER           | N | N |  |
-|  6 | MAX_TIME                       | NUMBER           | N | N |  |
-|  7 | BLOCK                          | NUMBER           | N | N |  |
-|  8 | COL                            | NUMBER           | N | N |  |
-|  9 | COVERED                        | NUMBER(1)        | N | N |  |
-| 10 | SOURCE_LINE                    | VARCHAR2(4000)   | N | N |  |
-| 11 | PROFILER_ID                    | NUMBER           | N | N |  |
-| 12 | COVERAGE_ID                    | NUMBER           | N | N |  |
+|  1 | NAME                           | VARCHAR2(128)    | N | N | Object name |
+|  2 | TYPE                           | VARCHAR2(12)     | N | N | Object type |
+|  3 | LINE                           | NUMBER           | N | N | Line in source code |
+|  4 | TOTAL_OCCUR                    | NUMBER           | N | N | Number of occurences |
+|  5 | TOTAL_TIME                     | NUMBER           | N | N | Time spent on module |
+|  6 | MAX_TIME                       | NUMBER           | N | N | Time spent on one iteration |
+|  7 | BLOCK                          | NUMBER           | N | N | Block from coverage |
+|  8 | COL                            | NUMBER           | N | N | Column from source line |
+|  9 | COVERED                        | NUMBER(1)        | N | N | Covered flag |
+| 10 | SOURCE_LINE                    | VARCHAR2(4000)   | N | N | Source line |
+| 11 | PROFILER_ID                    | NUMBER           | N | N | Profiler ID |
+| 12 | COVERAGE_ID                    | NUMBER           | N | N | Coverage ID |
 <!-- END -->
 <br />
 
