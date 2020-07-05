@@ -77,3 +77,76 @@ WHERE p.runid           = x.profiler_id
 <!-- END -->
 <br />
 
+
+
+### Minimal example
+
+#### 1) create profiler request
+
+Start `DBMS_PROFILER` and `DBMS_PLSQL_CODE_COVERAGE` for user_id `JKVETINA` when `CTX.INIT` procedure is called.
+
+```sql
+INSERT INTO debug_log_setup (user_id, module_name, flag, track, profiler, hprof, coverage)
+VALUES (
+    'JKVETINA', 'CTX.INIT', '%', 'Y', 'Y', 'N', 'Y'
+);
+```
+
+<br />
+
+
+
+#### 2) run your code
+
+It can be run manually, or within your app or even via job/scheduler.
+
+```sql
+BEGIN
+    bug.log_module('PROFILER_DEMO');
+    --
+    ctx.set_user_id('JKVETINA');
+    ctx.init();                            -- selected trigger for profiler
+    --
+    NULL;                                  -- your code
+    --
+    bug.update_timer();                    -- this is important, it stops profiler
+    bug.set_tree_id(bug.get_root_id());    -- to prepare debug_log* views
+END;
+/
+```
+
+<br />
+
+
+
+#### 3) check collected data
+
+```sql
+SELECT
+    p.*,
+    ROUND(p.total_time / SUM(p.total_time) OVER() * 100, 2) AS module_perc
+FROM (
+    SELECT
+        p.name,
+        m.name              AS module_name,
+        m.type              AS module_type,
+        m.overload,
+        SUM(p.total_time)   AS total_time
+    FROM debug_log_profiler p
+    LEFT JOIN debug_log_modules m
+        ON m.object_name    = p.name
+        AND m.object_type   = p.type
+        AND p.line          BETWEEN m.start_line AND m.end_line
+    WHERE p.total_time      > 0
+    GROUP BY p.name, m.name, m.type, m.overload
+) p
+ORDER BY total_time DESC, p.name, p.module_name, p.overload;
+```
+
+```sql
+SELECT p.*
+FROM debug_log_profiler p
+ORDER BY 1, 2, 3;
+```
+
+<br />
