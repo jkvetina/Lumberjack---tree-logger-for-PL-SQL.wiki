@@ -15,18 +15,20 @@ PROCEDURE init;
 <!-- END -->
 
 <!-- SOURCE_CODE -->
-<details><summary>Show code (10 lines)</summary><p>
+<details><summary>Show code (12 lines)</summary><p>
 
 ```sql
 PROCEDURE init AS
 BEGIN
+    bug.log_module();
+    --
     DBMS_SESSION.CLEAR_ALL_CONTEXT(ctx.app_namespace);
     DBMS_SESSION.CLEAR_IDENTIFIER();
     --
     DBMS_APPLICATION_INFO.SET_MODULE (
         module_name => NULL,
         action_name => NULL
-    ); 
+    );
 END;
 ```
 </p></details>

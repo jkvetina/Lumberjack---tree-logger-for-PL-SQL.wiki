@@ -22,7 +22,7 @@ RETURN debug_log.app_id%TYPE;
 FUNCTION get_app_id
 RETURN debug_log.app_id%TYPE AS
 BEGIN
-    RETURN SYS_CONTEXT('APEX$SESSION', 'APP_ID');
+    RETURN TO_NUMBER(SYS_CONTEXT('APEX$SESSION', 'APP_ID'));
 END;
 ```
 </p></details>

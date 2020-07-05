@@ -35,7 +35,7 @@ BEGIN
     bug.log_module(in_log_id, in_lob_name);
     --
     rec.log_id          := log_id.NEXTVAL;
-    rec.parent_log      := NVL(in_log_id, recent_log_id);
+    rec.log_parent      := NVL(in_log_id, recent_log_id);
     rec.payload_blob    := in_payload;
     rec.lob_name        := in_lob_name;
     rec.lob_length      := DBMS_LOB.GETLENGTH(rec.payload_blob);

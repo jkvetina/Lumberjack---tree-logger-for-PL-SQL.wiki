@@ -32,7 +32,7 @@ PROCEDURE log_progress (
     slno                BINARY_INTEGER;
     rec                 debug_log%ROWTYPE;
 BEGIN
-    bug.get_caller (   -- basically who called this
+    bug.get_caller (        -- basically who called this
         out_module_name     => rec.module_name,
         out_module_line     => rec.module_line,
         out_module_depth    => rec.module_depth,

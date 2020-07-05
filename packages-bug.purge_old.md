@@ -31,7 +31,7 @@ BEGIN
         SELECT l.log_id
         FROM debug_log e
         JOIN debug_log_lobs l
-            ON l.parent_log = e.log_id
+            ON l.log_parent = e.log_id
         WHERE e.created_at < TRUNC(SYSDATE) - bug.table_rows_max_age
     );
 
