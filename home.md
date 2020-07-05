@@ -20,7 +20,7 @@ If you like my work, please consider donation.
 
 #### Views
 - [`debug_log_tree`](./views-debug_log_tree)
-- [`debug_log_dml`](./views-debug_log_dm)
+- [`debug_log_dml`](./views-debug_log_dml)
 - [`debug_log_profiler`](./views-debug_log_profiler)
 
 #### Packages
