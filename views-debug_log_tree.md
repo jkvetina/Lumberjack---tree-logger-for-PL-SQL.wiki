@@ -1,6 +1,6 @@
 # `debug_log_tree` view
 
-Repository: [`debug_log_tree`](../blob/master/tables/debug_log_tree.sql)
+Repository: [`debug_log_tree`](../blob/master/views/debug_log_tree.sql)
 
 <details><summary>Show code</summary><p><!-- VIEW -->
 
