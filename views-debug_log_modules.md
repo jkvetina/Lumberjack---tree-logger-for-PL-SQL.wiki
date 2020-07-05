@@ -2,8 +2,6 @@
 
 Repository: [`debug_log_modules`](../blob/master/views/debug_log_modules.sql)
 
-...
-
 <details><summary>Show code</summary><p><!-- VIEW -->
 
 ```sql
