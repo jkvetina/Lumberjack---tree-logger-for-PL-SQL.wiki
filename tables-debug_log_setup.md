@@ -1,6 +1,6 @@
 # `debug_log_setup` table
 
-Source code: [`debug_log_tracking`](../blob/master/tables/debug_log_tracking.sql)
+Source code: [`debug_log_setup`](../blob/master/tables/debug_log_setup.sql)
 
 Description of table which is used to adjust what is logged and what not.
 

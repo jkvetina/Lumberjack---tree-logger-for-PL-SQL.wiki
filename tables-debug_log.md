@@ -71,7 +71,7 @@ Different flags are used to distinguish different types of logs.\
 You can change or add new flags in [`bug`](../blob/master/packages/bug.spec.sql) package specification.\
 Every flag has its own `bug.log_*` modules.
 
-> Logging can be adjusted per flag, see [`debug_log_tracking`](./tables-debug_log_tracking) table.
+> Logging can be adjusted per flag, see [`debug_log_setup`](./tables-debug_log_setup) table.
 
 |  Flag | Module name | Function | Procedure | Description | Action name |
 | :---: | :---------- | :------: | :-------: | :---------- | :---------: |
