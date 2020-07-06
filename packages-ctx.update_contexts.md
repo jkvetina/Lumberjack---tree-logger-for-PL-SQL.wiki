@@ -57,13 +57,18 @@ END;
 ### Minimal example
 
 ```sql
-PROCEDURE your_procedure AS
 BEGIN
     bug.log_module();
+
+    -- set contexts
+    ctx.set_context('STRING',   'Hello World');
+    ctx.set_context('NUMBER',   3.1415);
+    ctx.set_context('DATE',     SYSDATE);
 
     -- store current contexts into contexts table
     ctx.update_contexts();
 END;
+/
 ```
 
 Check `contexts` table:
