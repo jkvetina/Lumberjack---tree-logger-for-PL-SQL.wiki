@@ -89,8 +89,8 @@ BEGIN
     ctx.get_contexts(rec_contexts);
     ctx.set_user_id(rec_user_id);
     --
-    -- FIX THIS SHIT^ missing parent_id
-    -- cant put it after out_log_id either because it break tree
+    -- @TODO missing parent_id
+    -- @TODO cant put it after out_log_id either because it break tree
     --
 
     -- create log as the last action in this procedure

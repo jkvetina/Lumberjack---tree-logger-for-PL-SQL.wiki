@@ -20,7 +20,7 @@ PROCEDURE get_caller (
 <!-- END -->
 
 <!-- SOURCE_CODE -->
-<details><summary>Show code (58 lines)</summary><p>
+<details><summary>Show code (68 lines)</summary><p>
 
 ```sql
 PROCEDURE get_caller (
@@ -40,7 +40,12 @@ BEGIN
             curr_module LIKE $$PLSQL_UNIT || '.LOG__'    -- skip target function
             OR UTL_CALL_STACK.UNIT_LINE(i) IS NULL;     -- skip DML queries
         --
-        DBMS_OUTPUT.PUT_LINE('  CALLSTACK: ' || (UTL_CALL_STACK.DYNAMIC_DEPTH - i + 1) || '|' || UTL_CALL_STACK.CONCATENATE_SUBPROGRAM(UTL_CALL_STACK.SUBPROGRAM(i)));
+        IF bug.output_enabled THEN
+            DBMS_OUTPUT.PUT_LINE('  CALLSTACK: ' ||
+                (UTL_CALL_STACK.DYNAMIC_DEPTH - i + 1) || '|' ||
+                UTL_CALL_STACK.CONCATENATE_SUBPROGRAM(UTL_CALL_STACK.SUBPROGRAM(i))
+            );
+        END IF;
 
         -- first call to this package stops the search
         IF curr_module LIKE $$PLSQL_UNIT || '.%' THEN
@@ -51,7 +56,9 @@ BEGIN
             curr_index          := out_module_depth || '|' || out_module_name;
             parent_index        := curr_index;
             --
-            --DBMS_OUTPUT.PUT_LINE('  CURRENT = ' || curr_index);
+            IF bug.output_enabled THEN
+                DBMS_OUTPUT.PUT_LINE('  CURRENT = ' || curr_index);
+            END IF;
 
             -- create child
             IF curr_module IN (fn_log_module, fn_log_action) THEN
@@ -63,8 +70,9 @@ BEGIN
                 -- recover parent index
                 BEGIN
                     parent_index := (UTL_CALL_STACK.DYNAMIC_DEPTH - i - 1) || '|' || UTL_CALL_STACK.CONCATENATE_SUBPROGRAM(UTL_CALL_STACK.SUBPROGRAM(i + 2));
-                    DBMS_OUTPUT.PUT_LINE('  PARENT  = ' || parent_index);
-                    --
+                    IF bug.output_enabled THEN
+                        DBMS_OUTPUT.PUT_LINE('  PARENT  = ' || parent_index);
+                    END IF;
                 EXCEPTION
                 WHEN BAD_DEPTH THEN
                     NULL;
@@ -74,7 +82,9 @@ BEGIN
             -- recover parent_id
             IF map_modules.EXISTS(parent_index) THEN
                 out_parent_id := NULLIF(map_modules(parent_index), recent_log_id);
-                DBMS_OUTPUT.PUT_LINE('  PARENT  = ' || out_parent_id);
+                IF bug.output_enabled THEN
+                    DBMS_OUTPUT.PUT_LINE('  PARENT  = ' || out_parent_id);
+                END IF;
             END IF;
             --
             EXIT;  -- break

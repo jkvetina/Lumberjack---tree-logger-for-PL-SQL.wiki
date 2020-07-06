@@ -18,7 +18,7 @@ PROCEDURE update_map (
 <!-- END -->
 
 <!-- SOURCE_CODE -->
-<details><summary>Show code (8 lines)</summary><p>
+<details><summary>Show code (11 lines)</summary><p>
 
 ```sql
 PROCEDURE update_map (
@@ -26,7 +26,10 @@ PROCEDURE update_map (
     in_log_id       debug_log.log_id%TYPE
 ) AS
 BEGIN
-    DBMS_OUTPUT.PUT_LINE('  UPDATE_MAP: ' || in_map_index || ' = ' || in_log_id);
+    IF bug.output_enabled THEN
+        DBMS_OUTPUT.PUT_LINE('  UPDATE_MAP: ' || in_map_index || ' = ' || in_log_id);
+    END IF;
+    --
     map_modules(in_map_index) := in_log_id;
 END;
 ```

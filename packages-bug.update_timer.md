@@ -22,7 +22,7 @@ PROCEDURE update_timer (
 <!-- END -->
 
 <!-- SOURCE_CODE -->
-<details><summary>Show code (48 lines)</summary><p>
+<details><summary>Show code (52 lines)</summary><p>
 
 ```sql
 PROCEDURE update_timer (
@@ -44,14 +44,18 @@ BEGIN
     -- stop profilers
     $IF $$PROFILER_INSTALLED $THEN
         IF NVL(in_log_id, rec.log_parent) IN (curr_profiler_id, parent_profiler_id) THEN
-            DBMS_OUTPUT.PUT_LINE('> STOP_PROFILER');
+            IF bug.output_enabled THEN
+                DBMS_OUTPUT.PUT_LINE('  > STOP_PROFILER');
+            END IF;
             DBMS_PROFILER.STOP_PROFILER;
         END IF;
     $END    
     --
     $IF $$COVERAGE_INSTALLED $THEN
         IF NVL(in_log_id, rec.log_parent) IN (curr_coverage_id, parent_coverage_id) THEN
-            DBMS_OUTPUT.PUT_LINE('> STOP_COVERAGE');
+            IF bug.output_enabled THEN
+                DBMS_OUTPUT.PUT_LINE('  > STOP_COVERAGE');
+            END IF;
             DBMS_PLSQL_CODE_COVERAGE.STOP_COVERAGE;
         END IF;
     $END    
