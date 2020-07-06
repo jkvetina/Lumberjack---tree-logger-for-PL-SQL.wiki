@@ -23,6 +23,32 @@ Whitelisted row (`track = "Y"`) precedes blacklisted (`track = "N"`) row and you
 
 
 
+#### `debug_log_setup.user_id`
+
+User id with `%` as possible wild flag (`LIKE` clause).
+
+<br />
+
+
+
+#### `debug_log_setup.module_name`
+
+Module name (package.procedure/function) with `%` as possible wild flag (`LIKE` clause).
+
+<br />
+
+
+
+#### `debug_log_setup.flag`
+
+Flag from `bug` package specification with `%` as possible wild flag (`LIKE` clause).
+
+<br />
+
+
+
+### Data examples
+
 #### Log specific flag only for some users
 
 | User_id  | Module_name | Flag | Track | Description |
