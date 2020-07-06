@@ -60,7 +60,11 @@ END;
 BEGIN
     bug.log_module();
 
-    -- set contexts
+    -- login user for anonymous blocks, otherwise user should be set by app
+    ctx.init();
+    ctx.set_user_id('JKVETINA');
+
+    -- set some contexts
     ctx.set_context('STRING',   'Hello World');
     ctx.set_context('NUMBER',   3.1415);
     ctx.set_context('DATE',     SYSDATE);
@@ -78,5 +82,9 @@ SELECT c.*
 FROM contexts c
 ORDER BY c.updated_at DESC;
 ```
+
+| App ID | User ID | Session APEX | Session DB | Payload | Updated At |
+| -----: | :------ | -----------: | ---------: | :------ | :--------: |
+| 0 | `JKVETINA` | 0 | 263.56192 | DATE=2020-07-06 09:01;NUMBER=3.1415;STRING=Hello World; | `SYSTIMESTAMP` |
 
 <br />
