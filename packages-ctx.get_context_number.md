@@ -11,22 +11,31 @@ body: [`ctx.get_context_number`](../blob/master/packages/ctx.sql#get_context_num
 
 ```sql
 FUNCTION get_context_number (
-    in_name     VARCHAR2
+    in_name     VARCHAR2,
+    in_raise    VARCHAR2    := 'Y'  -- boolean for SQL
 )
 RETURN NUMBER;
 ```
 <!-- END -->
 
 <!-- SOURCE_CODE -->
-<details><summary>Show code (7 lines)</summary><p>
+<details><summary>Show code (15 lines)</summary><p>
 
 ```sql
 FUNCTION get_context_number (
-    in_name     VARCHAR2
+    in_name     VARCHAR2,
+    in_raise    VARCHAR2    := 'Y'  -- boolean for SQL
 )
 RETURN NUMBER AS
 BEGIN
     RETURN TO_NUMBER(SYS_CONTEXT(ctx.app_namespace, in_name));
+EXCEPTION
+WHEN OTHERS THEN
+    IF in_raise = 'Y' THEN
+        RAISE;
+    END IF;
+    --
+    RETURN NULL;
 END;
 ```
 </p></details>

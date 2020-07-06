@@ -18,7 +18,7 @@ RETURN VARCHAR2;
 <!-- END -->
 
 <!-- SOURCE_CODE -->
-<details><summary>Show code (7 lines)</summary><p>
+<details><summary>Show code (9 lines)</summary><p>
 
 ```sql
 FUNCTION get_client_id (
@@ -26,7 +26,9 @@ FUNCTION get_client_id (
 )
 RETURN VARCHAR2 AS
 BEGIN
-    RETURN NVL(in_user_id, ctx.get_user_id()) || ':' || NVL(ctx.get_session_apex(), SYS_CONTEXT('USERENV', 'SESSIONID'));
+    RETURN
+        NVL(in_user_id, ctx.get_user_id()) || ':' ||
+        NVL(ctx.get_session_apex(), SYS_CONTEXT('USERENV', 'SESSIONID'));
 END;
 ```
 </p></details>

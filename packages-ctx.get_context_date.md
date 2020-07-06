@@ -11,22 +11,31 @@ body: [`ctx.get_context_date`](../blob/master/packages/ctx.sql#get_context_date)
 
 ```sql
 FUNCTION get_context_date (
-    in_name     VARCHAR2
+    in_name     VARCHAR2,
+    in_raise    VARCHAR2    := 'Y'  -- boolean for SQL
 )
 RETURN DATE;
 ```
 <!-- END -->
 
 <!-- SOURCE_CODE -->
-<details><summary>Show code (7 lines)</summary><p>
+<details><summary>Show code (15 lines)</summary><p>
 
 ```sql
 FUNCTION get_context_date (
-    in_name     VARCHAR2
+    in_name     VARCHAR2,
+    in_raise    VARCHAR2    := 'Y'  -- boolean for SQL
 )
 RETURN DATE AS
 BEGIN
-    RETURN TO_DATE(SYS_CONTEXT(ctx.app_namespace, in_name), 'YYYY-MM-DD');
+    RETURN TO_DATE(SYS_CONTEXT(ctx.app_namespace, in_name), 'YYYY-MM-DD HH24:MI:SS');
+EXCEPTION
+WHEN OTHERS THEN
+    IF in_raise = 'Y' THEN
+        RAISE;
+    END IF;
+    --
+    RETURN NULL;
 END;
 ```
 </p></details>
