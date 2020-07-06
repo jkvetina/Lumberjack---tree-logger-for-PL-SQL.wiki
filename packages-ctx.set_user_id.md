@@ -3,6 +3,10 @@
 Repository spec: [`ctx.set_user_id`](../blob/master/packages/ctx.spec.sql#set_user_id),
 body: [`ctx.set_user_id`](../blob/master/packages/ctx.sql#set_user_id)
 
+This is a trusted procedure. There is no user verification. If you set a user_id, it is set.
+
+Current user_id can be retrieved by [`ctx.get_user_id`](./packages-ctx.get_user_id).
+
 <br />
 
 
