@@ -68,3 +68,22 @@ ORDER BY p.object_name, p.object_type, p.start_line;
 |  8 | LINES                          | NUMBER           | N | N | Lines |
 <!-- END -->
 <br />
+
+
+
+#### Short example
+
+| Object Name | Object Type | Name | Type | Overload | Start Line | End Line | Lines |
+| :---------- | :---------- | :--- | :--- | -------: | ---------: | -------: | ----: |
+| BUG | PACKAGE         | LOG_MODULE | FUNCTION     | 1 | 183 | 193 | 11 |
+| BUG | PACKAGE BODY    | LOG_MODULE | FUNCTION     | 1 | 316 | 333 | 18 |
+| BUG | PACKAGE         | LOG_MODULE | PROCEDURE    | 2 | 200 | 209 | 10 |
+| BUG | PACKAGE BODY    | LOG_MODULE | PROCEDURE    | 2 | 337 | 359 | 23 |
+| BUG | PACKAGE         | LOG_MODULE | PROCEDURE    | 3 | 216 | 223 | 8  |
+| BUG | PACKAGE BODY    | LOG_MODULE | PROCEDURE    | 3 | 363 | 391 | 29 |
+| BUG | PACKAGE         | LOG_ACTION | FUNCTION     | 1 | 225 | 236 | 12 |
+| BUG | PACKAGE BODY    | LOG_ACTION | FUNCTION     | 1 | 395 | 413 | 19 |
+| BUG | PACKAGE         | LOG_ACTION | PROCEDURE    | 2 | 243 | 253 | 11 |
+| BUG | PACKAGE BODY    | LOG_ACTION | PROCEDURE    | 2 | 417 | 441 | 25 |
+
+<br />
