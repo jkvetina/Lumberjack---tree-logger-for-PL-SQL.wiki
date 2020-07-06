@@ -56,6 +56,8 @@ END;
 
 ### Minimal example
 
+#### 1) set some contexts
+
 ```sql
 BEGIN
     bug.log_module();
@@ -75,7 +77,7 @@ END;
 /
 ```
 
-Check `contexts` table:
+#### 2) check `contexts` table
 
 ```sql
 SELECT c.*
