@@ -40,8 +40,8 @@ Description of main table with daily partitions based on `create_at` column.
 You dont need to worry about `debug_log.log_parent` value, it is retrieved automatically based on current callstack
 using private `bug.map_modules` and `bug.map_actions` arrays.
 
-> Set is done by [`bug.set_caller_module`](./packages-bug.set_caller_module) and [`bug.set_caller_action`](./packages-bug.set_caller_action) procedures.\
-> Get is done by [`bug.get_caller_info`](./packages-bug.get_caller_info) function (resp. procedure with OUT parameters).
+> Set is done by [`bug.update_map`](./packages-bug.update_map).\
+> Get is done by [`bug.get_caller`](./packages-bug.get_caller) function (resp. procedure with `OUT` parameters).
 
 <br />
 
