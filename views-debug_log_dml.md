@@ -126,7 +126,7 @@ END;
 ```
 
 
-#### 5) check log and generated zMERGE statement
+#### 5) check log and generated `MERGE` statement
 
 ```sql
 SELECT
