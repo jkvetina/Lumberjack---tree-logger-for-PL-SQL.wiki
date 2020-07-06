@@ -56,3 +56,48 @@ END;
 <!-- END -->
 <br />
 
+
+
+### Minimal example
+
+#### 1) set contexts
+
+```sql
+BEGIN
+    --bug.log_mobule();
+    --
+    ctx.set_context('STRING',   'Hello World');
+    ctx.set_context('NUMBER',   3.1415);
+    ctx.set_context('DATE',     SYSDATE);
+    --
+    ctx.update_contexts();
+END;
+/
+```
+
+<br />
+
+
+
+#### 2) verify contexts
+
+```sql
+SELECT
+    s.attribute,
+    s.value,
+    ctx.get_context(s.attribute)                        AS ctx_string,
+    ctx.get_context_number(s.attribute, NULL)           AS ctx_number,
+    ctx.get_context_date(s.attribute, NULL)             AS ctx_date,
+    ctx.get_context(s.attribute, 'YYYY-MM-DD', NULL)    AS ctx_date_only
+FROM session_context s
+WHERE s.namespace = 'APP'  -- ctx.app_namespace
+ORDER BY s.attribute;
+```
+
+| Attribute | Value | CTX String | CTX Number | CTX Date | CTX Date Only |
+| :-------- | :---- | :--------- | ---------: | :------: | :-----------: |
+| `DATE`    | 2020-07-06 08:15  | 2020-07-06 08:15  |           | 2020-07-06 08:15  | 2020-07-06    |
+| `NUMBER`  | 3.1415            | 3.1415            | 3.1415    |                   |               |
+| `STRING`  | Hello World       | Hello World       |           |                   |               |
+
+<br />
