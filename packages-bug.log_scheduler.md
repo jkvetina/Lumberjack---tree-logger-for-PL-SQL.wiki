@@ -83,7 +83,6 @@ END;
 ```
 
 
-
 #### 2) create and start job by user
 
 ```sql
@@ -116,7 +115,6 @@ BEGIN
     bug.set_tree_id(bug.get_root_id(log_id));  -- to prepare debug_log_tree view
 END;
 ```
-
 
 
 #### 3) check log table

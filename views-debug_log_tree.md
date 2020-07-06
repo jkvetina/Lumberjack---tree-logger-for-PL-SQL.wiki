@@ -48,7 +48,6 @@ END;
 ```
 
 
-
 #### 2) assign latest (or selected) `log_id` via `bug.set_tree_id`
 
 ```sql
@@ -57,7 +56,6 @@ BEGIN
 END;
 /
 ```
-
 
 
 #### 3) select `debug_log_tree` view

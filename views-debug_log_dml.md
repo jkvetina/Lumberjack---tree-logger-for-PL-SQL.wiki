@@ -58,9 +58,6 @@ CREATE TABLE demo_dml_errors (
 );
 ```
 
-<br />
-
-
 
 #### 2) create DML ERR table
 
@@ -72,9 +69,6 @@ BEGIN
 END;
 /
 ```
-
-<br />
-
 
 
 #### 3) create insert or update with `LOG ERRORS INTO` clause and value error
@@ -113,9 +107,6 @@ END;
 /
 ```
 
-<br />
-
-
 
 #### 4) process rows in `demo_dml_errors_e$` table
 
@@ -133,9 +124,6 @@ BEGIN
 END;
 /
 ```
-
-<br />
-
 
 
 #### 5) check log and generated zMERGE statement

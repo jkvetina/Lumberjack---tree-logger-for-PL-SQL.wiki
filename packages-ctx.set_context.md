@@ -75,9 +75,6 @@ END;
 /
 ```
 
-<br />
-
-
 
 #### 2) verify contexts
 

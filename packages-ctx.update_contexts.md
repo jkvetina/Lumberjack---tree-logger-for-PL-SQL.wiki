@@ -77,6 +77,7 @@ END;
 /
 ```
 
+
 #### 2) check `contexts` table
 
 ```sql
