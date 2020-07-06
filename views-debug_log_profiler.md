@@ -98,9 +98,6 @@ VALUES (
 );
 ```
 
-<br />
-
-
 
 #### 2) run your code
 
@@ -120,9 +117,6 @@ BEGIN
 END;
 /
 ```
-
-<br />
-
 
 
 #### 3) check collected data
