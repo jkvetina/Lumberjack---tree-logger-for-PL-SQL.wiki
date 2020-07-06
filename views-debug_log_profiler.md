@@ -83,7 +83,13 @@ WHERE p.runid           = x.profiler_id
 
 #### 1) create profiler request
 
-Start `DBMS_PROFILER` and `DBMS_PLSQL_CODE_COVERAGE` for user_id `JKVETINA` when `CTX.INIT` procedure is called.
+Start `DBMS_PROFILER` and `DBMS_PLSQL_CODE_COVERAGE` for user_id `JKVETINA` when `ctx.init` procedure is called.
+
+Profiling starts when `bug.log_module` is called from `ctx.init` and it ends when `bug.update_timer` is called for this event.
+
+| User_id  | Module_name | Flag | Track | Profiler | Coverage |
+| :------- | :---------- | :--: | :---: | :------: | :------: |
+| `JKVETINA` | `CTX.INIT` | `%` | `Y` | `Y` | `Y` |
 
 ```sql
 INSERT INTO debug_log_setup (user_id, module_name, flag, track, profiler, hprof, coverage)
