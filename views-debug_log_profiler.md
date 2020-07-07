@@ -22,6 +22,9 @@ SELECT
     s.name,
     s.type,
     s.line,
+    m.module_name,
+    m.module_type,
+    m.overload,
     d.total_occur,
     d.total_time,
     d.max_time,
@@ -40,6 +43,10 @@ JOIN user_source s
     AND s.type          = p.unit_type
     AND s.line          = d.line#
 CROSS JOIN x
+LEFT JOIN debug_log_modules m
+    ON m.package_name   = s.name
+    AND s.type          = 'PACKAGE BODY'
+    AND s.line          BETWEEN m.body_start AND m.body_end
 LEFT JOIN dbmspcc_units c
     ON  c.name          = s.name
     AND c.type          = s.type
@@ -65,15 +72,18 @@ WHERE p.runid           = x.profiler_id
 |  1 | NAME                           | VARCHAR2(128)    | N | N | Object name |
 |  2 | TYPE                           | VARCHAR2(12)     | N | N | Object type |
 |  3 | LINE                           | NUMBER           | N | N | Line in source code |
-|  4 | TOTAL_OCCUR                    | NUMBER           | N | N | Number of occurences |
-|  5 | TOTAL_TIME                     | NUMBER           | N | N | Time spent on module |
-|  6 | MAX_TIME                       | NUMBER           | N | N | Time spent on one iteration |
-|  7 | BLOCK                          | NUMBER           | N | N | Block from coverage |
-|  8 | COL                            | NUMBER           | N | N | Column from source line |
-|  9 | COVERED                        | NUMBER(1)        | N | N | Covered flag |
-| 10 | SOURCE_LINE                    | VARCHAR2(4000)   | N | N | Source line |
-| 11 | PROFILER_ID                    | NUMBER           | N | N | Profiler ID |
-| 12 | COVERAGE_ID                    | NUMBER           | N | N | Coverage ID |
+|  4 | MODULE_NAME                    | VARCHAR2(128)    | N | N |  |
+|  5 | MODULE_TYPE                    | VARCHAR2(18)     | N | N |  |
+|  6 | OVERLOAD                       | NUMBER           | N | N |  |
+|  7 | TOTAL_OCCUR                    | NUMBER           | N | N | Number of occurences |
+|  8 | TOTAL_TIME                     | NUMBER           | N | N | Time spent on module |
+|  9 | MAX_TIME                       | NUMBER           | N | N | Time spent on one iteration |
+| 10 | BLOCK                          | NUMBER           | N | N | Block from coverage |
+| 11 | COL                            | NUMBER           | N | N | Column from source line |
+| 12 | COVERED                        | NUMBER(1)        | N | N | Covered flag |
+| 13 | SOURCE_LINE                    | VARCHAR2(4000)   | N | N | Source line |
+| 14 | PROFILER_ID                    | NUMBER           | N | N | Profiler ID |
+| 15 | COVERAGE_ID                    | NUMBER           | N | N | Coverage ID |
 <!-- END -->
 <br />
 
