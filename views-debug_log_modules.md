@@ -80,7 +80,7 @@ WHERE m.object_name = 'BUG';
 ```
 
 | Module Name | Type | Overload | Spec Start | Spec End | Body Start | Body End |
-| :---------- | :--- | :------- | ---------: | -------: | ---------: | -------: |
+| :---------- | :--- | -------: | ---------: | -------: | ---------: | -------: |
 | LOG_MODULE | FUNCTION     | 1 | 183 | 193 | 316 | 333 |
 | LOG_MODULE | PROCEDURE    | 2 | 200 | 209 | 337 | 359 |
 | LOG_MODULE | PROCEDURE    | 3 | 216 | 223 | 363 | 391 |
