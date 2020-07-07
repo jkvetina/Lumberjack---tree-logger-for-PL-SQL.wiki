@@ -6,46 +6,54 @@ Repository: [`debug_log_modules`](../blob/master/views/debug_log_modules.sql)
 
 ```sql
 CREATE OR REPLACE VIEW debug_log_modules AS
-WITH p AS (
+SELECT
+    p.object_name AS package_name,
+    p.module_name,
+    p.module_type,
+    p.overload,
+    MAX(CASE p.object_type WHEN 'PACKAGE'       THEN p.start_line END)              AS spec_start,
+    MAX(CASE p.object_type WHEN 'PACKAGE'       THEN s.line END)                    AS spec_end,
+    MAX(CASE p.object_type WHEN 'PACKAGE'       THEN s.line - p.start_line + 1 END) AS spec_lines,
+    MAX(CASE p.object_type WHEN 'PACKAGE BODY'  THEN p.start_line END)              AS body_start,
+    MAX(CASE p.object_type WHEN 'PACKAGE BODY'  THEN s.line END)                    AS body_end,
+    MAX(CASE p.object_type WHEN 'PACKAGE BODY'  THEN s.line - p.start_line + 1 END) AS body_lines
+FROM (
     SELECT
         i.object_name,
         i.object_type,
-        i.name,
-        i.type,
+        i.name          AS module_name,
+        i.type          AS module_type,
         ROW_NUMBER() OVER (PARTITION BY i.object_name, i.object_type, i.name ORDER BY i.line)   AS overload,
         i.line                                                                                  AS start_line,
         LEAD(i.line) OVER (PARTITION BY i.object_name, i.object_type ORDER BY i.line) - 1       AS end_line
     FROM user_identifiers i
     JOIN user_source s
-        ON s.name       = i.object_name
-        AND s.type      = i.object_type
-        AND s.line      = i.line
-    WHERE i.type        IN ('PROCEDURE', 'FUNCTION')
-        AND i.usage     = CASE s.type WHEN 'PACKAGE BODY' THEN 'DEFINITION' ELSE 'DECLARATION' END
-)
-SELECT
-    p.object_name,
-    p.object_type,
-    p.name,
-    p.type,
-    p.overload,
-    p.start_line,
-    MAX(s.line)                 AS end_line,
-    MAX(s.line) - p.start_line  AS lines
-FROM p
+        ON s.name           = i.object_name
+        AND s.type          = i.object_type
+        AND s.line          = i.line
+    WHERE i.type            IN ('PROCEDURE', 'FUNCTION')
+        AND i.object_type   IN ('PACKAGE', 'PACKAGE BODY')
+        AND i.usage         = CASE s.type WHEN 'PACKAGE BODY' THEN 'DEFINITION' ELSE 'DECLARATION' END
+) p
 LEFT JOIN (
-    SELECT s.name, MAX(s.line) - 1 AS last_line
+    SELECT s.name, s.type, MAX(s.line) - 1 AS last_line
     FROM user_source s
-    WHERE s.text LIKE 'BEGIN%'  -- package block
-    GROUP BY s.name
+    WHERE s.text        LIKE 'BEGIN%'  -- package block
+        AND s.type      IN ('PACKAGE', 'PACKAGE BODY')
+    GROUP BY s.name, s.type
 ) b
-    ON b.name = p.object_name
+    ON b.name   = p.object_name
+    AND b.type  = p.object_type
 LEFT JOIN user_source s
-    ON s.line   > p.start_line
-    AND s.line  <= COALESCE(p.end_line, b.last_line, 999999)
-    AND REGEXP_LIKE(UPPER(s.text), '^\s*END(\s+' || p.name || ')?\s*;', 'i')  -- find module end
-GROUP BY p.object_name, p.object_type, p.name, p.type, p.overload, p.start_line, p.end_line
-ORDER BY p.object_name, p.object_type, p.start_line;
+    ON s.name   = p.object_name
+    AND s.type  = p.object_type
+    AND s.line  BETWEEN p.start_line AND COALESCE(p.end_line, b.last_line, 999999)
+    AND (
+        (s.type = 'PACKAGE BODY' AND REGEXP_LIKE(UPPER(s.text), '^\s*END(\s+' || p.module_name || ')?\s*;')) OR
+        (s.type = 'PACKAGE'      AND REGEXP_LIKE(UPPER(s.text), ';'))
+    )
+GROUP BY p.object_name, p.module_name, p.module_type, p.overload
+ORDER BY p.object_name, MIN(p.start_line);
 ```
 <!-- END -->
 </p></details>
@@ -58,14 +66,16 @@ ORDER BY p.object_name, p.object_type, p.start_line;
 <!-- TABLE -->
 | ID | Column name                    | Data type        | NN  | PK  | Comment |
 | -: | :----------------------------- | :--------------- | :-: | :-: | :------ |
-|  1 | OBJECT_NAME                    | VARCHAR2(128)    | Y | N | Object name |
-|  2 | OBJECT_TYPE                    | VARCHAR2(12)     | N | N | Object type |
-|  3 | NAME                           | VARCHAR2(128)    | N | N | Module name |
-|  4 | TYPE                           | VARCHAR2(18)     | N | N | Module type |
-|  5 | OVERLOAD                       | NUMBER           | N | N | Overload ID |
-|  6 | START_LINE                     | NUMBER           | N | N | Module start |
-|  7 | END_LINE                       | NUMBER           | N | N | Module end |
-|  8 | LINES                          | NUMBER           | N | N | Lines |
+|  1 | PACKAGE_NAME                   | VARCHAR2(128)    | Y | N | Package name |
+|  2 | MODULE_NAME                    | VARCHAR2(128)    | N | N | Module name |
+|  3 | MODULE_TYPE                    | VARCHAR2(18)     | N | N | Module type |
+|  4 | OVERLOAD                       | NUMBER           | N | N | Overload ID |
+|  5 | SPEC_START                     | NUMBER           | N | N | Module start in specification |
+|  6 | SPEC_END                       | NUMBER           | N | N | Module end in specification |
+|  7 | SPEC_LINES                     | NUMBER           | N | N | Lines in specification |
+|  8 | BODY_START                     | NUMBER           | N | N | Module start in body |
+|  9 | BODY_END                       | NUMBER           | N | N | Module end in body |
+| 10 | BODY_LINES                     | NUMBER           | N | N | Lines in body |
 <!-- END -->
 <br />
 
