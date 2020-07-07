@@ -74,16 +74,9 @@ ORDER BY p.object_name, p.object_type, p.start_line;
 ### Example
 
 ```sql
-SELECT
-    m.name, m.type, m.overload,
-    MAX(CASE m.object_type WHEN 'PACKAGE'       THEN m.start_line END)  AS spec_start,
-    MAX(CASE m.object_type WHEN 'PACKAGE'       THEN m.end_line END)    AS spec_end,
-    MAX(CASE m.object_type WHEN 'PACKAGE BODY'  THEN m.start_line END)  AS body_start,
-    MAX(CASE m.object_type WHEN 'PACKAGE BODY'  THEN m.end_line END)    AS body_end
+SELECT m.*
 FROM debug_log_modules m
-WHERE m.object_name = 'BUG'
-GROUP BY m.object_name, m.name, m.type, m.overload
-ORDER BY m.object_name, MIN(m.start_line);
+WHERE m.object_name = 'BUG';
 ```
 
 | Module Name | Type | Overload | Spec Start | Spec End | Body Start | Body End |
