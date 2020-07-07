@@ -6,7 +6,7 @@ body: [`bug.update_timer`](../blob/master/packages/bug.sql#update_timer)
 This procedure allow you to easily track time spend on `log_module`/`log_action` or any passed `log_id`.
 
 It also stops profilers (`DBMS_PROFILER`, `DBMS_HPROF`) and code coverage (`DBMS_PLSQL_CODE_COVERAGE`)\
-initiated in [`bug.log_module`](./packages-bug.log_module) based on settings in [`debug_log_setup`](.tables-debug_log_setup) table.
+initiated in [`bug.log_module`](./packages-bug.log_module) based on settings in [`debug_log_setup`](./tables-debug_log_setup) table.
 
 <br />
 
