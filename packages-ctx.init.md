@@ -40,7 +40,6 @@ END;
 ### Minimal example
 
 ```sql
-PROCEDURE your_procedure AS
 BEGIN
     bug.log_module();
 
@@ -50,6 +49,7 @@ BEGIN
     -- your code
     NULL;
 END;
+/
 ```
 
 <br />
