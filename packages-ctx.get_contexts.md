@@ -85,9 +85,9 @@ END;
 ### Minimal example
 
 ```sql
-PROCEDURE your_procedure AS
 BEGIN
     bug.log_module();
+    ctx.init();
 
     -- get latest payload for current app/user and set it as current
     ctx.get_contexts (
@@ -97,6 +97,7 @@ BEGIN
         in_session_apex     => NULL
     );
 END;
+/
 ```
 
 Check current contexts:
