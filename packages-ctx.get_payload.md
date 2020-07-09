@@ -53,13 +53,13 @@ END;
 ### Minimal example
 
 ```sql
-PROCEDURE your_procedure AS
 BEGIN
     bug.log_module();
 
     -- print current contexts as string
     DBMS_OUTPUT.PUT_LINE(ctx.get_payload());
 END;
+/
 ```
 
 <br />
