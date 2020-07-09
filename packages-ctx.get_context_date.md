@@ -3,6 +3,8 @@
 Repository spec: [`ctx.get_context_date`](../blob/master/packages/ctx.spec.sql#get_context_date),
 body: [`ctx.get_context_date`](../blob/master/packages/ctx.sql#get_context_date)
 
+See [`ctx.set_context`](./packages-ctx.set_context) for examples.
+
 <br />
 
 
