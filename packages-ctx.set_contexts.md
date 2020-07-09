@@ -63,10 +63,11 @@ END;
 ### Minimal example
 
 ```sql
-PROCEDURE your_procedure AS
+DECLARE
     payload         contexts.payload%TYPE;
 BEGIN
     bug.log_module();
+    ctx.init();
 
     -- get payload
     SELECT c.payload INTO payload
@@ -77,6 +78,7 @@ BEGIN
     -- set as current
     ctx.set_contexts(payload);
 END;
+/
 ```
 
 Check current contexts:
