@@ -3,6 +3,8 @@
 Repository spec: [`ctx.get_context`](../blob/master/packages/ctx.spec.sql#get_context),
 body: [`ctx.get_context`](../blob/master/packages/ctx.sql#get_context)
 
+See [`ctx.set_context`](./packages-ctx.set_context) for examples.
+
 <br />
 
 
