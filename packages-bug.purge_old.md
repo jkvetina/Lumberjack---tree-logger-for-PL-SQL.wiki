@@ -3,6 +3,8 @@
 Repository spec: [`bug.purge_old`](../blob/master/packages/bug.spec.sql#purge_old),
 body: [`bug.purge_old`](../blob/master/packages/bug.sql#purge_old)
 
+Used to purge old records from `debug_log` table. Called by [`bug_purge_old`](../wiki/jobs-bug_purge_old) job.
+
 <br />
 
 
