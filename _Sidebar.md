@@ -77,7 +77,7 @@
 
 #### Jobs
 - [`bug_purge_old`](./jobs-bug_purge_old)
-- [`bug_process_dml`](./jobs-process_dml)
+- [`bug_process_dml`](./jobs-bug_process_dml)
 
 #### Guides
 - [Install guide](./guides-install)
