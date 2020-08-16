@@ -4,7 +4,8 @@ Repository spec: [`bug.raise_error`](../blob/master/packages/bug.spec.sql#raise_
 body: [`bug.raise_error`](../blob/master/packages/bug.sql#raise_error)
 
 This function/procedure is used when you need to log error
-and raise application exception with code `-20000` and `in_action|log_id` as name.
+and raise application exception with `in_action|log_id` as name.\
+`SQL%CODE` defined in `bug.app_exception_code` is used.
 
 <br />
 
@@ -90,7 +91,7 @@ END;
 
 
 
-### Intercept app expcetions to avoid stacking in log
+### Intercept app exceptions to avoid stacking in log
 
 ```sql
 PROCEDURE your_procedure AS
