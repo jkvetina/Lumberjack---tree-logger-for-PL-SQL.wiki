@@ -51,7 +51,7 @@
 - [`attach_blob`](./packages-bug.attach_blob)
 - [`update_timer`](./packages-bug.update_timer)
 - [`get_dml_query`](./packages-bug.get_dml_query)
-- [`process_dml_errors`](./packages-bug.process_dml_errors)
+- [`process_dml_error`](./packages-bug.process_dml_error)
 - [`drop_dml_tables`](./packages-bug.drop_dml_tables)
 - [`create_dml_tables`](./packages-bug.create_dml_tables)
 - [`create_dml_errors_view`](./packages-bug.create_dml_errors_view)
