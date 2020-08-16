@@ -21,7 +21,7 @@ PROCEDURE process_dml_error (
 <!-- END -->
 
 <!-- SOURCE_CODE -->
-<details><summary>Show code (27 lines)</summary><p>
+<details><summary>Show code (29 lines)</summary><p>
 
 ```sql
 PROCEDURE process_dml_error (
@@ -33,6 +33,8 @@ PROCEDURE process_dml_error (
 ) AS
     payload             debug_log_lobs.payload_clob%TYPE;
 BEGIN
+    bug.log_module(in_log_id, in_error_table, in_table_name, in_table_rowid, in_action);
+    --
     payload := bug.get_dml_query (
         in_log_id       => in_log_id,
         in_table_name   => in_table_name,

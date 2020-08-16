@@ -30,7 +30,7 @@ BEGIN
     --
 
     -- process existing data first
-    bug_process_dml_errors(in_table_like);
+    bug_process_dml_errors(in_table_like);  -- it calls bug.process_dml_error
 
     -- drop existing tables
     bug.drop_dml_tables(in_table_like);
