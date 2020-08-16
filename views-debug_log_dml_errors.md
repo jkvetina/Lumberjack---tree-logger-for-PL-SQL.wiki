@@ -83,6 +83,9 @@ BEGIN
     -- if following statement fails, it will be linked to current log_id
     INSERT INTO demo_dml_errors (id) VALUES ('NOT_A_NUMBER')        -- id = NUMBER
     LOG ERRORS INTO demo_dml_errors_e$ (bug.get_log_id());
+EXCEPTION
+WHEN OTHERS THEN
+    bug.log_error('INSERT_FAILED');
 END;
 /
 ```
