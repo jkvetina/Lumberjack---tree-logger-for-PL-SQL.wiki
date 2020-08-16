@@ -66,6 +66,7 @@ The `debug_log_dml_errors` view is refreshed automatically.
 ```sql
 BEGIN
     bug.create_dml_tables('demo_dml_errors');   -- table_name
+    bug.create_dml_errors_view();
 END;
 /
 ```
@@ -119,7 +120,7 @@ You can call it manually or wait for `bug_process_dml_errors` job.
 
 ```sql
 BEGIN
-    bug.process_dml_errors('demo_dml_errors');  -- you can pass NULL for all tables
+    bug_process_dml_errors('demo_dml_errors');  -- you can pass NULL for all tables
     COMMIT;
 END;
 /
@@ -138,7 +139,7 @@ SELECT
     l.payload_clob
 FROM debug_log e
 LEFT JOIN debug_log_lobs l
-    ON l.parent_log = e.log_id
+    ON l.log_parent = e.log_id
 WHERE l.log_id IS NOT NULL
 ORDER BY e.log_id DESC;
 ```
