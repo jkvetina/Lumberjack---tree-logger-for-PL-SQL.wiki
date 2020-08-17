@@ -63,6 +63,19 @@ GROUP BY p.object_name, p.module_name, p.module_type, p.overload;
 
 
 
+#### Refresh view
+
+```sql
+BEGIN
+    DBMS_SNAPSHOT.REFRESH('DEBUG_LOG_MODULES');
+END;
+/
+```
+
+<br />
+
+
+
 #### View description
 
 <!-- TABLE -->
