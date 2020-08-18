@@ -117,8 +117,8 @@ It can be run manually, or within your app or even via job/scheduler.
 BEGIN
     bug.log_module('PROFILER_DEMO');
     --
-    ctx.set_user_id('JKVETINA');
     ctx.init();                            -- selected trigger for profiler
+    ctx.set_user_id('JKVETINA');           -- optional
     --
     NULL;                                  -- your code
     --
