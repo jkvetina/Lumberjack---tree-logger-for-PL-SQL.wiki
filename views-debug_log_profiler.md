@@ -109,7 +109,21 @@ VALUES (
 ```
 
 
-#### 2) run your code
+#### 2) make sure PROFILER is active
+
+```sql
+BEGIN
+    recompile (
+        in_filter_type      => '%',
+        in_ccflags          => 'PROFILER_INSTALLED:TRUE',
+        in_invalid_only     => 'N'
+    );
+END;
+/
+```
+
+
+#### 3) run your code
 
 It can be run manually, or within your app or even via job/scheduler.
 
@@ -129,7 +143,7 @@ END;
 ```
 
 
-#### 3) check collected data
+#### 4) check collected data
 
 Check summary view [`debug_log_profiler_sum`](./views-debug_log_profiler_sum).
 
