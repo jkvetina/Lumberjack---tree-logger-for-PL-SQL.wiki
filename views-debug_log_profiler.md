@@ -136,7 +136,7 @@ Check summary view [`debug_log_profiler_sum`](./views-debug_log_profiler_sum).
 ```sql
 SELECT p.*
 FROM debug_log_profiler_sum p
-ORDER BY p.total_time DESC, p.name, p.module_name, p.overload;
+ORDER BY p.total_time DESC, p.package_name, p.module_name, p.overload;
 ```
 
 ```sql
