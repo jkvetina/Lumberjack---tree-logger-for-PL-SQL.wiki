@@ -11,6 +11,7 @@ SELECT
     p.module_name,
     p.module_type,
     p.overload,
+    p.total_calls,
     p.total_time,
     ROUND(p.total_time / SUM(p.total_time) OVER() * 100, 2) AS module_perc
 FROM (
@@ -19,6 +20,7 @@ FROM (
         m.module_name,
         m.module_type,
         m.overload,
+        SUM(p.total_occur)  AS total_calls,
         SUM(p.total_time)   AS total_time
     FROM debug_log_profiler p
     LEFT JOIN debug_log_modules m
@@ -44,8 +46,9 @@ ORDER BY total_time DESC, p.package_name, p.module_name, p.overload;
 |  2 | MODULE_NAME                    | VARCHAR2(128)    | N | N | Module name |
 |  3 | MODULE_TYPE                    | VARCHAR2(18)     | N | N | Module type (function/procedure) |
 |  4 | OVERLOAD                       | NUMBER           | N | N | Overload ID |
-|  5 | TOTAL_TIME                     | NUMBER           | N | N | Time spent on module |
-|  6 | MODULE_PERC                    | NUMBER           | N | N | Percentage of total time spent on module |
+|  5 | TOTAL_CALLS                    | NUMBER           | N | N |  |
+|  6 | TOTAL_TIME                     | NUMBER           | N | N | Time spent on module |
+|  7 | MODULE_PERC                    | NUMBER           | N | N | Percentage of total time spent on module |
 <!-- END -->
 <br />
 
