@@ -15,7 +15,7 @@
 - [`debug_log_profiler_sum`](./views-debug_log_profiler_sum)
 - [`debug_log_modules`](./views-debug_log_modules)
 
-#### Packages overview
+#### Packages
 - [`bug`](./packages-bug)
 - [`ctx`](./packages-ctx)
 
