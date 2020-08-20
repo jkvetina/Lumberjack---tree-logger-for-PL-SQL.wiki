@@ -91,6 +91,12 @@ END;
 |  8 | BODY_START                     | NUMBER           | N | N | Module start in body |
 |  9 | BODY_END                       | NUMBER           | N | N | Module end in body |
 | 10 | BODY_LINES                     | NUMBER           | N | N | Lines in body |
+| 11 | PRIVATE                        | CHAR(1)          | N | N | Flag for private procedures |
+| 12 | ARGS_IN                        | NUMBER           | N | N | Number of IN arguments |
+| 13 | ARGS_OUT                       | NUMBER           | N | N | Number of OUT arguments |
+| 14 | COMMENT_                       | VARCHAR2(4000)   | N | N | Description for package spec |
+| 15 | GROUP_LINE                     | NUMBER           | N | N | Group ID for blocks in Wiki |
+| 16 | F_ID                           | NUMBER           | N | N | Overload ID for F/P clone |
 <!-- END -->
 <br />
 

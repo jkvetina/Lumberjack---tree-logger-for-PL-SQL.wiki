@@ -25,7 +25,7 @@ SELECT
     m.module_name,
     m.module_type,
     m.overload,
-    d.total_occur,
+    d.total_occur       AS total_calls,
     d.total_time,
     d.max_time,
     b.block,
@@ -75,7 +75,7 @@ WHERE p.runid           = x.profiler_id
 |  4 | MODULE_NAME                    | VARCHAR2(128)    | N | N |  |
 |  5 | MODULE_TYPE                    | VARCHAR2(18)     | N | N |  |
 |  6 | OVERLOAD                       | NUMBER           | N | N |  |
-|  7 | TOTAL_OCCUR                    | NUMBER           | N | N | Number of occurences |
+|  7 | TOTAL_CALLS                    | NUMBER           | N | N | Number of occurences/calls |
 |  8 | TOTAL_TIME                     | NUMBER           | N | N | Time spent on module |
 |  9 | MAX_TIME                       | NUMBER           | N | N | Time spent on one iteration |
 | 10 | BLOCK                          | NUMBER           | N | N | Block from coverage |

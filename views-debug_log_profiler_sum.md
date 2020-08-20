@@ -20,7 +20,7 @@ FROM (
         m.module_name,
         m.module_type,
         m.overload,
-        SUM(p.total_occur)  AS total_calls,
+        SUM(p.total_calls)  AS total_calls,
         SUM(p.total_time)   AS total_time
     FROM debug_log_profiler p
     LEFT JOIN debug_log_modules m
@@ -46,7 +46,7 @@ ORDER BY total_time DESC, p.package_name, p.module_name, p.overload;
 |  2 | MODULE_NAME                    | VARCHAR2(128)    | N | N | Module name |
 |  3 | MODULE_TYPE                    | VARCHAR2(18)     | N | N | Module type (function/procedure) |
 |  4 | OVERLOAD                       | NUMBER           | N | N | Overload ID |
-|  5 | TOTAL_CALLS                    | NUMBER           | N | N |  |
+|  5 | TOTAL_CALLS                    | NUMBER           | N | N | Number of occurences/calls |
 |  6 | TOTAL_TIME                     | NUMBER           | N | N | Time spent on module |
 |  7 | MODULE_PERC                    | NUMBER           | N | N | Percentage of total time spent on module |
 <!-- END -->
