@@ -35,6 +35,10 @@ ORDER BY total_time DESC, p.package_name, p.module_name, p.overload;
 </p></details>
 <br />
 
+Check [`debug_log_profiler`](./views-debug_log_profiler) for examples.
+
+<br  />
+
 
 
 #### View description
