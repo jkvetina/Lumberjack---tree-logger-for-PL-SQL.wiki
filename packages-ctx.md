@@ -1,6 +1,15 @@
-# `ctx`
+# `ctx` package
 
-Source code: [`ctx`](../blob/master/packages/ctx.spec.sql)
+Source code: [`packages/ctx.spec.sql`](../blob/master/packages/ctx.spec.sql), [`packages/ctx.sql`](../blob/master/packages/ctx.sql)
+
+<br />
+
+
+
+### Introduction
+
+Best way to start is with [`contexts`](./tables-contexts) table.
+
 
 <br />
 
@@ -8,13 +17,13 @@ Source code: [`ctx`](../blob/master/packages/ctx.spec.sql)
 
 ### Basic functionality
 
-| Module name | Function | Procedure | Description |
-| :---------- | :------: | :-------: | :---------- |
-| [`get_context`](./packages-ctx.get_context)                   | Y |   | Get app context value |
-| [`get_context_number`](./packages-ctx.get_context_number)     | Y |   | Get app context value as `NUMBER` |
-| [`get_context_date`](./packages-ctx.get_context_date)         | Y |   | Get app context value as `DATE` |
-| [`set_context`](./packages-ctx.set_context)                   |   | Y | Set app context value |
-| [`set_user_id`](./packages-ctx.set_user_id)                   |   | Y | Set user_id |
+| Module name | Type | IN | OUT | Lines | Description |
+| :---------- | :--: | -: | --: | ----: | :---------- |
+| [`get_context`](./packages-ctx.get_context)&nbsp;<sup title="Overload"></sup>                      | F | 3 |  | 20 | Returns desired app context as string |
+| [`get_context_number`](./packages-ctx.get_context_number)&nbsp;<sup title="Overload"></sup>        | F | 2 |  | 15 | Returns desired app context as `NUMBER` |
+| [`get_context_date`](./packages-ctx.get_context_date)&nbsp;<sup title="Overload"></sup>            | F | 2 |  | 15 | Returns desired app context as `DATE` |
+| [`set_context`](./packages-ctx.set_context)&nbsp;<sup title="Overload"></sup>                      | P | 2 |  | 30 | Set application context value |
+| [`set_user_id`](./packages-ctx.set_user_id)&nbsp;<sup title="Overload"></sup>                      | P | 1 |  | 14 | Set user_id when running from `DBMS_SCHEDULER`, trigger... |
 
 <br />
 
@@ -22,14 +31,14 @@ Source code: [`ctx`](../blob/master/packages/ctx.spec.sql)
 
 ### Getters for `bug` package
 
-| Module name | Function | Procedure | Description |
-| :---------- | :------: | :-------: | :---------- |
-| [`get_app_id`](./packages-ctx.get_app_id)                     | Y |  | Get APEX application ID |
-| [`get_page_id`](./packages-ctx.get_page_id)                   | Y |  | Get current APEX page ID |
-| [`get_user_id`](./packages-ctx.get_user_id)                   | Y |  | Get current user_id (APEX preferred) |
-| [`get_session_db`](./packages-ctx.get_session_db)             | Y |  | Get database session ID |
-| [`get_session_apex`](./packages-ctx.get_session_apex)         | Y |  | Get APEX session ID |
-| [`get_client_id`](./packages-ctx.get_client_id)               | Y |  | Get current client_id |
+| Module name | Type | IN | OUT | Lines | Description |
+| :---------- | :--: | -: | --: | ----: | :---------- |
+| [`get_app_id`](./packages-ctx.get_app_id)&nbsp;<sup title="Overload"></sup>                        | F |  |  | 5 | Returns APEX application id |
+| [`get_page_id`](./packages-ctx.get_page_id)&nbsp;<sup title="Overload"></sup>                      | F |  |  | 9 | Returns APEX page id |
+| [`get_user_id`](./packages-ctx.get_user_id)&nbsp;<sup title="Overload"></sup>                      | F |  |  | 9 | Returns current user id (APEX user, CONTEXT user, DB user..., whatever fits your needs) |
+| [`get_session_db`](./packages-ctx.get_session_db)&nbsp;<sup title="Overload"></sup>                | F |  |  | 13 | Returns database session id |
+| [`get_session_apex`](./packages-ctx.get_session_apex)&nbsp;<sup title="Overload"></sup>            | F |  |  | 5 | Returns APEX session id |
+| [`get_client_id`](./packages-ctx.get_client_id)&nbsp;<sup title="Overload"></sup>                  | F | 1 |  | 9 | Returns client_id for `DBMS_SESSION` |
 
 <br />
 
@@ -37,14 +46,12 @@ Source code: [`ctx`](../blob/master/packages/ctx.spec.sql)
 
 ### Storing and retrieving contexts
 
-Best way to start is with [`contexts`](./tables-contexts) table.
-
-| Module name | Function | Procedure | Description |
-| :---------- | :------: | :-------: | :---------- |
-| [`get_payload`](./packages-ctx.get_payload)           | Y |   | Get payload from current contexts |
-| [`get_contexts`](./packages-ctx.get_contexts)         |   | Y | Get contexts from `contexts` table and set them as current |
-| [`set_contexts`](./packages-ctx.set_contexts)         |   | Y | Set payload as current contexts |
-| [`update_contexts`](./packages-ctx.update_contexts)   |   | Y | Store current contexts to `contexts` table |
-| [`init`](./packages-ctx.init)                         |   | Y | Initialize app contexts and `DBMS_SESSION` |
+| Module name | Type | IN | OUT | Lines | Description |
+| :---------- | :--: | -: | --: | ----: | :---------- |
+| [`get_payload`](./packages-ctx.get_payload)&nbsp;<sup title="Overload"></sup>                      | F |  |  | 22 | Prepare/get payload from current contexts |
+| [`get_contexts`](./packages-ctx.get_contexts)&nbsp;<sup title="Overload"></sup>                    | P | 4 |  | 50 | Load/get contexts from `contexts` table and set them as current |
+| [`set_contexts`](./packages-ctx.set_contexts)&nbsp;<sup title="Overload"></sup>                    | P | 1 |  | 29 | Parse/set payload as current contexts (available thru `SYS_CONTEXT`) |
+| [`update_contexts`](./packages-ctx.update_contexts)&nbsp;<sup title="Overload"></sup>              | P |  |  | 27 | Store current contexts to `contexts` table |
+| [`init`](./packages-ctx.init)&nbsp;<sup title="Overload"></sup>                                    | P |  |  | 12 | Initialize app contexts and `DBMS_SESSION` |
 
 <br />
