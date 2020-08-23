@@ -52,23 +52,3 @@ If you like my work, please consider small donation.
 
 <br />
 
-
-
-### Objects to start with
-
-#### Tables
-- [`debug_log`](./tables-debug_log)
-- [`debug_log_lobs`](./tables-debug_log_lobs)
-- [`debug_log_setup`](./tables-debug_log_setup)
-
-#### Views
-- [`debug_log_tree`](./views-debug_log_tree)
-- [`debug_log_dml`](./views-debug_log_dml)
-- [`debug_log_profiler`](./views-debug_log_profiler)
-
-#### Packages
-- [`bug`](./packages-bug)
-- [`ctx`](./packages-ctx)
-
-<br />
-
