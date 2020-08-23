@@ -67,9 +67,7 @@ CREATE OR REPLACE PROCEDURE run_job_something (
     in_log_id       debug_log.log_id%TYPE
 ) AS
 BEGIN
-    bug.log_module (                    -- mandatory part to link job to existing log_id
-        in_scheduler_id => in_log_id
-    );
+    bug.log_scheduler(in_log_id);       -- in jobs use log_scheduler instead of log_module
 
     -- your code
     NULL;
@@ -88,20 +86,20 @@ END;
 ```sql
 DECLARE
     log_id      debug_log.log_id%TYPE;
-    job_name    debug_log.action_name%TYPE  := 'JUST_CHILLING';
+    job_name    debug_log.action_name%TYPE  := 'JOB_NAME';
 BEGIN
-    ctx.init();
-    bug.log_module('SCHEDULE_JOB');
+    -- create log record, return assigned id and pass this to job to use it as parent
+    log_id := bug.log_module('DEMO_SCHEDULER', job_name);
 
     -- login user for anonymous blocks, otherwise user should be set by app
-    ctx.set_user_id('JKVETINA');
+    ctx.init('JKVETINA');
 
     -- setup contexts which can be accessed by different session (job)
     ctx.set_context('NAME', 'VALUE');
+    ctx.update_contexts();  -- to have current contexts available in job
+    COMMIT;
 
-    -- create log record, return assigned id and pass this to job to use it as parent
-    log_id := bug.log_scheduler(job_name);
-    --
+    -- create and run job
     DBMS_SCHEDULER.CREATE_JOB(job_name || '_' || log_id,
         job_type            => 'PLSQL_BLOCK',
         job_action          => 'BEGIN run_job_something(' || log_id || '); END;',
@@ -109,10 +107,10 @@ BEGIN
         enabled             => TRUE,
         auto_drop           => TRUE
     );
-    COMMIT;
     --
-    bug.update_timer();
-    bug.set_tree_id(bug.get_root_id(log_id));  -- to prepare debug_log_tree view
+    bug.update_timer();                         -- optional
+    bug.set_tree_id(bug.get_root_id(log_id));   -- optional to prepare debug_log_tree view
+    COMMIT;
 END;
 ```
 
