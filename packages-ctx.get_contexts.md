@@ -33,10 +33,10 @@ PROCEDURE get_contexts (
 ) AS
     rec                 contexts%ROWTYPE;
 BEGIN
-    rec.app_id          := NVL(in_app_id,        NVL(ctx.get_app_id(), 0));
-    rec.user_id         := NVL(in_user_id,       ctx.get_user_id());
-    rec.session_apex    := NVL(in_session_apex,  NVL(ctx.get_session_apex(), 0));
-    rec.session_db      := NVL(in_session_db,    NVL(ctx.get_session_db(),   0));
+    rec.app_id          := COALESCE(in_app_id,          ctx.get_app_id(),       0);
+    rec.user_id         := COALESCE(in_user_id,         ctx.get_user_id());
+    rec.session_apex    := COALESCE(in_session_apex,    ctx.get_session_apex(), 0);
+    rec.session_db      := COALESCE(in_session_db,      ctx.get_session_db(),   0);
     --
     bug.log_module(rec.user_id, rec.session_db, rec.session_apex);
 

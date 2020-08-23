@@ -21,7 +21,7 @@ PROCEDURE log_progress (
 <!-- END -->
 
 <!-- SOURCE_CODE -->
-<details><summary>Show code (70 lines)</summary><p>
+<details><summary>Show code (69 lines)</summary><p>
 
 ```sql
 PROCEDURE log_progress (
@@ -32,10 +32,9 @@ PROCEDURE log_progress (
     slno                BINARY_INTEGER;
     rec                 debug_log%ROWTYPE;
 BEGIN
-    bug.get_caller (        -- basically who called this
+    bug.get_caller__ (
         out_module_name     => rec.module_name,
         out_module_line     => rec.module_line,
-        out_module_depth    => rec.module_depth,
         out_parent_id       => rec.log_parent
     );
 

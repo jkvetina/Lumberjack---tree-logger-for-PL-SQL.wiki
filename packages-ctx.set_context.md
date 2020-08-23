@@ -20,7 +20,7 @@ PROCEDURE set_context (
 <!-- END -->
 
 <!-- SOURCE_CODE -->
-<details><summary>Show code (30 lines)</summary><p>
+<details><summary>Show code (29 lines)</summary><p>
 
 ```sql
 PROCEDURE set_context (
@@ -50,8 +50,7 @@ BEGIN
     );
 EXCEPTION
 WHEN OTHERS THEN
-    bug.log_error();
-    RAISE;
+    RAISE_APPLICATION_ERROR(-20000, 'SET_CTX_FAILED');
 END;
 ```
 </p></details>

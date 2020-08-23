@@ -17,7 +17,7 @@ PROCEDURE create_dml_tables (
 <!-- END -->
 
 <!-- SOURCE_CODE -->
-<details><summary>Show code (42 lines)</summary><p>
+<details><summary>Show code (38 lines)</summary><p>
 
 ```sql
 PROCEDURE create_dml_tables (
@@ -25,10 +25,6 @@ PROCEDURE create_dml_tables (
 ) AS
 BEGIN
     bug.log_module(in_table_like);
-    --
-    -- @TODO check callstack from anon block
-    --
-
     -- process existing data first
     bug_process_dml_errors(in_table_like);  -- it calls bug.process_dml_error
 

@@ -19,7 +19,7 @@ PROCEDURE purge_old (
 <!-- END -->
 
 <!-- SOURCE_CODE -->
-<details><summary>Show code (47 lines)</summary><p>
+<details><summary>Show code (60 lines)</summary><p>
 
 ```sql
 PROCEDURE purge_old (
@@ -31,6 +31,14 @@ PROCEDURE purge_old (
 BEGIN
     bug.log_module(in_age);
 
+    -- purge all
+    IF in_age < 0 THEN
+        EXECUTE IMMEDIATE 'ALTER TABLE debug_log_lobs DISABLE CONSTRAINT fk_debug_log_lobs_debug_log';
+        EXECUTE IMMEDIATE 'TRUNCATE TABLE debug_log_lobs';
+        EXECUTE IMMEDIATE 'TRUNCATE TABLE ' || bug.table_name || ' CASCADE';
+        EXECUTE IMMEDIATE 'ALTER TABLE debug_log_lobs ENABLE CONSTRAINT fk_debug_log_lobs_debug_log';
+    END IF;
+
     -- delete old LOBs
     DELETE FROM debug_log_lobs l
     WHERE l.log_id IN (
@@ -40,6 +48,9 @@ BEGIN
             ON l.log_parent = e.log_id
         WHERE e.created_at < TRUNC(SYSDATE) - NVL(in_age, bug.table_rows_max_age)
     );
+    --
+    DELETE FROM debug_log e
+    WHERE e.created_at < TRUNC(SYSDATE) - NVL(in_age, bug.table_rows_max_age);
 
     -- purge whole partitions
     FOR c IN (
@@ -66,7 +77,9 @@ BEGIN
         EXECUTE IMMEDIATE
             'SELECT COUNT(*) FROM ' || c.table_name INTO count_after;
         --
-        bug.log_result(c.partition_name, partition_date, count_before, count_after);
+        IF in_age >= 0 THEN
+            bug.log_result(c.partition_name, partition_date, count_before - count_after);
+        END IF;
     END LOOP;
 END;
 ```

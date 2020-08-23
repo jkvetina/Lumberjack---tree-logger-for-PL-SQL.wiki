@@ -11,9 +11,9 @@ body: [`bug.get_caller_name`](../blob/master/packages/bug.sql#get_caller_name)
 
 ```sql
 FUNCTION get_caller_name (
-    in_offset           debug_log.module_depth%TYPE     := 0,
-    in_skip_this        BOOLEAN                         := TRUE,
-    in_attach_line      BOOLEAN                         := FALSE
+    in_offset           PLS_INTEGER     := 0,
+    in_skip_this        BOOLEAN         := TRUE,
+    in_attach_line      BOOLEAN         := FALSE
 )
 RETURN debug_log.module_name%TYPE;
 ```
@@ -24,14 +24,14 @@ RETURN debug_log.module_name%TYPE;
 
 ```sql
 FUNCTION get_caller_name (
-    in_offset           debug_log.module_depth%TYPE     := 0,
-    in_skip_this        BOOLEAN                         := TRUE,
-    in_attach_line      BOOLEAN                         := FALSE
+    in_offset           PLS_INTEGER     := 0,
+    in_skip_this        BOOLEAN         := TRUE,
+    in_attach_line      BOOLEAN         := FALSE
 )
 RETURN debug_log.module_name%TYPE
 AS
     module_name         debug_log.module_name%TYPE;
-    offset              debug_log.module_depth%TYPE     := NVL(in_offset, 0);
+    offset              PLS_INTEGER                 := NVL(in_offset, 0);
 BEGIN
     -- find first caller before this package
     FOR i IN 2 .. UTL_CALL_STACK.DYNAMIC_DEPTH LOOP

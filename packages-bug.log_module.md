@@ -59,58 +59,6 @@ END;
 
 
 
-#### Overloaded variant used inside schedulers <!-- SIGNATURE P 3 -->
-
-```sql
-PROCEDURE log_module (
-    in_scheduler_id     debug_log.log_id%TYPE
-);
-```
-<!-- END -->
-
-<!-- SOURCE_CODE P 3 -->
-<details><summary>Show code (29 lines)</summary><p>
-
-```sql
-PROCEDURE log_module (
-    in_scheduler_id     debug_log.log_id%TYPE
-) AS
-    rec_user_id         debug_log.user_id%TYPE;
-    rec_action_name     debug_log.action_name%TYPE;
-    rec_contexts        debug_log.contexts%TYPE;
-    out_log_id          debug_log.log_id%TYPE;
-BEGIN
-    SELECT e.user_id, e.action_name, e.contexts
-    INTO rec_user_id, rec_action_name, rec_contexts
-    FROM debug_log e
-    WHERE e.log_id = in_scheduler_id;
-
-    -- recover app context values from log and set user
-    ctx.get_contexts(rec_contexts);
-    ctx.set_user_id(rec_user_id);
-    --
-    -- @TODO missing parent_id
-    -- @TODO cant put it after out_log_id either because it break tree
-    --
-
-    -- create log as the last action in this procedure
-    out_log_id := bug.log__ (
-        in_action_name  => rec_action_name,
-        in_flag         => bug.flag_module,
-        in_arguments    => rec_action_name || '_' || in_scheduler_id,
-        in_parent_id    => in_scheduler_id
-    );
-END;
-```
-</p></details>
-<!-- END -->
-
-For scheduler demo see [`bug.log_scheduler`](./packages-bug.log_scheduler).
-
-<br />
-
-
-
 ### Minimal example
 
 ```sql

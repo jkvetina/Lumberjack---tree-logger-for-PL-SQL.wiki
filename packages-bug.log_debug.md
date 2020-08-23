@@ -41,7 +41,7 @@ FUNCTION log_debug (
 RETURN debug_log.log_id%TYPE AS
 BEGIN
     RETURN bug.log__ (
-        in_action_name  => NULL,
+        in_action_name  => bug.empty_action,
         in_flag         => bug.flag_debug,
         in_arguments    => bug.get_arguments(in_arg1, in_arg2, in_arg3, in_arg4, in_arg5, in_arg6, in_arg7, in_arg8)
     );

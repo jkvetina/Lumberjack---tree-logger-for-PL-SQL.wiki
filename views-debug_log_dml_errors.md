@@ -8,15 +8,22 @@ is added by `bug.create_dml_tables` or removed by `bug.drop_dml_tables`.
 <details><summary>Show code</summary><p><!-- VIEW -->
 
 ```sql
-CREATE OR REPLACE VIEW debug_log_dml_errors (
-    log_id, action, table_name, table_rowid, dml_rowid, err_message
-) AS
+CREATE OR REPLACE VIEW debug_log_dml_errors AS
 SELECT 0, '-', '-', 'UROWID', ROWID, '-'
 FROM DUAL
+WHERE ROWNUM = 0
 --
 -- THIS VIEW IS GENERATED
 --
-WHERE ROWNUM = 0;
+UNION ALL
+SELECT
+    TO_NUMBER(e.ora_err_tag$),
+    e.ora_err_optyp$,
+    'DEMO_DML_ERRORS',
+    CAST(e.ora_err_rowid$ AS VARCHAR2(30)),
+    e.ROWID,
+    e.ora_err_mesg$
+FROM GIT.DEMO_DML_ERRORS_E$ e;
 ```
 <!-- END -->
 </p></details>
@@ -29,12 +36,12 @@ WHERE ROWNUM = 0;
 <!-- TABLE -->
 | ID | Column name                    | Data type        | NN  | PK  | Comment |
 | -: | :----------------------------- | :--------------- | :-: | :-: | :------ |
-|  1 | LOG_ID                         | NUMBER           | N | N | Related log_id from debug_log table |
-|  2 | ACTION                         | CHAR(1)          | N | N | I, U, D as DML action/operation |
-|  3 | TABLE_NAME                     | CHAR(1)          | N | N | Table name where error occured |
-|  4 | TABLE_ROWID                    | CHAR(6)          | N | N | ROWID from target table |
-|  5 | DML_ROWID                      | ROWID            | N | N | ROWID from DML ERR table |
-|  6 | ERR_MESSAGE                    | CHAR(1)          | N | N | Error message |
+|  1 | LOG_ID                         | NUMBER           | N | N |  |
+|  2 | ACTION                         | VARCHAR2(2)      | N | N |  |
+|  3 | TABLE_NAME                     | VARCHAR2(15)     | N | N |  |
+|  4 | TABLE_ROWID                    | VARCHAR2(30)     | N | N |  |
+|  5 | DML_ROWID                      | ROWID            | N | N |  |
+|  6 | ERR_MESSAGE                    | VARCHAR2(2000)   | N | N |  |
 <!-- END -->
 <br />
 

@@ -39,7 +39,7 @@ BEGIN
     END LOOP;
     --
     RETURN bug.log__ (
-        in_action_name  => NULL,
+        in_action_name  => bug.empty_action,
         in_flag         => bug.flag_info,
         in_arguments    => bug.get_arguments('LOG_NLS', in_filter),
         in_message      => payload

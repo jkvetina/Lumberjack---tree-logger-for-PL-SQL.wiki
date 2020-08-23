@@ -22,7 +22,7 @@ PROCEDURE update_timer (
 <!-- END -->
 
 <!-- SOURCE_CODE -->
-<details><summary>Show code (52 lines)</summary><p>
+<details><summary>Show code (36 lines)</summary><p>
 
 ```sql
 PROCEDURE update_timer (
@@ -33,32 +33,16 @@ PROCEDURE update_timer (
     rec                 debug_log%ROWTYPE;
 BEGIN
     IF in_log_id IS NULL THEN
-        bug.get_caller (        -- basically who called this
+        bug.get_caller__ (
+            in_parent_id        => in_log_id,
             out_module_name     => rec.module_name,
             out_module_line     => rec.module_line,
-            out_module_depth    => rec.module_depth,
             out_parent_id       => rec.log_parent
         );
     END IF;
 
-    -- stop profilers
-    $IF $$PROFILER_INSTALLED $THEN
-        IF NVL(in_log_id, rec.log_parent) IN (curr_profiler_id, parent_profiler_id) THEN
-            IF bug.output_enabled THEN
-                DBMS_OUTPUT.PUT_LINE('  > STOP_PROFILER');
-            END IF;
-            DBMS_PROFILER.STOP_PROFILER;
-        END IF;
-    $END    
-    --
-    $IF $$COVERAGE_INSTALLED $THEN
-        IF NVL(in_log_id, rec.log_parent) IN (curr_coverage_id, parent_coverage_id) THEN
-            IF bug.output_enabled THEN
-                DBMS_OUTPUT.PUT_LINE('  > STOP_COVERAGE');
-            END IF;
-            DBMS_PLSQL_CODE_COVERAGE.STOP_COVERAGE;
-        END IF;
-    $END    
+    -- when updating timer for same module which initiated start_profilers
+    bug.stop_profilers(NVL(in_log_id, rec.log_parent));
 
     -- update timer
     UPDATE debug_log e
