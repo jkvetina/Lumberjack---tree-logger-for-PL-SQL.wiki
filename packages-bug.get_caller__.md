@@ -1,7 +1,7 @@
-# `bug.get_caller`
+# `bug.get_caller__`
 
-Repository spec: [`bug.get_caller`](../blob/master/packages/bug.spec.sql#get_caller),
-body: [`bug.get_caller`](../blob/master/packages/bug.sql#get_caller)
+Repository spec: [`bug.get_caller__`](../blob/master/packages/bug.spec.sql#get_caller__),
+body: [`bug.get_caller__`](../blob/master/packages/bug.sql#get_caller__)
 
 <br />
 
@@ -10,7 +10,7 @@ body: [`bug.get_caller`](../blob/master/packages/bug.sql#get_caller)
 #### Signature <!-- SIGNATURE -->
 
 ```sql
-PROCEDURE get_caller (
+PROCEDURE get_caller__ (
     out_module_name     OUT debug_log.module_name%TYPE,
     out_module_line     OUT debug_log.module_line%TYPE,
     out_module_depth    OUT debug_log.module_depth%TYPE,
@@ -23,7 +23,7 @@ PROCEDURE get_caller (
 <details><summary>Show code (68 lines)</summary><p>
 
 ```sql
-PROCEDURE get_caller (
+PROCEDURE get_caller__ (
     out_module_name     OUT debug_log.module_name%TYPE,
     out_module_line     OUT debug_log.module_line%TYPE,
     out_module_depth    OUT debug_log.module_depth%TYPE,
@@ -95,4 +95,3 @@ END;
 </p></details>
 <!-- END -->
 <br />
-

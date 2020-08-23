@@ -1,7 +1,7 @@
-# `bug.update_session`
+# `bug.set_session`
 
-Repository spec: [`bug.update_session`](../blob/master/packages/bug.spec.sql#update_session),
-body: [`bug.update_session`](../blob/master/packages/bug.sql#update_session)
+Repository spec: [`bug.set_session`](../blob/master/packages/bug.spec.sql#set_session),
+body: [`bug.set_session`](../blob/master/packages/bug.sql#set_session)
 
 <br />
 
@@ -10,7 +10,7 @@ body: [`bug.update_session`](../blob/master/packages/bug.sql#update_session)
 #### Signature <!-- SIGNATURE -->
 
 ```sql
-PROCEDURE update_session (
+PROCEDURE set_session (
     in_user_id          debug_log.user_id%TYPE,
     in_module_name      debug_log.module_name%TYPE,
     in_action_name      debug_log.action_name%TYPE
@@ -22,7 +22,7 @@ PROCEDURE update_session (
 <details><summary>Show code (17 lines)</summary><p>
 
 ```sql
-PROCEDURE update_session (
+PROCEDURE set_session (
     in_user_id          debug_log.user_id%TYPE,
     in_module_name      debug_log.module_name%TYPE,
     in_action_name      debug_log.action_name%TYPE
@@ -43,4 +43,3 @@ END;
 </p></details>
 <!-- END -->
 <br />
-
