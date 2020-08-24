@@ -28,7 +28,7 @@ PROCEDURE set_user_id (
     in_user_id  debug_log.user_id%TYPE
 ) AS
 BEGIN
-    bug.log_module('SET_USER_ID', in_user_id);  -- when called thru scheduler then parent_log is missing
+    bug.log_module(in_user_id);
     --
     DBMS_SESSION.SET_CONTEXT (
         namespace    => ctx.app_namespace,

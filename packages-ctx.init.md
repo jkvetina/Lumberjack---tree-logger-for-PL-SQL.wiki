@@ -25,7 +25,7 @@ PROCEDURE init (
 ) AS
     new_user_id     CONSTANT debug_log.user_id%TYPE := NVL(in_user_id, ctx.get_user_id());
 BEGIN
-    bug.log_module();
+    bug.log_module(new_user_id);
     --
     DBMS_SESSION.CLEAR_ALL_CONTEXT(ctx.app_namespace);
     DBMS_SESSION.CLEAR_IDENTIFIER();

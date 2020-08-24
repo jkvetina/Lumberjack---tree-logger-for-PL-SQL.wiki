@@ -16,7 +16,7 @@ RETURN debug_log.message%TYPE;
 <!-- END -->
 
 <!-- SOURCE_CODE -->
-<details><summary>Show code (24 lines)</summary><p>
+<details><summary>Show code (23 lines)</summary><p>
 
 ```sql
 FUNCTION get_call_stack
@@ -29,11 +29,10 @@ BEGIN
     FOR i IN REVERSE 2 .. UTL_CALL_STACK.DYNAMIC_DEPTH LOOP  -- 2 = ignore this function
         out_module := UTL_CALL_STACK.CONCATENATE_SUBPROGRAM(UTL_CALL_STACK.SUBPROGRAM(i));
         CONTINUE WHEN
-            out_module LIKE $$PLSQL_UNIT || '.LOG__'    -- skip target function
+            (out_module = internal_log_fn AND i <= 2)   -- skip target function
             OR UTL_CALL_STACK.UNIT_LINE(i) IS NULL;     -- skip DML queries
         --
-        out_stack := out_stack || --(UTL_CALL_STACK.DYNAMIC_DEPTH - i + 1) || ') ' ||
-            out_module || ' [' || UTL_CALL_STACK.UNIT_LINE(i) || ']' || CHR(10);
+        out_stack := out_stack || out_module || ' [' || UTL_CALL_STACK.UNIT_LINE(i) || ']' || CHR(10);
     END LOOP;
 
     -- cleanup useless info

@@ -21,13 +21,15 @@ PROCEDURE set_contexts (
 <!-- END -->
 
 <!-- SOURCE_CODE -->
-<details><summary>Show code (29 lines)</summary><p>
+<details><summary>Show code (31 lines)</summary><p>
 
 ```sql
 PROCEDURE set_contexts (
     in_payload          contexts.payload%TYPE
 ) AS
 BEGIN
+    bug.log_module();
+    --
     IF in_payload IS NULL THEN
         RETURN;
     END IF;

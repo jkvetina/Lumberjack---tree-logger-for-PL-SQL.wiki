@@ -38,7 +38,7 @@ BEGIN
     rec.session_apex    := COALESCE(in_session_apex,    ctx.get_session_apex(), 0);
     rec.session_db      := COALESCE(in_session_db,      ctx.get_session_db(),   0);
     --
-    bug.log_module(rec.user_id, rec.session_db, rec.session_apex);
+    bug.log_module(rec.app_id, rec.user_id, rec.session_db, rec.session_apex);
 
     -- retrieve latest payload
     BEGIN
