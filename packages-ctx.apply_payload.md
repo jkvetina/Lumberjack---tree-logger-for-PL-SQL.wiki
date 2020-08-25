@@ -14,7 +14,7 @@ You might want to check also [`ctx.get_contexts`](./packages-ctx.get_contexts) p
 #### Signature <!-- SIGNATURE -->
 
 ```sql
-PROCEDURE set_contexts (
+PROCEDURE apply_payload (
     in_payload          contexts.payload%TYPE
 );
 ```
@@ -24,7 +24,7 @@ PROCEDURE set_contexts (
 <details><summary>Show code (31 lines)</summary><p>
 
 ```sql
-PROCEDURE set_contexts (
+PROCEDURE apply_payload (
     in_payload          contexts.payload%TYPE
 ) AS
 BEGIN

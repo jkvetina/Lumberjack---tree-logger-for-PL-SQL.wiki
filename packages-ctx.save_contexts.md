@@ -12,7 +12,7 @@ This procedure stores current contexts into [`contexts`](./tables-contexts) tabl
 #### Signature <!-- SIGNATURE -->
 
 ```sql
-PROCEDURE update_contexts;
+PROCEDURE save_contexts;
 ```
 <!-- END -->
 
@@ -20,7 +20,7 @@ PROCEDURE update_contexts;
 <details><summary>Show code (27 lines)</summary><p>
 
 ```sql
-PROCEDURE update_contexts
+PROCEDURE save_contexts
 AS
     PRAGMA AUTONOMOUS_TRANSACTION;
     --

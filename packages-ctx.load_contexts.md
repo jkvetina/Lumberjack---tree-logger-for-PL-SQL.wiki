@@ -12,7 +12,7 @@ This procedure retrieves latest payload for requested app/user/session and set i
 #### Signature <!-- SIGNATURE -->
 
 ```sql
-PROCEDURE get_contexts (
+PROCEDURE load_contexts (
     in_app_id           contexts.app_id%TYPE        := NULL,
     in_user_id          contexts.user_id%TYPE       := NULL,
     in_session_db       contexts.session_db%TYPE    := NULL,
@@ -25,7 +25,7 @@ PROCEDURE get_contexts (
 <details><summary>Show code (50 lines)</summary><p>
 
 ```sql
-PROCEDURE get_contexts (
+PROCEDURE load_contexts (
     in_app_id           contexts.app_id%TYPE        := NULL,
     in_user_id          contexts.user_id%TYPE       := NULL,
     in_session_db       contexts.session_db%TYPE    := NULL,
@@ -69,7 +69,7 @@ BEGIN
     END;
 
     -- parse payload to SYS_CONTEXT and set user
-    ctx.set_contexts(rec.payload);
+    ctx.apply_payload(rec.payload);
     ctx.set_user_id(in_user_id);
 EXCEPTION
 WHEN NO_DATA_FOUND THEN
