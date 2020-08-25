@@ -103,17 +103,17 @@ END;
 #### 3) check log table
 
 ```sql
-SELECT t.log_id, t.flag, t.module_name, t.line, t.arguments, t.contexts, t.session_db, t.timer
+SELECT t.log_id, t.flag, t.module_name, t.line, t.arguments, t.contexts, t.session_db
 FROM debug_log_tree t;
 ```
 
-| LOG_ID | FLAG | MODULE_NAME | LINE | ARGUMENTS | CONTEXTS | SESSION_DB | TIMER |
-| -----: | :--: | :---------- | ---: | :-------- | :------- | ---------: | :---- |
-| 719 | `M` | `__anonymous_block`               | 6   | DEMO&vert;JOB_NAME             | NAME=VALUE | 374.28818 | 00:00:00,035714 |
-| 720 | `X` | &emsp; `CTX.INIT`                 | 12  | JKVETINA                       | NAME=VALUE | 374.28818 |  |
-| 721 | `X` | &emsp; &emsp; `CTX.SET_USER_ID`   | 63  | JKVETINA                       |            | 374.28818 |  |
-| 722 | `X` | &emsp; `CTX.UPDATE_CONTEXTS`      | 304 | JKVETINA&vert;0&vert;374.28818 | NAME=VALUE | 374.28818 |  |
-| 723 | `S` | &emsp; `RUN_JOB_SOMETHING`        | 5   | LOG_SCHEDULER&vert;719         | NAME=VALUE | 266.39899 | 00:00:00,002160 |
-| 724 | `R` | &emsp; &emsp; `RUN_JOB_SOMETHING` | 11  | JOB_FINISHED                   | NAME=VALUE | 266.39899 |  |
+| LOG_ID | FLAG | MODULE_NAME | LINE | ARGUMENTS | CONTEXTS | SESSION_DB |
+| -----: | :--: | :---------- | ---: | :-------- | :------- | ---------: |
+| 719 | `M` | `__anonymous_block`               | 6   | DEMO&vert;JOB_NAME             | NAME=VALUE | 374.28818 |
+| 720 | `X` | &emsp; `CTX.INIT`                 | 12  | JKVETINA                       | NAME=VALUE | 374.28818 |
+| 721 | `X` | &emsp; &emsp; `CTX.SET_USER_ID`   | 63  | JKVETINA                       |            | 374.28818 |
+| 722 | `X` | &emsp; `CTX.UPDATE_CONTEXTS`      | 304 | JKVETINA&vert;0&vert;374.28818 | NAME=VALUE | 374.28818 |
+| 723 | `S` | &emsp; `RUN_JOB_SOMETHING`        | 5   | LOG_SCHEDULER&vert;719         | NAME=VALUE | 266.39899 |
+| 724 | `R` | &emsp; &emsp; `RUN_JOB_SOMETHING` | 11  | JOB_FINISHED                   | NAME=VALUE | 266.39899 |
 
 <br />
