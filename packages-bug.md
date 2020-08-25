@@ -82,12 +82,12 @@ Best way to start is with [`debug_log`](./tables-debug_log) table.
 
 | Module name | Type | IN | OUT | Lines | Description |
 | :---------- | :--: | -: | --: | ----: | :---------- |
-| [`log_context`](./packages-bug.log_context)&nbsp;<sup title="Overload"></sup>                      | F + P | 2 |  | 26 | Log requested `SYS_CONTEXT` values |
-| [`log_nls`](./packages-bug.log_nls)&nbsp;<sup title="Overload"></sup>                              | F + P | 1 |  | 22 | Log session `NLS` parameters |
-| [`log_userenv`](./packages-bug.log_userenv)&nbsp;<sup title="Overload"></sup>                      | F + P | 1 |  | 45 | Log `USERENV` values |
-| [`log_cgi`](./packages-bug.log_cgi)&nbsp;<sup title="Overload"></sup>                              | F + P | 1 |  | 41 | Log `CGI_ENV` values (when called from web/APEX) |
-| [`log_apex_items`](./packages-bug.log_apex_items)&nbsp;<sup title="Overload"></sup>                | F + P | 2 |  | 31 | Get `APEX` items for selected/current page |
-| [`log_apex_globals`](./packages-bug.log_apex_globals)&nbsp;<sup title="Overload"></sup>            | F + P | 1 |  | 29 | Get `APEX` global/app items |
+| [`log_context`](./packages-bug.log_context)&nbsp;<sup title="Overload"></sup>                      | P | 2 |  | 26 | Log requested `SYS_CONTEXT` values |
+| [`log_nls`](./packages-bug.log_nls)&nbsp;<sup title="Overload"></sup>                              | P | 1 |  | 22 | Log session `NLS` parameters |
+| [`log_userenv`](./packages-bug.log_userenv)&nbsp;<sup title="Overload"></sup>                      | P | 1 |  | 45 | Log `USERENV` values |
+| [`log_cgi`](./packages-bug.log_cgi)&nbsp;<sup title="Overload"></sup>                              | P | 1 |  | 41 | Log `CGI_ENV` values (when called from web/APEX) |
+| [`log_apex_items`](./packages-bug.log_apex_items)&nbsp;<sup title="Overload"></sup>                | P | 2 |  | 31 | Get `APEX` items for selected/current page |
+| [`log_apex_globals`](./packages-bug.log_apex_globals)&nbsp;<sup title="Overload"></sup>            | P | 1 |  | 29 | Get `APEX` global/app items |
 
 <br />
 

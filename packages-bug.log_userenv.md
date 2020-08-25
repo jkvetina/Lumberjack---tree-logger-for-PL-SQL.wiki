@@ -12,10 +12,9 @@ Store requested context values in `debug_log.message` with `bug.flag_info` flag.
 #### Signature <!-- SIGNATURE -->
 
 ```sql
-FUNCTION log_userenv (
+PROCEDURE log_userenv (
     in_filter           debug_log.arguments%TYPE    := '%'
-)
-RETURN debug_log.log_id%TYPE;
+);
 ```
 <!-- END -->
 
@@ -23,10 +22,10 @@ RETURN debug_log.log_id%TYPE;
 <details><summary>Show code (45 lines)</summary><p>
 
 ```sql
-FUNCTION log_userenv (
+PROCEDURE log_userenv (
     in_filter           debug_log.arguments%TYPE    := '%'
-)
-RETURN debug_log.log_id%TYPE AS
+) AS
+    out_log_id          debug_log.log_id%TYPE;
     payload             VARCHAR2(32767);
 BEGIN
     FOR c IN (
@@ -61,7 +60,7 @@ BEGIN
         payload := payload || c.key_value_pair || bug.splitter_rows;
     END LOOP;
     --
-    RETURN bug.log__ (
+    out_log_id := bug.log__ (
         in_action_name  => bug.empty_action,
         in_flag         => bug.flag_info,
         in_arguments    => bug.get_arguments('LOG_USERENV', in_filter),

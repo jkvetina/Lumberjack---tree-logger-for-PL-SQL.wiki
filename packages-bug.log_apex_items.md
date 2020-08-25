@@ -12,11 +12,10 @@ Store APEX items for selected or current page in `debug_log.message` with `bug.f
 #### Signature <!-- SIGNATURE -->
 
 ```sql
-FUNCTION log_apex_items (
+PROCEDURE log_apex_items (
     in_page_id          debug_log.page_id%TYPE      := NULL,
     in_filter           debug_log.arguments%TYPE    := '%'
-)
-RETURN debug_log.log_id%TYPE;
+);
 ```
 <!-- END -->
 
@@ -24,11 +23,11 @@ RETURN debug_log.log_id%TYPE;
 <details><summary>Show code (31 lines)</summary><p>
 
 ```sql
-FUNCTION log_apex_items (
+PROCEDURE log_apex_items (
     in_page_id          debug_log.page_id%TYPE      := NULL,
     in_filter           debug_log.arguments%TYPE    := '%'
-)
-RETURN debug_log.log_id%TYPE AS
+) AS
+    out_log_id          debug_log.log_id%TYPE;
     payload             VARCHAR2(32767);
 BEGIN
     $IF $$APEX_INSTALLED $THEN
@@ -45,15 +44,15 @@ BEGIN
             payload := payload || c.name || bug.splitter_values || c.value || bug.splitter_rows;
         END LOOP;
         --
-        RETURN bug.log__ (
+        out_log_id := bug.log__ (
             in_action_name  => bug.empty_action,
             in_flag         => bug.flag_info,
             in_arguments    => bug.get_arguments('LOG_APEX_ITEMS', in_page_id, in_filter),
             in_message      => payload
         );
     $ELSE
-        RETURN NULL;
-    $END    
+        NULL;
+    $END
 END;
 ```
 </p></details>

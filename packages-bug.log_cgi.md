@@ -12,10 +12,9 @@ Store requested CGI values (when called from browser) in `debug_log.message` wit
 #### Signature <!-- SIGNATURE -->
 
 ```sql
-FUNCTION log_cgi (
+PROCEDURE log_cgi (
     in_filter           debug_log.arguments%TYPE    := '%'
-)
-RETURN debug_log.log_id%TYPE;
+);
 ```
 <!-- END -->
 
@@ -23,10 +22,10 @@ RETURN debug_log.log_id%TYPE;
 <details><summary>Show code (41 lines)</summary><p>
 
 ```sql
-FUNCTION log_cgi (
+PROCEDURE log_cgi (
     in_filter           debug_log.arguments%TYPE    := '%'
-)
-RETURN debug_log.log_id%TYPE AS
+) AS
+    out_log_id          debug_log.log_id%TYPE;
     payload             VARCHAR2(32767);
 BEGIN
     FOR c IN (
@@ -57,7 +56,7 @@ BEGIN
         END;
     END LOOP;
     --
-    RETURN bug.log__ (
+    out_log_id := bug.log__ (
         in_action_name  => bug.empty_action,
         in_flag         => bug.flag_info,
         in_arguments    => bug.get_arguments('LOG_CGI', in_filter),
