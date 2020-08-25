@@ -74,15 +74,15 @@ DECLARE
     job_name    debug_log.action_name%TYPE  := 'JOB_NAME';
 BEGIN
     -- create log record, return assigned id and pass this to job to use it as parent
-    log_id := bug.log_module('DEMO_SCHEDULER', job_name);
+    log_id := bug.log_module('DEMO', job_name);
 
     -- login user for anonymous blocks, otherwise user should be set by app
     ctx.init('JKVETINA');
 
     -- setup contexts which can be accessed by different session (job)
     ctx.set_context('NAME', 'VALUE');
-    ctx.update_contexts();  -- to have current contexts available in job
-    COMMIT;
+    ctx.update_contexts();              -- to have current contexts available in job
+    COMMIT;                             -- commit is needed before starting job
 
     -- create and run job
     DBMS_SCHEDULER.CREATE_JOB(job_name || '_' || log_id,
@@ -103,17 +103,17 @@ END;
 #### 3) check log table
 
 ```sql
-SELECT t.log_id, t.user_id, t.flag, t.action_name, t.module_name, t.contexts, t.session_db
+SELECT t.log_id, t.flag, t.module_name, t.line, t.arguments, t.contexts, t.session_db, t.timer
 FROM debug_log_tree t;
 ```
 
-| LOG_ID | USER_ID | FLAG | ACTION_NAME | MODULE_NAME | SESSION_DB | DESCRIPTION |
-| -----: | :------ | :--: | :---------- | :---------- | ---------: | :---------- |
-| 10000 | JKVETINA | `M` |                | `__anonymous_block`                       | 29.31589  | |
-| 10001 | JKVETINA | `X` |                | &emsp; `CTX.SET_USER_ID`                  | 29.31589  | |
-| 10002 | JKVETINA | `X` |                | &emsp; `CTX.UPDATE_CONTEXTS`              | 29.31589  | |
-| 10003 | JKVETINA | `S` | JUST_CHILLING  | &emsp; `__anonymous_block`                | 29.31589  | *Job scheduled* |
-| 10006 | JKVETINA | `M` | JUST_CHILLING  | &emsp; &emsp; `RUN_JOB_SOMETHING`         | 369.24997 | *Job started* |
-| 10007 | JKVETINA | `R` |                | &emsp; &emsp; &emsp; `RUN_JOB_SOMETHING`  | 369.24997 | |
+| LOG_ID | FLAG | MODULE_NAME | LINE | ARGUMENTS | CONTEXTS | SESSION_DB | TIMER |
+| -----: | :--: | :---------- | ---: | :-------- | :------- | ---------: | :---- |
+| 719 | `M` | `__anonymous_block`               | 6   | DEMO&vert;JOB_NAME             | NAME=VALUE | 374.28818 | 00:00:00,035714 |
+| 720 | `X` | &emsp; `CTX.INIT`                 | 12  | JKVETINA                       | NAME=VALUE | 374.28818 |  |
+| 721 | `X` | &emsp; &emsp; `CTX.SET_USER_ID`   | 63  | JKVETINA                       |            | 374.28818 |  |
+| 722 | `X` | &emsp; `CTX.UPDATE_CONTEXTS`      | 304 | JKVETINA&vert;0&vert;374.28818 | NAME=VALUE | 374.28818 |  |
+| 723 | `S` | &emsp; `RUN_JOB_SOMETHING`        | 5   | LOG_SCHEDULER&vert;719         | NAME=VALUE | 266.39899 | 00:00:00,002160 |
+| 724 | `R` | &emsp; &emsp; `RUN_JOB_SOMETHING` | 11  | JOB_FINISHED                   | NAME=VALUE | 266.39899 |  |
 
 <br />
