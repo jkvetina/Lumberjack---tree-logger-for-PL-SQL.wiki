@@ -24,23 +24,93 @@ simple arguments passing and many interesting features.
 
 
 
-### Simple example
+### Minimal example
+
+#### 1) mark all your procedures/functions with `bug.log_module`
 
 ```sql
-PROCEDURE your_procedure (
-    in_argument1    VARCHAR2,
-    in_argument2    NUMBER,
-    in_argument3    DATE
-) AS
-BEGIN
-    bug.log_module(in_argument1, in_argument2, in_argument3);
+CREATE OR REPLACE PACKAGE BODY demo AS
 
-    -- your code
-    NULL;
+    PROCEDURE a (
+        in_first    NUMBER      := NULL,
+        in_second   NUMBER      := NULL,
+        in_third    NUMBER      := NULL
+    ) AS
+    BEGIN
+        bug.log_module(in_first, in_second, in_third);  -- MANDATORY call with passed arguments
 
-    bug.update_timer();
+        -- your code
+        bug.log_debug('ANY MESSAGE');   -- optional
+        NULL;
+
+        -- wrap up
+        bug.log_result('OK');           -- optional
+        bug.update_timer();             -- optional to track time spend on module
+    END;
+
+
+    PROCEDURE b AS
+    BEGIN
+        bug.log_module();               -- MANDATORY
+
+        bug.log_debug('ANY MESSAGE');   -- optional
+        NULL;
+        --
+        bug.update_timer();             -- optional to track time spend on module
+    END;
+
+
+    PROCEDURE run_both AS
+    BEGIN
+        bug.log_module();
+        --
+        bug.log_action('CALLING_A');    -- optional to split long procedures
+        demo.a(1, 2, 3);
+        --
+        bug.log_action('CALLING_B');    -- optional
+        demo.b();
+        --
+        bug.update_timer();             -- optional to track time spend on module
+    END;
+
 END;
+/
 ```
+
+
+#### 2) run your code
+
+```sql
+BEGIN
+    bug.log_module('ANONYM');               -- MANDATORY
+    --
+    demo.run_both();
+    --
+    bug.update_timer();                     -- optional
+    bug.set_tree_id(bug.get_root_id());     -- optional to prepare debug_log_tree view
+END;
+/
+```
+
+
+#### 3) check log table
+
+```sql
+SELECT t.log_id, t.flag, t.action_name, t.module_name, t.line, t.arguments, t.timer
+FROM debug_log_tree t;
+```
+
+| LOG_ID | FLAG | ACTION_NAME | MODULE_NAME | LINE | ARGUMENTS | TIMER |
+| -----: | :--: | :---------- | :---------- | ---: | :-------- | :---- |
+| 601 | `M` |           | `__anonymous_block`                     | 2  | ANONYM           | 00:00:00,021129 |
+| 602 | `M` |           | &emsp; `DEMO.RUN_BOTH`                  | 34 |                  | 00:00:00,000951 |
+| 603 | `A` | CALLING_A | &emsp; &emsp; `DEMO.RUN_BOTH`           | 36 |                  |  |
+| 604 | `M` |           | &emsp; &emsp; &emsp; `DEMO.A`           | 9  | 1&vert;2&vert;3  | 00:00:00,003663 |
+| 605 | `D` |           | &emsp; &emsp; &emsp; &emsp; `DEMO.A`    | 12 | ANY MESSAGE      |  |
+| 606 | `R` |           | &emsp; &emsp; &emsp; &emsp; `DEMO.A`    | 16 | OK               |  |
+| 607 | `A` | CALLING_B | &emsp; &emsp; `DEMO.RUN_BOTH`           | 39 |                  |  |
+| 608 | `M` |           | &emsp; &emsp; &emsp; `DEMO.B`           | 23 |                  | 00:00:00,000579 |
+| 609 | `D` |           | &emsp; &emsp; &emsp; &emsp; `DEMO.B`    | 25 | ANY MESSAGE      |  |
 
 <br />
 
