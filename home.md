@@ -11,7 +11,7 @@ simple arguments passing and many interesting features.
 - automatic scope recognition and tree building; see demo below and [`bug.log_module`](./packages-bug.log_module)
 - simple arguments passing; see demo below and [`bug.log_module`](./packages-bug.log_module)
 - tracking setup in a table (what, where, who); see [`debug_log_setup`](./tables-debug_log_setup) table
-- DML errors linked to proper log record with passed args; see [`debug_log_dml_errors`](./tables-debug_log_dml_errors) view
+- DML errors linked to proper log record with passed args; see [`debug_log_dml_errors`](./views-debug_log_dml_errors) view
 - LOBs linked to proper log record; see [`bug.attach_clob`](./packages-bug.attach_clob) and [`bug.attach_blob`](./packages-bug.attach_blob)
 - support scheduler and context passing; see [`bug.log_scheduler`](./packages-bug.log_scheduler)
 - include profiling; see [`debug_log_profiler`](./views-debug_log_profiler) view
