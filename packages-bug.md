@@ -112,7 +112,7 @@ Best way to start is with [`debug_log`](./tables-debug_log) table.
 | Module name | Type | Private | IN | OUT | Lines | Description |
 | :---------- | :--: | :-----: | -: | --: | ----: | :---------- |
 | [`get_caller_name`](./packages-bug.get_caller_name)&nbsp;<sup title="Overload"></sup> | F |  | 3 |  | 29 | Returns procedure name which called this function with possible offset |
-| [`get_caller__`](./packages-bug.get_caller__)&nbsp;<sup title="Overload"></sup> | P | Y | 3 | 3 | 73 | Return detailed info about caller |
+| [`get_caller__`](./packages-bug.get_caller__)&nbsp;<sup title="Overload"></sup> | P | Y | 3 | 3 | 85 | Return detailed info about caller |
 | [`get_call_stack`](./packages-bug.get_call_stack)&nbsp;<sup title="Overload"></sup> | F |  |  |  | 23 | Returns clean call stack |
 | [`get_error_stack`](./packages-bug.get_error_stack)&nbsp;<sup title="Overload"></sup> | F |  |  |  | 23 | Returns error stack |
 | [`get_arguments`](./packages-bug.get_arguments)&nbsp;<sup title="Overload"></sup> | F |  | 8 |  | 22 | Returns arguments merged into one string |
