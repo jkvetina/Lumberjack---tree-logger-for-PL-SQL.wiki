@@ -95,8 +95,10 @@ PROCEDURE your_procedure AS
 BEGIN
     bug.log_module();
 
-    -- your code
-    log_id := bug.log_debug('STARTING_SOMETHING_LONG');  -- any log_* function
+    -- get log_id before your code (log_module, log_action, log_debug...)
+    log_id := bug.log_debug('STARTING_SOMETHING_LONG');  -- any log_[flag] function
+
+    -- run your code
     NULL;
 
     -- update debug_log.timer for specific log_id
