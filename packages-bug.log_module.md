@@ -9,6 +9,8 @@ You can skip functions called in SQL queries to avoid too many rows in [`debug_l
 
 There is an aid view [`debug_log_check_modules`](./views-debug_log_check_modules) which will help you to track missing occurrences.
 
+Check [`debug_log_tree`](./views-debug_log_tree) view.
+
 <br />
 
 
