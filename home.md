@@ -18,7 +18,7 @@ simple arguments passing and many interesting features.
 - automatic error backtrace on errors
 - environmental and application contexts logging
 - APEX support (apps, pages, items...)
-- automatic purging of old records
+- automatic purging of old records; see [`bug.purge_old`](./packages-bug.purge_old)
 
 <br />
 
