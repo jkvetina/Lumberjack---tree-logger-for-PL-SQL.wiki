@@ -71,7 +71,7 @@ END;
 ```sql
 DECLARE
     log_id      logs.log_id%TYPE;
-    job_name    logs.action_name%TYPE  := 'JOB_NAME';
+    job_name    logs.action_name%TYPE   := 'JOB_NAME';
 BEGIN
     -- create log record, return assigned id and pass this to job to use it as parent
     log_id := bug.log_module('DEMO', job_name);
@@ -81,7 +81,7 @@ BEGIN
 
     -- setup contexts which can be accessed by different session (job)
     ctx.set_context('NAME', 'VALUE');
-    ctx.update_contexts();              -- to have current contexts available in job
+    ctx.save_contexts();                -- to have current contexts available in job
     COMMIT;                             -- commit is needed before starting job
 
     -- create and run job
