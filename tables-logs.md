@@ -88,7 +88,7 @@ Every flag has its own `bug.log_*` modules.
 |   `W` | [`bug.log_warning`](./packages-bug.log_warning) | Y | Y | To store warning with optional action_name | Y |
 |   `E` | [`bug.log_error`](./packages-bug.log_error)     | Y | Y | To store error with optional action_name | Y |
 |   `L` | [`bug.update_progress`](./packages-bug.update_progress) |  | Y | To store progress of long operations |  |
-|   `S` | [`bug.log_scheduler`](./packages-bug.scheduler) | Y | Y | To flag current `log_id` for `DBMS_SCHEDULER` |  |
+|   `S` | [`bug.log_scheduler`](./packages-bug.log_scheduler) | Y | Y | To flag current `log_id` for `DBMS_SCHEDULER` |  |
 |   `X` | [`bug.log_module`](./packages-bug.log_module)*  | Y | Y | To mark `ctx` package calls with special flag |  |
 |   `P` | [`bug.log_module`](./packages-bug.log_module)*  | Y | Y | To store assigned profiler_id | Y |
 
