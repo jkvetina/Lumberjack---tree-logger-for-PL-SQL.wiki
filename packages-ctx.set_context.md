@@ -28,29 +28,29 @@ PROCEDURE set_context (
     in_value    VARCHAR2
 ) AS
 BEGIN
-    IF in_name = ctx.app_user_id OR in_name IS NULL THEN
-        RETURN;  -- cant update this directly
+    IF in_name LIKE '%\_\_' ESCAPE '\' OR in_name IS NULL THEN
+        RAISE_APPLICATION_ERROR(-20000, 'SET_CTX_FORBIDDEN', TRUE);
     END IF;
     --
     IF in_value IS NULL THEN
         DBMS_SESSION.CLEAR_CONTEXT (
             namespace           => ctx.app_namespace,
             --client_identifier   => ctx.get_client_id(),
-            attribute           => in_name
+            attribute           => UPPER(in_name)
         );
         RETURN;
     END IF;
     --
     DBMS_SESSION.SET_CONTEXT (
         namespace    => ctx.app_namespace,
-        attribute    => in_name,
+        attribute    => UPPER(in_name),
         value        => in_value,
         username     => ctx.get_user_id(),
         client_id    => ctx.get_client_id()
     );
 EXCEPTION
 WHEN OTHERS THEN
-    RAISE_APPLICATION_ERROR(-20000, 'SET_CTX_FAILED');
+    RAISE_APPLICATION_ERROR(-20000, 'SET_CTX_FAILED', TRUE);
 END;
 ```
 </p></details>

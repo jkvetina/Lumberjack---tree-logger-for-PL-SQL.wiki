@@ -11,7 +11,7 @@ body: [`bug.purge_old`](../blob/master/packages/bug.sql#create_dml_tables)
 
 ```sql
 PROCEDURE create_dml_tables (
-    in_table_like       debug_log.module_name%TYPE
+    in_table_like       logs.module_name%TYPE
 );
 ```
 <!-- END -->
@@ -21,7 +21,7 @@ PROCEDURE create_dml_tables (
 
 ```sql
 PROCEDURE create_dml_tables (
-    in_table_like       debug_log.module_name%TYPE
+    in_table_like       logs.module_name%TYPE
 ) AS
 BEGIN
     bug.log_module(in_table_like);

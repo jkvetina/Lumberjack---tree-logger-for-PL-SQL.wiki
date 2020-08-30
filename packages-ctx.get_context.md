@@ -33,10 +33,10 @@ FUNCTION get_context (
 RETURN VARCHAR2 AS
 BEGIN
     IF in_format IS NOT NULL THEN
-        RETURN TO_CHAR(ctx.get_context_date(in_name), in_format);
+        RETURN TO_CHAR(ctx.get_context_date(UPPER(in_name)), in_format);
     END IF;
     --
-    RETURN SYS_CONTEXT(ctx.app_namespace, in_name);
+    RETURN SYS_CONTEXT(ctx.app_namespace, UPPER(in_name));
 EXCEPTION
 WHEN OTHERS THEN
     IF in_raise = 'Y' THEN

@@ -30,7 +30,7 @@ FUNCTION get_context_date (
 )
 RETURN DATE AS
 BEGIN
-    RETURN TO_DATE(SYS_CONTEXT(ctx.app_namespace, in_name), 'YYYY-MM-DD HH24:MI:SS');
+    RETURN TO_DATE(SYS_CONTEXT(ctx.app_namespace, UPPER(in_name)), ctx.format_date_time);
 EXCEPTION
 WHEN OTHERS THEN
     IF in_raise = 'Y' THEN

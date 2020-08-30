@@ -11,12 +11,12 @@ body: [`bug.get_caller__`](../blob/master/packages/bug.sql#get_caller__)
 
 ```sql
 PROCEDURE get_caller__ (
-    in_log_id               debug_log.log_id%TYPE       := NULL,
-    in_parent_id            debug_log.log_parent%TYPE   := NULL,
-    in_flag                 debug_log.flag%TYPE         := NULL,
-    out_module_name     OUT debug_log.module_name%TYPE,
-    out_module_line     OUT debug_log.module_line%TYPE,
-    out_parent_id       OUT debug_log.log_parent%TYPE
+    in_log_id               logs.log_id%TYPE       := NULL,
+    in_parent_id            logs.log_parent%TYPE   := NULL,
+    in_flag                 logs.flag%TYPE         := NULL,
+    out_module_name     OUT logs.module_name%TYPE,
+    out_module_line     OUT logs.module_line%TYPE,
+    out_parent_id       OUT logs.log_parent%TYPE
 )
 ACCESSIBLE BY (
     PACKAGE err,
@@ -30,22 +30,22 @@ ACCESSIBLE BY (
 
 ```sql
 PROCEDURE get_caller__ (
-    in_log_id               debug_log.log_id%TYPE       := NULL,
-    in_parent_id            debug_log.log_parent%TYPE   := NULL,
-    in_flag                 debug_log.flag%TYPE         := NULL,
-    out_module_name     OUT debug_log.module_name%TYPE,
-    out_module_line     OUT debug_log.module_line%TYPE,
-    out_parent_id       OUT debug_log.log_parent%TYPE
+    in_log_id               logs.log_id%TYPE       := NULL,
+    in_parent_id            logs.log_parent%TYPE   := NULL,
+    in_flag                 logs.flag%TYPE         := NULL,
+    out_module_name     OUT logs.module_name%TYPE,
+    out_module_line     OUT logs.module_line%TYPE,
+    out_parent_id       OUT logs.log_parent%TYPE
 )
 ACCESSIBLE BY (
     PACKAGE err,
     PACKAGE err_ut
 ) AS
-    curr_module     debug_log.module_name%TYPE;
-    curr_index      debug_log.module_name%TYPE;
-    parent_index    debug_log.module_name%TYPE;
-    next_module     debug_log.module_name%TYPE;
-    prev_module     debug_log.module_name%TYPE;
+    curr_module     logs.module_name%TYPE;
+    curr_index      logs.module_name%TYPE;
+    parent_index    logs.module_name%TYPE;
+    next_module     logs.module_name%TYPE;
+    prev_module     logs.module_name%TYPE;
 BEGIN
     out_parent_id := in_parent_id;
     --

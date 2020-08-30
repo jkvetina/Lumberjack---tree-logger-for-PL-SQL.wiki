@@ -5,11 +5,11 @@ body: [`bug.log_module`](../blob/master/packages/bug.sql#log_module)
 
 To make this whole project useful and see your logs as a tree you have to add `bug.log_module` calls to beginning of your every procedure.
 You are supposed to call this procedure (or function) exactly once in each module.
-You can skip functions called in SQL queries to avoid too many rows in [`debug_log`](./tables-debug_log).
+You can skip functions called in SQL queries to avoid too many rows in [`logs`](./tables-logs).
 
-There is an aid view [`debug_log_check_modules`](./views-debug_log_check_modules) which will help you to track missing occurrences.
+There is an aid view [`logs_check_modules`](./views-logs_check_modules) which will help you to track missing occurrences.
 
-Check [`debug_log_tree`](./views-debug_log_tree) view.
+Check [`logs_tree`](./views-logs_tree) view.
 
 <br />
 
@@ -19,16 +19,16 @@ Check [`debug_log_tree`](./views-debug_log_tree) view.
 
 ```sql
 FUNCTION log_module (
-    in_arg1         debug_log.arguments%TYPE    := NULL,
-    in_arg2         debug_log.arguments%TYPE    := NULL,
-    in_arg3         debug_log.arguments%TYPE    := NULL,
-    in_arg4         debug_log.arguments%TYPE    := NULL,
-    in_arg5         debug_log.arguments%TYPE    := NULL,
-    in_arg6         debug_log.arguments%TYPE    := NULL,
-    in_arg7         debug_log.arguments%TYPE    := NULL,
-    in_arg8         debug_log.arguments%TYPE    := NULL
+    in_arg1         logs.arguments%TYPE    := NULL,
+    in_arg2         logs.arguments%TYPE    := NULL,
+    in_arg3         logs.arguments%TYPE    := NULL,
+    in_arg4         logs.arguments%TYPE    := NULL,
+    in_arg5         logs.arguments%TYPE    := NULL,
+    in_arg6         logs.arguments%TYPE    := NULL,
+    in_arg7         logs.arguments%TYPE    := NULL,
+    in_arg8         logs.arguments%TYPE    := NULL
 )
-RETURN debug_log.log_id%TYPE;
+RETURN logs.log_id%TYPE;
 ```
 <!-- END -->
 
@@ -37,16 +37,16 @@ RETURN debug_log.log_id%TYPE;
 
 ```sql
 FUNCTION log_module (
-    in_arg1         debug_log.arguments%TYPE    := NULL,
-    in_arg2         debug_log.arguments%TYPE    := NULL,
-    in_arg3         debug_log.arguments%TYPE    := NULL,
-    in_arg4         debug_log.arguments%TYPE    := NULL,
-    in_arg5         debug_log.arguments%TYPE    := NULL,
-    in_arg6         debug_log.arguments%TYPE    := NULL,
-    in_arg7         debug_log.arguments%TYPE    := NULL,
-    in_arg8         debug_log.arguments%TYPE    := NULL
+    in_arg1         logs.arguments%TYPE    := NULL,
+    in_arg2         logs.arguments%TYPE    := NULL,
+    in_arg3         logs.arguments%TYPE    := NULL,
+    in_arg4         logs.arguments%TYPE    := NULL,
+    in_arg5         logs.arguments%TYPE    := NULL,
+    in_arg6         logs.arguments%TYPE    := NULL,
+    in_arg7         logs.arguments%TYPE    := NULL,
+    in_arg8         logs.arguments%TYPE    := NULL
 )
-RETURN debug_log.log_id%TYPE AS
+RETURN logs.log_id%TYPE AS
 BEGIN
     RETURN bug.log__ (
         in_action_name  => bug.empty_action,
@@ -104,7 +104,7 @@ END;
 ```sql
 PROCEDURE your_procedure
 AS
-    log_id debug_log.log_id%TYPE;
+    log_id logs.log_id%TYPE;
 BEGIN
     log_id := bug.log_module();
 

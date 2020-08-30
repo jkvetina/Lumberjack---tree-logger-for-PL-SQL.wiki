@@ -3,7 +3,7 @@
 Repository spec: [`bug.purge_old`](../blob/master/packages/bug.spec.sql#purge_old),
 body: [`bug.purge_old`](../blob/master/packages/bug.sql#purge_old)
 
-Used to purge old records from `debug_log` table. Called by [`bug_purge_old`](../wiki/jobs-bug_purge_old) job.
+Used to purge old records from `logs` table. Called by [`bug_purge_old`](../wiki/jobs-bug_purge_old) job.
 
 <br />
 
@@ -33,23 +33,23 @@ BEGIN
 
     -- purge all
     IF in_age < 0 THEN
-        EXECUTE IMMEDIATE 'ALTER TABLE debug_log_lobs DISABLE CONSTRAINT fk_debug_log_lobs_debug_log';
-        EXECUTE IMMEDIATE 'TRUNCATE TABLE debug_log_lobs';
+        EXECUTE IMMEDIATE 'ALTER TABLE logs_lobs DISABLE CONSTRAINT fk_logs_lobs_logs';
+        EXECUTE IMMEDIATE 'TRUNCATE TABLE logs_lobs';
         EXECUTE IMMEDIATE 'TRUNCATE TABLE ' || bug.table_name || ' CASCADE';
-        EXECUTE IMMEDIATE 'ALTER TABLE debug_log_lobs ENABLE CONSTRAINT fk_debug_log_lobs_debug_log';
+        EXECUTE IMMEDIATE 'ALTER TABLE logs_lobs ENABLE CONSTRAINT fk_logs_lobs_logs';
     END IF;
 
     -- delete old LOBs
-    DELETE FROM debug_log_lobs l
+    DELETE FROM logs_lobs l
     WHERE l.log_id IN (
         SELECT l.log_id
-        FROM debug_log e
-        JOIN debug_log_lobs l
+        FROM logs e
+        JOIN logs_lobs l
             ON l.log_parent = e.log_id
         WHERE e.created_at < TRUNC(SYSDATE) - NVL(in_age, bug.table_rows_max_age)
     );
     --
-    DELETE FROM debug_log e
+    DELETE FROM logs e
     WHERE e.created_at < TRUNC(SYSDATE) - NVL(in_age, bug.table_rows_max_age);
 
     -- purge whole partitions

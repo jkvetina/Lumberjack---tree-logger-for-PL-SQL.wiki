@@ -15,7 +15,7 @@ FUNCTION get_caller_name (
     in_skip_this        BOOLEAN         := TRUE,
     in_attach_line      BOOLEAN         := FALSE
 )
-RETURN debug_log.module_name%TYPE;
+RETURN logs.module_name%TYPE;
 ```
 <!-- END -->
 
@@ -28,9 +28,9 @@ FUNCTION get_caller_name (
     in_skip_this        BOOLEAN         := TRUE,
     in_attach_line      BOOLEAN         := FALSE
 )
-RETURN debug_log.module_name%TYPE
+RETURN logs.module_name%TYPE
 AS
-    module_name         debug_log.module_name%TYPE;
+    module_name         logs.module_name%TYPE;
     offset              PLS_INTEGER                 := NVL(in_offset, 0);
 BEGIN
     -- find first caller before this package

@@ -3,7 +3,7 @@
 Repository spec: [`bug.log_cgi`](../blob/master/packages/bug.spec.sql#log_cgi),
 body: [`bug.log_cgi`](../blob/master/packages/bug.sql#log_cgi)
 
-Store requested CGI values (when called from browser) in `debug_log.message` with `bug.flag_info` flag.
+Store requested CGI values (when called from browser) in `logs.message` with `bug.flag_info` flag.
 
 <br />
 
@@ -13,7 +13,7 @@ Store requested CGI values (when called from browser) in `debug_log.message` wit
 
 ```sql
 PROCEDURE log_cgi (
-    in_filter           debug_log.arguments%TYPE    := '%'
+    in_filter           logs.arguments%TYPE    := '%'
 );
 ```
 <!-- END -->
@@ -23,9 +23,9 @@ PROCEDURE log_cgi (
 
 ```sql
 PROCEDURE log_cgi (
-    in_filter           debug_log.arguments%TYPE    := '%'
+    in_filter           logs.arguments%TYPE    := '%'
 ) AS
-    out_log_id          debug_log.log_id%TYPE;
+    out_log_id          logs.log_id%TYPE;
     payload             VARCHAR2(32767);
 BEGIN
     FOR c IN (

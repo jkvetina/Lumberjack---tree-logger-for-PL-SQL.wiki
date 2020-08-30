@@ -1,6 +1,6 @@
-# `debug_log_setup` table
+# `logs_setup` table
 
-Source code: [`debug_log_setup`](../blob/master/tables/debug_log_setup.sql)
+Source code: [`logs_setup`](../blob/master/tables/logs_setup.sql)
 
 Description of table which is used to adjust what is logged and what not.
 
@@ -9,8 +9,8 @@ Description of table which is used to adjust what is logged and what not.
 | -: | :----------------------------- | :--------------- | :-: | :-: | :------ |
 |  1 | APP_ID                         | NUMBER(4)        | Y | Y | App ID; 0 for no APEX, -1 for any app |
 |  2 | USER_ID                        | VARCHAR2(30)     | Y | Y | User ID; % for any user |
-|  3 | MODULE_NAME                    | VARCHAR2(30)     | Y | Y | Module name in debug_log table; % for any module |
-|  4 | FLAG                           | CHAR(1)          | Y | Y | Flag used in debug_log table; % for any flag |
+|  3 | MODULE_NAME                    | VARCHAR2(30)     | Y | Y | Module name; % for any module |
+|  4 | FLAG                           | CHAR(1)          | Y | Y | Flag to differentiate logs; % for any flag |
 |  5 | TRACK                          | CHAR(1)          | Y | N | Y = track; N = dont track; Y > N |
 |  6 | PROFILER                       | CHAR(1)          | Y | N | Y = start DBMS_PROFILER |
 |  7 | HPROF                          | CHAR(1)          | Y | N | Y = start DBMS_HPROF |
@@ -24,7 +24,7 @@ Whitelisted row (`track = "Y"`) precedes blacklisted (`track = "N"`) row and you
 
 
 
-#### `debug_log_setup.user_id`
+#### `logs_setup.user_id`
 
 User id with `%` as possible wild flag (`LIKE` clause).
 
@@ -32,7 +32,7 @@ User id with `%` as possible wild flag (`LIKE` clause).
 
 
 
-#### `debug_log_setup.module_name`
+#### `logs_setup.module_name`
 
 Module name (package.procedure/function) with `%` as possible wild flag (`LIKE` clause).
 
@@ -40,7 +40,7 @@ Module name (package.procedure/function) with `%` as possible wild flag (`LIKE` 
 
 
 
-#### `debug_log_setup.flag`
+#### `logs_setup.flag`
 
 Flag from `bug` package specification with `%` as possible wild flag (`LIKE` clause).
 

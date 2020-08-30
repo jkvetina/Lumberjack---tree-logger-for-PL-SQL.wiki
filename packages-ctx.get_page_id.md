@@ -11,7 +11,7 @@ body: [`ctx.get_page_id`](../blob/master/packages/ctx.sql#get_page_id)
 
 ```sql
 FUNCTION get_page_id
-RETURN debug_log.page_id%TYPE;
+RETURN logs.page_id%TYPE;
 ```
 <!-- END -->
 
@@ -20,7 +20,7 @@ RETURN debug_log.page_id%TYPE;
 
 ```sql
 FUNCTION get_page_id
-RETURN debug_log.page_id%TYPE AS
+RETURN logs.page_id%TYPE AS
 BEGIN
     $IF $$APEX_INSTALLED $THEN
         RETURN NV('APP_PAGE_ID');

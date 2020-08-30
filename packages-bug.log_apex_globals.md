@@ -3,7 +3,7 @@
 Repository spec: [`bug.log_apex_globals`](../blob/master/packages/bug.spec.sql#log_apex_globals),
 body: [`bug.log_apex_globals`](../blob/master/packages/bug.sql#log_apex_globals)
 
-Store APEX global items for current application in `debug_log.message` with `bug.flag_info` flag.
+Store APEX global items for current application in `logs.message` with `bug.flag_info` flag.
 
 <br />
 
@@ -13,7 +13,7 @@ Store APEX global items for current application in `debug_log.message` with `bug
 
 ```sql
 PROCEDURE log_apex_globals (
-    in_filter           debug_log.arguments%TYPE    := '%'
+    in_filter           logs.arguments%TYPE    := '%'
 );
 ```
 <!-- END -->
@@ -23,9 +23,9 @@ PROCEDURE log_apex_globals (
 
 ```sql
 PROCEDURE log_apex_globals (
-    in_filter           debug_log.arguments%TYPE    := '%'
+    in_filter           logs.arguments%TYPE    := '%'
 ) AS
-    out_log_id          debug_log.log_id%TYPE;
+    out_log_id          logs.log_id%TYPE;
     payload             VARCHAR2(32767);
 BEGIN
     $IF $$APEX_INSTALLED $THEN

@@ -11,7 +11,7 @@ body: [`bug.set_tree_id`](../blob/master/packages/bug.sql#set_tree_id)
 
 ```sql
 PROCEDURE set_tree_id (
-    in_log_id       debug_log.log_id%TYPE
+    in_log_id       logs.log_id%TYPE
 );
 ```
 <!-- END -->
@@ -21,7 +21,7 @@ PROCEDURE set_tree_id (
 
 ```sql
 PROCEDURE set_tree_id (
-    in_log_id       debug_log.log_id%TYPE
+    in_log_id       logs.log_id%TYPE
 ) AS
 BEGIN
     recent_tree_id := in_log_id;

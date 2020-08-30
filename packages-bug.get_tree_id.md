@@ -11,7 +11,7 @@ body: [`bug.get_tree_id`](../blob/master/packages/bug.sql#get_tree_id)
 
 ```sql
 FUNCTION get_tree_id
-RETURN debug_log.log_id%TYPE;
+RETURN logs.log_id%TYPE;
 ```
 <!-- END -->
 
@@ -20,7 +20,7 @@ RETURN debug_log.log_id%TYPE;
 
 ```sql
 FUNCTION get_tree_id
-RETURN debug_log.log_id%TYPE AS
+RETURN logs.log_id%TYPE AS
 BEGIN
     RETURN recent_tree_id;
 END;

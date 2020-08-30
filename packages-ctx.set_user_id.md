@@ -15,7 +15,7 @@ Current user_id can be retrieved by [`ctx.get_user_id`](./packages-ctx.get_user_
 
 ```sql
 PROCEDURE set_user_id (
-    in_user_id  debug_log.user_id%TYPE
+    in_user_id      logs.user_id%TYPE
 );
 ```
 <!-- END -->
@@ -25,17 +25,17 @@ PROCEDURE set_user_id (
 
 ```sql
 PROCEDURE set_user_id (
-    in_user_id  debug_log.user_id%TYPE
+    in_user_id      logs.user_id%TYPE
 ) AS
 BEGIN
     bug.log_module(in_user_id);
     --
     DBMS_SESSION.SET_CONTEXT (
-        namespace    => ctx.app_namespace,
-        attribute    => ctx.app_user_id,
-        value        => in_user_id,
-        username     => in_user_id,
-        client_id    => ctx.get_client_id(in_user_id)
+        namespace   => ctx.app_namespace,
+        attribute   => ctx.app_user_id,
+        value       => in_user_id,
+        username    => in_user_id,
+        client_id   => ctx.get_client_id(in_user_id)
     );
 END;
 ```

@@ -11,21 +11,20 @@ body: [`ctx.init`](../blob/master/packages/ctx.sql#init)
 
 ```sql
 PROCEDURE init (
-    in_user_id    debug_log.user_id%TYPE := NULL
+    in_user_id    logs.user_id%TYPE := NULL
 );
 ```
 <!-- END -->
 
 <!-- SOURCE_CODE -->
-<details><summary>Show code (17 lines)</summary><p>
+<details><summary>Show code (18 lines)</summary><p>
 
 ```sql
 PROCEDURE init (
-    in_user_id      debug_log.user_id%TYPE := NULL
+    in_user_id      logs.user_id%TYPE := NULL
 ) AS
-    new_user_id     CONSTANT debug_log.user_id%TYPE := NVL(in_user_id, ctx.get_user_id());
 BEGIN
-    bug.log_module(new_user_id);
+    bug.log_module(in_user_id);
     --
     DBMS_SESSION.CLEAR_ALL_CONTEXT(ctx.app_namespace);
     DBMS_SESSION.CLEAR_IDENTIFIER();
@@ -35,7 +34,9 @@ BEGIN
         action_name => NULL
     );
     --
-    ctx.set_user_id(new_user_id);
+    IF in_user_id IS NOT NULL THEN
+        ctx.set_user_id(in_user_id);
+    END IF;
 END;
 ```
 </p></details>

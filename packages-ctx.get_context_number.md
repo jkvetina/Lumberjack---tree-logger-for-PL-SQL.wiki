@@ -30,7 +30,7 @@ FUNCTION get_context_number (
 )
 RETURN NUMBER AS
 BEGIN
-    RETURN TO_NUMBER(SYS_CONTEXT(ctx.app_namespace, in_name));
+    RETURN TO_NUMBER(SYS_CONTEXT(ctx.app_namespace, UPPER(in_name)));
 EXCEPTION
 WHEN OTHERS THEN
     IF in_raise = 'Y' THEN

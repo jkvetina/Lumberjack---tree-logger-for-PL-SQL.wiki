@@ -1,11 +1,11 @@
-# `debug_log_profiler_sum` view
+# `logs_profiler_sum` view
 
-Repository: [`debug_log_profiler_sum`](../blob/master/views/debug_log_profiler_sum.sql)
+Repository: [`logs_profiler_sum`](../blob/master/views/logs_profiler_sum.sql)
 
 <details><summary>Show code</summary><p><!-- VIEW -->
 
 ```sql
-CREATE OR REPLACE VIEW debug_log_profiler_sum AS
+CREATE OR REPLACE VIEW logs_profiler_sum AS
 SELECT
     p.package_name,
     p.module_name,
@@ -16,18 +16,22 @@ SELECT
     ROUND(p.total_time / SUM(p.total_time) OVER() * 100, 2) AS module_perc
 FROM (
     SELECT
-        p.name              AS package_name,
-        m.module_name,
+        p.name                  AS package_name,
+        NVL(m.module_name, '-') AS module_name,
         m.module_type,
         m.overload,
-        SUM(p.total_calls)  AS total_calls,
-        SUM(p.total_time)   AS total_time
-    FROM debug_log_profiler p
-    LEFT JOIN debug_log_modules m
+        SUM(p.total_calls)      AS total_calls,
+        SUM(p.total_time)       AS total_time
+    FROM logs_profiler p
+    LEFT JOIN logs_modules m
         ON m.package_name   = p.name
         AND p.line          BETWEEN m.body_start AND m.body_end
     WHERE p.total_time      > 0
-    GROUP BY p.name, m.module_name, m.module_type, m.overload
+    GROUP BY --GROUPING SETS (
+        (p.name, m.module_name, m.module_type, m.overload)
+        --(p.name),
+        --()
+    --)
 ) p
 ORDER BY total_time DESC, p.package_name, p.module_name, p.overload;
 ```
@@ -35,7 +39,7 @@ ORDER BY total_time DESC, p.package_name, p.module_name, p.overload;
 </p></details>
 <br />
 
-Check [`debug_log_profiler`](./views-debug_log_profiler) for examples.
+Check [`logs_profiler`](./views-logs_profiler) for examples.
 
 <br  />
 

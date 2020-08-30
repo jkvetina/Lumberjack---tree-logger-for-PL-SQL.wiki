@@ -11,7 +11,7 @@ body: [`bug.get_error_stack`](../blob/master/packages/bug.sql#get_error_stack)
 
 ```sql
 FUNCTION get_error_stack
-RETURN debug_log.message%TYPE;
+RETURN logs.message%TYPE;
 ```
 <!-- END -->
 
@@ -20,7 +20,7 @@ RETURN debug_log.message%TYPE;
 
 ```sql
 FUNCTION get_error_stack
-RETURN debug_log.message%TYPE
+RETURN logs.message%TYPE
 AS
     out_stack VARCHAR2(32767);
 BEGIN

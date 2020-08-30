@@ -14,9 +14,9 @@ and returning `log_id` passed to `DBMS_SCHEDULER` so all logs from it can be lin
 
 ```sql
 FUNCTION log_scheduler (
-    in_scheduler_id     debug_log.log_id%TYPE
+    in_scheduler_id     logs.log_id%TYPE
 )
-RETURN debug_log.log_id%TYPE;
+RETURN logs.log_id%TYPE;
 ```
 <!-- END -->
 
@@ -25,9 +25,9 @@ RETURN debug_log.log_id%TYPE;
 
 ```sql
 FUNCTION log_scheduler (
-    in_scheduler_id     debug_log.log_id%TYPE
+    in_scheduler_id     logs.log_id%TYPE
 )
-RETURN debug_log.log_id%TYPE AS
+RETURN logs.log_id%TYPE AS
 BEGIN
     RETURN bug.log__ (
         in_action_name  => NULL,
@@ -49,7 +49,7 @@ END;
 
 ```sql
 CREATE OR REPLACE PROCEDURE run_job_something (
-    in_log_id       debug_log.log_id%TYPE
+    in_log_id       logs.log_id%TYPE
 ) AS
 BEGIN
     bug.log_scheduler(in_log_id);       -- in jobs use log_scheduler instead of log_module
@@ -70,8 +70,8 @@ END;
 
 ```sql
 DECLARE
-    log_id      debug_log.log_id%TYPE;
-    job_name    debug_log.action_name%TYPE  := 'JOB_NAME';
+    log_id      logs.log_id%TYPE;
+    job_name    logs.action_name%TYPE  := 'JOB_NAME';
 BEGIN
     -- create log record, return assigned id and pass this to job to use it as parent
     log_id := bug.log_module('DEMO', job_name);
@@ -94,7 +94,7 @@ BEGIN
     );
     --
     bug.update_timer();                         -- optional
-    bug.set_tree_id(bug.get_root_id(log_id));   -- optional to prepare debug_log_tree view
+    bug.set_tree_id(bug.get_root_id(log_id));   -- optional to prepare logs_tree view
     COMMIT;
 END;
 ```
@@ -104,7 +104,7 @@ END;
 
 ```sql
 SELECT t.log_id, t.flag, t.module_name, t.line, t.arguments, t.contexts, t.session_db
-FROM debug_log_tree t;
+FROM logs_tree t;
 ```
 
 | LOG_ID | FLAG | MODULE_NAME | LINE | ARGUMENTS | CONTEXTS | SESSION_DB |

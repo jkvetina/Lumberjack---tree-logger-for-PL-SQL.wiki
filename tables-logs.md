@@ -1,6 +1,6 @@
-# `debug_log` table
+# `logs` table
 
-Source code: [`debug_log`](../blob/master/tables/debug_log.sql)
+Source code: [`logs`](../blob/master/tables/logs.sql)
 
 Description of main table with daily partitions based on `create_at` column.
 
@@ -30,13 +30,13 @@ Description of main table with daily partitions based on `create_at` column.
 
 
 
-#### `debug_log.log_id`, `debug_log.log_parent` - to build the tree structure
+#### `logs.log_id`, `logs.log_parent` - to build the tree structure
 
-`debug_log.log_id` is generated via [`log_id`](../blob/master/sequences/log_id.sql) sequence.
+`logs.log_id` is generated via [`log_id`](../blob/master/sequences/log_id.sql) sequence.
 
-`debug_log.log_parent` is referencing current caller to visualize log records as a tree.
+`logs.log_parent` is referencing current caller to visualize log records as a tree.
 
-You dont need to worry about `debug_log.log_parent` value, it is retrieved automatically based on current callstack
+You dont need to worry about `logs.log_parent` value, it is retrieved automatically based on current callstack
 using private `bug.map_modules` and `bug.map_actions` arrays.
 
 > Set is done by [`bug.update_map`](./packages-bug.update_map).\
@@ -46,31 +46,31 @@ using private `bug.map_modules` and `bug.map_actions` arrays.
 
 
 
-#### `debug_log.app_id`, `debug_log.page_id` - APEX app and page info
+#### `logs.app_id`, `logs.page_id` - APEX app and page info
 
-`debug_log.app_id` is your APEX application id, if available, retrieved by [`ctx.get_app_id`](./packages-ctx.get_app_id).
+`logs.app_id` is your APEX application id, if available, retrieved by [`ctx.get_app_id`](./packages-ctx.get_app_id).
 
-`debug_log.page_id` is your APEX page id retrieved by [`ctx.get_page_id`](./packages-ctx.get_page_id).
-
-<br />
-
-
-
-#### `debug_log.user_id` - APEX or `SYS_CONTEXT` or DB user id
-
-`debug_log.user_id` is your APEX user id or `SYS_CONTEXT` or database user retrieved by [`ctx.get_user_id`](./packages-ctx.get_user_id).
+`logs.page_id` is your APEX page id retrieved by [`ctx.get_page_id`](./packages-ctx.get_page_id).
 
 <br />
 
 
 
-#### `debug_log.flag` - available flags
+#### `logs.user_id` - APEX or `SYS_CONTEXT` or DB user id
+
+`logs.user_id` is your APEX user id or `SYS_CONTEXT` or database user retrieved by [`ctx.get_user_id`](./packages-ctx.get_user_id).
+
+<br />
+
+
+
+#### `logs.flag` - available flags
 
 Different flags are used to distinguish different types of logs.\
 You can change or add new flags in [`bug`](../blob/master/packages/bug.spec.sql) package specification.\
 Every flag has its own `bug.log_*` modules.
 
-> Logging can be adjusted per flag, see [`debug_log_setup`](./tables-debug_log_setup) table.
+> Logging can be adjusted per flag, see [`logs_setup`](./tables-logs_setup) table.
 
 <br />
 

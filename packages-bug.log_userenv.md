@@ -3,7 +3,7 @@
 Repository spec: [`bug.log_userenv`](../blob/master/packages/bug.spec.sql#log_userenv),
 body: [`bug.log_userenv`](../blob/master/packages/bug.sql#log_userenv)
 
-Store requested context values in `debug_log.message` with `bug.flag_info` flag.
+Store requested context values in `logs.message` with `bug.flag_info` flag.
 
 <br />
 
@@ -13,7 +13,7 @@ Store requested context values in `debug_log.message` with `bug.flag_info` flag.
 
 ```sql
 PROCEDURE log_userenv (
-    in_filter           debug_log.arguments%TYPE    := '%'
+    in_filter           logs.arguments%TYPE    := '%'
 );
 ```
 <!-- END -->
@@ -23,9 +23,9 @@ PROCEDURE log_userenv (
 
 ```sql
 PROCEDURE log_userenv (
-    in_filter           debug_log.arguments%TYPE    := '%'
+    in_filter           logs.arguments%TYPE    := '%'
 ) AS
-    out_log_id          debug_log.log_id%TYPE;
+    out_log_id          logs.log_id%TYPE;
     payload             VARCHAR2(32767);
 BEGIN
     FOR c IN (

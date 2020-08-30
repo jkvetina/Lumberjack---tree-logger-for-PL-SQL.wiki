@@ -11,9 +11,9 @@ body: [`bug.get_root_id`](../blob/master/packages/bug.sql#get_root_id)
 
 ```sql
 FUNCTION get_root_id (
-    in_log_id       debug_log.log_id%TYPE := NULL
+    in_log_id       logs.log_id%TYPE := NULL
 )
-RETURN debug_log.log_id%TYPE;
+RETURN logs.log_id%TYPE;
 ```
 <!-- END -->
 
@@ -22,14 +22,14 @@ RETURN debug_log.log_id%TYPE;
 
 ```sql
 FUNCTION get_root_id (
-    in_log_id       debug_log.log_id%TYPE := NULL
+    in_log_id       logs.log_id%TYPE := NULL
 )
-RETURN debug_log.log_id%TYPE
+RETURN logs.log_id%TYPE
 AS
-    out_log_id      debug_log.log_id%TYPE;
+    out_log_id      logs.log_id%TYPE;
 BEGIN
     SELECT MIN(NVL(e.log_parent, e.log_id)) INTO out_log_id
-    FROM debug_log e
+    FROM logs e
     CONNECT BY PRIOR e.log_parent = e.log_id
     START WITH e.log_id = NVL(in_log_id, recent_log_id);
     --

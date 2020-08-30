@@ -11,7 +11,7 @@ body: [`ctx.get_user_id`](../blob/master/packages/ctx.sql#get_user_id)
 
 ```sql
 FUNCTION get_user_id
-RETURN debug_log.user_id%TYPE;
+RETURN logs.user_id%TYPE;
 ```
 <!-- END -->
 
@@ -20,7 +20,7 @@ RETURN debug_log.user_id%TYPE;
 
 ```sql
 FUNCTION get_user_id
-RETURN debug_log.user_id%TYPE AS
+RETURN logs.user_id%TYPE AS
 BEGIN
     RETURN COALESCE(
         SYS_CONTEXT(ctx.app_namespace, ctx.app_user_id),

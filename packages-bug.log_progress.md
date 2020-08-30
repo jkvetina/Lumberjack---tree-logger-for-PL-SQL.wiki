@@ -3,9 +3,9 @@
 Repository spec: [`bug.log_progress`](../blob/master/packages/bug.spec.sql#log_progress),
 body: [`bug.log_progress`](../blob/master/packages/bug.sql#log_progress)
 
-This procedure allow you to easily track long operations thru `debug_log` records (`bug.flags_longops` flag) and also in system views `v$session` and `v$session_longops` as you would call `DBMS_APPLICATION_INFO.SET_SESSION_LONGOPS` yourself.
+This procedure allow you to easily track long operations thru `logs` records (`bug.flags_longops` flag) and also in system views `v$session` and `v$session_longops` as you would call `DBMS_APPLICATION_INFO.SET_SESSION_LONGOPS` yourself.
 
-If you pass `0` or `NULL` as `in_progress` it starts new tracking. You will see percentage done in `debug_log.arguments` column and time spent in `debug_log.timer` column.
+If you pass `0` or `NULL` as `in_progress` it starts new tracking. You will see percentage done in `logs.arguments` column and time spent in `logs.timer` column.
 
 <br />
 
@@ -30,7 +30,7 @@ PROCEDURE log_progress (
     PRAGMA AUTONOMOUS_TRANSACTION;
     --
     slno                BINARY_INTEGER;
-    rec                 debug_log%ROWTYPE;
+    rec                 logs%ROWTYPE;
 BEGIN
     bug.get_caller__ (
         out_module_name     => rec.module_name,
@@ -42,19 +42,19 @@ BEGIN
     IF NVL(in_progress, 0) = 0 THEN
         -- first visit
         SELECT e.* INTO rec
-        FROM debug_log e
+        FROM logs e
         WHERE e.log_id = rec.log_parent;
         --
-        rec.scn             := DBMS_APPLICATION_INFO.SET_SESSION_LONGOPS_NOHINT;
+        rec.scn             := DBMS_APPLICATION_INFO.SET_SESSION_LONGOPS_NOHINT;    -- rindex
         rec.log_parent      := rec.log_id;  -- create fresh child
         rec.log_id          := log_id.NEXTVAL;
         rec.flag            := bug.flag_longops;
         --
-        INSERT INTO debug_log
+        INSERT INTO logs
         VALUES rec;
     ELSE
         SELECT e.* INTO rec
-        FROM debug_log e
+        FROM logs e
         WHERE e.log_parent  = rec.log_parent
             AND e.flag      = bug.flag_longops;
     END IF;
@@ -81,7 +81,7 @@ BEGIN
         ), 9, '0');
 
     -- update progress in log
-    UPDATE debug_log e
+    UPDATE logs e
     SET e.scn           = rec.scn,
         e.arguments     = ROUND(in_progress * 100, 2) || '%',
         e.timer         = rec.timer

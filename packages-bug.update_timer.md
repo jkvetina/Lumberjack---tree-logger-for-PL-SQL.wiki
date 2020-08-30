@@ -6,7 +6,7 @@ body: [`bug.update_timer`](../blob/master/packages/bug.sql#update_timer)
 This procedure allow you to easily track time spend on `log_module`/`log_action` or any passed `log_id`.
 
 It also stops profilers (`DBMS_PROFILER`, `DBMS_HPROF`) and code coverage (`DBMS_PLSQL_CODE_COVERAGE`)\
-initiated in [`bug.log_module`](./packages-bug.log_module) based on settings in [`debug_log_setup`](./tables-debug_log_setup) table.
+initiated in [`bug.log_module`](./packages-bug.log_module) based on settings in [`logs_setup`](./tables-logs_setup) table.
 
 <br />
 
@@ -16,7 +16,7 @@ initiated in [`bug.log_module`](./packages-bug.log_module) based on settings in 
 
 ```sql
 PROCEDURE update_timer (
-    in_log_id           debug_log.log_id%TYPE := NULL
+    in_log_id           logs.log_id%TYPE := NULL
 );
 ```
 <!-- END -->
@@ -26,11 +26,11 @@ PROCEDURE update_timer (
 
 ```sql
 PROCEDURE update_timer (
-    in_log_id           debug_log.log_id%TYPE := NULL
+    in_log_id           logs.log_id%TYPE := NULL
 ) AS
     PRAGMA AUTONOMOUS_TRANSACTION;
     --
-    rec                 debug_log%ROWTYPE;
+    rec                 logs%ROWTYPE;
 BEGIN
     IF in_log_id IS NULL THEN
         bug.get_caller__ (
@@ -45,7 +45,7 @@ BEGIN
     bug.stop_profilers(NVL(in_log_id, rec.log_parent));
 
     -- update timer
-    UPDATE debug_log e
+    UPDATE logs e
     SET e.timer =
         LPAD(EXTRACT(HOUR   FROM LOCALTIMESTAMP - e.created_at), 2, '0') || ':' ||
         LPAD(EXTRACT(MINUTE FROM LOCALTIMESTAMP - e.created_at), 2, '0') || ':' ||
@@ -78,7 +78,7 @@ BEGIN
     -- your code
     NULL;
 
-    -- update debug_log.timer for this module
+    -- update logs.timer for this module
     bug.update_timer();
 END;
 ```
@@ -91,7 +91,7 @@ END;
 
 ```sql
 PROCEDURE your_procedure AS
-    log_id debug_log.log_id%TYPE;
+    log_id logs.log_id%TYPE;
 BEGIN
     bug.log_module();
 
@@ -101,7 +101,7 @@ BEGIN
     -- run your code
     NULL;
 
-    -- update debug_log.timer for specific log_id
+    -- update logs.timer for specific log_id
     bug.update_timer(log_id);
 END;
 ```

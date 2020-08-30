@@ -18,7 +18,7 @@ RETURN contexts.payload%TYPE;
 <!-- END -->
 
 <!-- SOURCE_CODE -->
-<details><summary>Show code (22 lines)</summary><p>
+<details><summary>Show code (23 lines)</summary><p>
 
 ```sql
 FUNCTION get_payload
@@ -30,7 +30,8 @@ BEGIN
         SELECT s.attribute, s.value
         FROM session_context s
         WHERE s.namespace   = ctx.app_namespace
-            AND s.attribute != ctx.app_user_id      -- user_id has dedicated column
+            AND s.attribute != ctx.app_user_id              -- user_id has dedicated column
+            AND s.attribute NOT LIKE '%\_\_' ESCAPE '\'     -- ignore private contexts
             AND s.value     IS NOT NULL
         ORDER BY 1
     ) LOOP

@@ -11,7 +11,7 @@ body: [`ctx.get_session_apex`](../blob/master/packages/ctx.sql#get_session_apex)
 
 ```sql
 FUNCTION get_session_apex
-RETURN debug_log.session_apex%TYPE;
+RETURN logs.session_apex%TYPE;
 ```
 <!-- END -->
 
@@ -20,7 +20,7 @@ RETURN debug_log.session_apex%TYPE;
 
 ```sql
 FUNCTION get_session_apex
-RETURN debug_log.session_apex%TYPE AS
+RETURN logs.session_apex%TYPE AS
 BEGIN
     RETURN SYS_CONTEXT('APEX$SESSION', 'APP_SESSION');
 END;

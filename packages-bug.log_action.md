@@ -4,9 +4,9 @@ Repository spec: [`bug.log_action`](../blob/master/packages/bug.spec.sql#log_act
 body: [`bug.log_action`](../blob/master/packages/bug.sql#log_action)
 
 The function/procedure is especially useful in long modules. You can think about it as an inner `bug.log_module`.\
-It allows you to store passed `in_action` name in `debug_log.action_name` column with optional 8 arguments.
+It allows you to store passed `in_action` name in `logs.action_name` column with optional 8 arguments.
 
-All following `bug` calls will be linked to this action (`debug_log.log_parent`) instead of last `bug.log_module` call.
+All following `bug` calls will be linked to this action (`logs.log_parent`) instead of last `bug.log_module` call.
 
 <br />
 
@@ -16,17 +16,17 @@ All following `bug` calls will be linked to this action (`debug_log.log_parent`)
 
 ```sql
 FUNCTION log_action (
-    in_action       debug_log.action_name%TYPE,
-    in_arg1         debug_log.arguments%TYPE    := NULL,
-    in_arg2         debug_log.arguments%TYPE    := NULL,
-    in_arg3         debug_log.arguments%TYPE    := NULL,
-    in_arg4         debug_log.arguments%TYPE    := NULL,
-    in_arg5         debug_log.arguments%TYPE    := NULL,
-    in_arg6         debug_log.arguments%TYPE    := NULL,
-    in_arg7         debug_log.arguments%TYPE    := NULL,
-    in_arg8         debug_log.arguments%TYPE    := NULL
+    in_action       logs.action_name%TYPE,
+    in_arg1         logs.arguments%TYPE    := NULL,
+    in_arg2         logs.arguments%TYPE    := NULL,
+    in_arg3         logs.arguments%TYPE    := NULL,
+    in_arg4         logs.arguments%TYPE    := NULL,
+    in_arg5         logs.arguments%TYPE    := NULL,
+    in_arg6         logs.arguments%TYPE    := NULL,
+    in_arg7         logs.arguments%TYPE    := NULL,
+    in_arg8         logs.arguments%TYPE    := NULL
 )
-RETURN debug_log.log_id%TYPE;
+RETURN logs.log_id%TYPE;
 ```
 <!-- END -->
 
@@ -35,17 +35,17 @@ RETURN debug_log.log_id%TYPE;
 
 ```sql
 FUNCTION log_action (
-    in_action       debug_log.action_name%TYPE,
-    in_arg1         debug_log.arguments%TYPE    := NULL,
-    in_arg2         debug_log.arguments%TYPE    := NULL,
-    in_arg3         debug_log.arguments%TYPE    := NULL,
-    in_arg4         debug_log.arguments%TYPE    := NULL,
-    in_arg5         debug_log.arguments%TYPE    := NULL,
-    in_arg6         debug_log.arguments%TYPE    := NULL,
-    in_arg7         debug_log.arguments%TYPE    := NULL,
-    in_arg8         debug_log.arguments%TYPE    := NULL
+    in_action       logs.action_name%TYPE,
+    in_arg1         logs.arguments%TYPE    := NULL,
+    in_arg2         logs.arguments%TYPE    := NULL,
+    in_arg3         logs.arguments%TYPE    := NULL,
+    in_arg4         logs.arguments%TYPE    := NULL,
+    in_arg5         logs.arguments%TYPE    := NULL,
+    in_arg6         logs.arguments%TYPE    := NULL,
+    in_arg7         logs.arguments%TYPE    := NULL,
+    in_arg8         logs.arguments%TYPE    := NULL
 )
-RETURN debug_log.log_id%TYPE AS
+RETURN logs.log_id%TYPE AS
 BEGIN
     RETURN bug.log__ (
         in_action_name  => in_action,

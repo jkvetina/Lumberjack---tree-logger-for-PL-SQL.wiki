@@ -11,12 +11,12 @@ body: [`bug.purge_old`](../blob/master/packages/bug.sql#get_dml_query)
 
 ```sql
 FUNCTION get_dml_query (
-    in_log_id           debug_log.log_id%TYPE,
-    in_table_name       debug_log.module_name%TYPE,
+    in_log_id           logs.log_id%TYPE,
+    in_table_name       logs.module_name%TYPE,
     in_table_rowid      VARCHAR2,
     in_action           CHAR  -- [I|U|D]
 )
-RETURN debug_log_lobs.payload_clob%TYPE;
+RETURN logs_lobs.payload_clob%TYPE;
 ```
 <!-- END -->
 
@@ -25,12 +25,12 @@ RETURN debug_log_lobs.payload_clob%TYPE;
 
 ```sql
 FUNCTION get_dml_query (
-    in_log_id           debug_log.log_id%TYPE,
-    in_table_name       debug_log.module_name%TYPE,
+    in_log_id           logs.log_id%TYPE,
+    in_table_name       logs.module_name%TYPE,
     in_table_rowid      VARCHAR2,
     in_action           CHAR  -- [I|U|D]
 )
-RETURN debug_log_lobs.payload_clob%TYPE
+RETURN logs_lobs.payload_clob%TYPE
 AS
     out_query           VARCHAR2(32767);
     in_cursor           SYS_REFCURSOR;

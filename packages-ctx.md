@@ -22,7 +22,8 @@ Best way to start is with [`contexts`](./tables-contexts) table.
 | [`get_context`](./packages-ctx.get_context)&nbsp;<sup title="Overload"></sup> | F | 3 |  | 20 | Returns desired app context as string |
 | [`get_context_number`](./packages-ctx.get_context_number)&nbsp;<sup title="Overload"></sup> | F | 2 |  | 15 | Returns desired app context as `NUMBER` |
 | [`get_context_date`](./packages-ctx.get_context_date)&nbsp;<sup title="Overload"></sup> | F | 2 |  | 15 | Returns desired app context as `DATE` |
-| [`set_context`](./packages-ctx.set_context)&nbsp;<sup title="Overload"></sup> | P | 2 |  | 29 | Set application context value |
+| [`set_context`](./packages-ctx.set_context)&nbsp;<sup title="Overload">1</sup> | P | 2 |  | 29 | Set application context value |
+| [`set_context`](./packages-ctx.set_context)&nbsp;<sup title="Overload">2</sup> | P | 2 |  | 16 | Set application context value (date) |
 | [`set_user_id`](./packages-ctx.set_user_id)&nbsp;<sup title="Overload"></sup> | P | 1 |  | 14 | Set user_id when running from `DBMS_SCHEDULER`, trigger... |
 
 <br />
@@ -48,11 +49,11 @@ Best way to start is with [`contexts`](./tables-contexts) table.
 
 | Module name | Type | IN | OUT | Lines | Description |
 | :---------- | :--: | -: | --: | ----: | :---------- |
-| [`get_payload`](./packages-ctx.get_payload)&nbsp;<sup title="Overload"></sup> | F |  |  | 22 | Prepare/get payload from current contexts |
+| [`get_payload`](./packages-ctx.get_payload)&nbsp;<sup title="Overload"></sup> | F |  |  | 23 | Prepare/get payload from current contexts |
 | [`apply_payload`](./packages-ctx.apply_payload)&nbsp;<sup title="Overload"></sup> | P | 1 |  | 31 | Parse/set payload as current contexts (available thru `SYS_CONTEXT`) |
 | [`save_contexts`](./packages-ctx.save_contexts)&nbsp;<sup title="Overload"></sup> | P |  |  | 27 | Store current contexts to `contexts` table |
 | [`load_contexts`](./packages-ctx.load_contexts)&nbsp;<sup title="Overload"></sup> | P | 4 |  | 50 | Load/get contexts from `contexts` table and set them as current |
-| [`init`](./packages-ctx.init)&nbsp;<sup title="Overload"></sup> | P | 1 |  | 17 | Initialize app contexts and `DBMS_SESSION` |
+| [`init`](./packages-ctx.init)&nbsp;<sup title="Overload"></sup> | P | 1 |  | 18 | Initialize app contexts and `DBMS_SESSION` |
 
 <br />
 

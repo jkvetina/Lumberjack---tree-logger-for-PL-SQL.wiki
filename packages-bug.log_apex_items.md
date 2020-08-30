@@ -3,7 +3,7 @@
 Repository spec: [`bug.log_apex_items`](../blob/master/packages/bug.spec.sql#log_apex_items),
 body: [`bug.log_apex_items`](../blob/master/packages/bug.sql#log_apex_items)
 
-Store APEX items for selected or current page in `debug_log.message` with `bug.flag_info` flag.
+Store APEX items for selected or current page in `logs.message` with `bug.flag_info` flag.
 
 <br />
 
@@ -13,8 +13,8 @@ Store APEX items for selected or current page in `debug_log.message` with `bug.f
 
 ```sql
 PROCEDURE log_apex_items (
-    in_page_id          debug_log.page_id%TYPE      := NULL,
-    in_filter           debug_log.arguments%TYPE    := '%'
+    in_page_id          logs.page_id%TYPE      := NULL,
+    in_filter           logs.arguments%TYPE    := '%'
 );
 ```
 <!-- END -->
@@ -24,10 +24,10 @@ PROCEDURE log_apex_items (
 
 ```sql
 PROCEDURE log_apex_items (
-    in_page_id          debug_log.page_id%TYPE      := NULL,
-    in_filter           debug_log.arguments%TYPE    := '%'
+    in_page_id          logs.page_id%TYPE      := NULL,
+    in_filter           logs.arguments%TYPE    := '%'
 ) AS
-    out_log_id          debug_log.log_id%TYPE;
+    out_log_id          logs.log_id%TYPE;
     payload             VARCHAR2(32767);
 BEGIN
     $IF $$APEX_INSTALLED $THEN

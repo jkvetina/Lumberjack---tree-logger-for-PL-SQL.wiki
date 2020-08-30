@@ -11,7 +11,7 @@ body: [`bug.get_call_stack`](../blob/master/packages/bug.sql#get_call_stack)
 
 ```sql
 FUNCTION get_call_stack
-RETURN debug_log.message%TYPE;
+RETURN logs.message%TYPE;
 ```
 <!-- END -->
 
@@ -20,10 +20,10 @@ RETURN debug_log.message%TYPE;
 
 ```sql
 FUNCTION get_call_stack
-RETURN debug_log.message%TYPE
+RETURN logs.message%TYPE
 AS
     out_stack       VARCHAR2(32767);
-    out_module      debug_log.module_name%TYPE;
+    out_module      logs.module_name%TYPE;
 BEGIN
     -- better version of DBMS_UTILITY.FORMAT_CALL_STACK
     FOR i IN REVERSE 2 .. UTL_CALL_STACK.DYNAMIC_DEPTH LOOP  -- 2 = ignore this function

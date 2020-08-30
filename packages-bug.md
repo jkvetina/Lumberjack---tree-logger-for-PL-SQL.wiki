@@ -8,7 +8,7 @@ Source code: [`packages/bug.spec.sql`](../blob/master/packages/bug.spec.sql), [`
 
 ### Introduction
 
-Best way to start is with [`debug_log`](./tables-debug_log) table.
+Best way to start is with [`logs`](./tables-logs) table.
 
 
 <br />
@@ -35,7 +35,7 @@ Best way to start is with [`debug_log`](./tables-debug_log) table.
 
 | Module name | Type | IN | OUT | Lines | Description |
 | :---------- | :--: | -: | --: | ----: | :---------- |
-| [`update_timer`](./packages-bug.update_timer)&nbsp;<sup title="Overload"></sup> | P | 1 |  | 36 | Update `debug_log.timer` for current/requested record |
+| [`update_timer`](./packages-bug.update_timer)&nbsp;<sup title="Overload"></sup> | P | 1 |  | 36 | Update `logs.timer` for current/requested record |
 | [`log_progress`](./packages-bug.log_progress)&nbsp;<sup title="Overload"></sup> | P | 1 |  | 69 | Update/track progress for LONGOPS |
 
 <br />
@@ -69,7 +69,7 @@ Best way to start is with [`debug_log`](./tables-debug_log) table.
 | Module name | Type | IN | OUT | Lines | Description |
 | :---------- | :--: | -: | --: | ----: | :---------- |
 | [`get_dml_query`](./packages-bug.get_dml_query)&nbsp;<sup title="Overload"></sup> | F | 4 |  | 94 | Creates `MERGE` query for selected `_E$` table and row |
-| [`process_dml_error`](./packages-bug.process_dml_error)&nbsp;<sup title="Overload"></sup> | P | 5 |  | 36 | Maps existing `DML` errors to proper row in `debug_log` table |
+| [`process_dml_error`](./packages-bug.process_dml_error)&nbsp;<sup title="Overload"></sup> | P | 5 |  | 36 | Maps existing `DML` errors to proper row in `logs` table |
 | [`drop_dml_tables`](./packages-bug.drop_dml_tables)&nbsp;<sup title="Overload"></sup> | P | 1 |  | 21 | Drop `DML` error tables matching filter |
 | [`create_dml_tables`](./packages-bug.create_dml_tables)&nbsp;<sup title="Overload"></sup> | P | 1 |  | 38 | Recreates `DML` error tables matching filter |
 | [`create_dml_errors_view`](./packages-bug.create_dml_errors_view)&nbsp;<sup title="Overload"></sup> | P |  |  | 68 | Merge all `DML` error tables (`_E$`) into single view |
@@ -119,8 +119,8 @@ Best way to start is with [`debug_log`](./tables-debug_log) table.
 | [`set_session`](./packages-bug.set_session)&nbsp;<sup title="Overload"></sup> | P |  | 3 |  | 17 | Update `DBMS_SESSION` and `DBMS_APPLICATION_INFO` with current module and action |
 | [`start_profilers`](./packages-bug.start_profilers)&nbsp;<sup title="Overload"></sup> | P |  | 1 |  | 70 | Start profilers |
 | [`stop_profilers`](./packages-bug.stop_profilers)&nbsp;<sup title="Overload"></sup> | P |  | 1 |  | 25 | Stop running profilers |
-| [`log__`](./packages-bug.log__)&nbsp;<sup title="Overload"></sup> | F | Y | 5 |  | 181 | Internal function which creates records in logs table; returns assigned `log_id` |
-| [`purge_old`](./packages-bug.purge_old)&nbsp;<sup title="Overload"></sup> | P |  | 1 |  | 60 | Purge old records from `debug_log` table |
+| [`log__`](./packages-bug.log__)&nbsp;<sup title="Overload"></sup> | F | Y | 5 |  | 179 | Internal function which creates records in logs table; returns assigned `log_id` |
+| [`purge_old`](./packages-bug.purge_old)&nbsp;<sup title="Overload"></sup> | P |  | 1 |  | 60 | Purge old records from `logs` table |
 
 <br />
 

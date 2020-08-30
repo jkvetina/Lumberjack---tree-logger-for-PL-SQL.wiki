@@ -1,11 +1,11 @@
-# `debug_log_tree` view
+# `logs_tree` view
 
-Repository: [`debug_log_tree`](../blob/master/views/debug_log_tree.sql)
+Repository: [`logs_tree`](../blob/master/views/logs_tree.sql)
 
 <details><summary>Show code</summary><p><!-- VIEW -->
 
 ```sql
-CREATE OR REPLACE VIEW debug_log_tree AS
+CREATE OR REPLACE VIEW logs_tree AS
 SELECT
     e.log_id,
     e.log_parent,
@@ -24,7 +24,7 @@ SELECT
     e.scn,
     e.timer,
     e.created_at
-FROM debug_log e
+FROM logs e
 CONNECT BY e.log_parent = PRIOR e.log_id
 START WITH e.log_id     = bug.get_tree_id()
 ORDER SIBLINGS BY e.log_id;
@@ -37,7 +37,7 @@ ORDER SIBLINGS BY e.log_id;
 
 ### Minimal example
 
-#### 1) run your code or get `log_id` from `debug_log` table
+#### 1) run your code or get `log_id` from `logs` table
 
 ```sql
 BEGIN
@@ -57,7 +57,7 @@ END;
 ```
 
 
-#### 3) select `debug_log_tree` view
+#### 3) select `logs_tree` view
 
 ```sql
 SELECT
@@ -70,8 +70,8 @@ SELECT
     e.arguments,
     l.log_id AS lob_id,
     e.timer
-FROM debug_log_tree e
-LEFT JOIN debug_log_lobs l
+FROM logs_tree e
+LEFT JOIN logs_lobs l
     ON l.parent_log = e.log_id
 ORDER BY e.log_id;
 ```

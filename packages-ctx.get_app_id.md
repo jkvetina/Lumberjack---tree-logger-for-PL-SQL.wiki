@@ -11,7 +11,7 @@ body: [`ctx.get_app_id`](../blob/master/packages/ctx.sql#get_app_id)
 
 ```sql
 FUNCTION get_app_id
-RETURN debug_log.app_id%TYPE;
+RETURN logs.app_id%TYPE;
 ```
 <!-- END -->
 
@@ -20,7 +20,7 @@ RETURN debug_log.app_id%TYPE;
 
 ```sql
 FUNCTION get_app_id
-RETURN debug_log.app_id%TYPE AS
+RETURN logs.app_id%TYPE AS
 BEGIN
     RETURN TO_NUMBER(SYS_CONTEXT('APEX$SESSION', 'APP_ID'));
 END;

@@ -13,8 +13,8 @@ This procedure retrieves latest payload for requested app/user/session and set i
 
 ```sql
 PROCEDURE load_contexts (
-    in_app_id           contexts.app_id%TYPE        := NULL,
     in_user_id          contexts.user_id%TYPE       := NULL,
+    in_app_id           contexts.app_id%TYPE        := NULL,
     in_session_db       contexts.session_db%TYPE    := NULL,
     in_session_apex     contexts.session_apex%TYPE  := NULL
 );
@@ -26,8 +26,8 @@ PROCEDURE load_contexts (
 
 ```sql
 PROCEDURE load_contexts (
-    in_app_id           contexts.app_id%TYPE        := NULL,
     in_user_id          contexts.user_id%TYPE       := NULL,
+    in_app_id           contexts.app_id%TYPE        := NULL,
     in_session_db       contexts.session_db%TYPE    := NULL,
     in_session_apex     contexts.session_apex%TYPE  := NULL
 ) AS

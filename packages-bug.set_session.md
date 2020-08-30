@@ -11,9 +11,9 @@ body: [`bug.set_session`](../blob/master/packages/bug.sql#set_session)
 
 ```sql
 PROCEDURE set_session (
-    in_user_id          debug_log.user_id%TYPE,
-    in_module_name      debug_log.module_name%TYPE,
-    in_action_name      debug_log.action_name%TYPE
+    in_user_id          logs.user_id%TYPE,
+    in_module_name      logs.module_name%TYPE,
+    in_action_name      logs.action_name%TYPE
 );
 ```
 <!-- END -->
@@ -23,9 +23,9 @@ PROCEDURE set_session (
 
 ```sql
 PROCEDURE set_session (
-    in_user_id          debug_log.user_id%TYPE,
-    in_module_name      debug_log.module_name%TYPE,
-    in_action_name      debug_log.action_name%TYPE
+    in_user_id          logs.user_id%TYPE,
+    in_module_name      logs.module_name%TYPE,
+    in_action_name      logs.action_name%TYPE
 ) AS
 BEGIN
     DBMS_SESSION.SET_IDENTIFIER(in_user_id);                                -- CLIENT_IDENTIFIER

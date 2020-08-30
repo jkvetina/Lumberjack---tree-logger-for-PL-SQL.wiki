@@ -1,18 +1,18 @@
-# `debug_log_profiler` view
+# `logs_profiler` view
 
-Repository: [`debug_log_profiler`](../blob/master/views/debug_log_profiler.sql)
+Repository: [`logs_profiler`](../blob/master/views/logs_profiler.sql)
 
 <details><summary>Show code</summary><p><!-- VIEW -->
 
 ```sql
-CREATE OR REPLACE VIEW debug_log_profiler AS
+CREATE OR REPLACE VIEW logs_profiler AS
 WITH x AS (
     SELECT
         MAX(CASE e.action_name WHEN 'START_PROFILER' THEN TO_NUMBER(e.arguments) END) AS profiler_id,
         MAX(CASE e.action_name WHEN 'START_COVERAGE' THEN TO_NUMBER(e.arguments) END) AS coverage_id
     FROM (
         SELECT e.action_name, e.flag, e.arguments
-        FROM debug_log e
+        FROM logs e
         CONNECT BY PRIOR e.log_id   = e.log_parent
         START WITH e.log_id         = bug.get_tree_id()
     ) e
@@ -43,7 +43,7 @@ JOIN user_source s
     AND s.type          = p.unit_type
     AND s.line          = d.line#
 CROSS JOIN x
-LEFT JOIN debug_log_modules m
+LEFT JOIN logs_modules m
     ON m.package_name   = s.name
     AND s.type          = 'PACKAGE BODY'
     AND s.line          BETWEEN m.body_start AND m.body_end
@@ -102,7 +102,7 @@ Profiling starts when `bug.log_module` is called from `ctx.init` and it ends whe
 | `JKVETINA` | `CTX.INIT` | `%` | `Y` | `Y` | `Y` |
 
 ```sql
-INSERT INTO debug_log_setup (user_id, module_name, flag, track, profiler, hprof, coverage)
+INSERT INTO logs_setup (user_id, module_name, flag, track, profiler, hprof, coverage)
 VALUES (
     'JKVETINA', 'CTX.INIT', '%', 'Y', 'Y', 'N', 'Y'
 );
@@ -137,7 +137,7 @@ BEGIN
     NULL;                                  -- your code
     --
     bug.update_timer();                    -- this is important, it stops profiler
-    bug.set_tree_id(bug.get_root_id());    -- to prepare debug_log* views
+    bug.set_tree_id(bug.get_root_id());    -- to prepare logs* views
 END;
 /
 ```
@@ -145,17 +145,17 @@ END;
 
 #### 4) check collected data
 
-Check summary view [`debug_log_profiler_sum`](./views-debug_log_profiler_sum).
+Check summary view [`logs_profiler_sum`](./views-logs_profiler_sum).
 
 ```sql
 SELECT p.*
-FROM debug_log_profiler_sum p
+FROM logs_profiler_sum p
 ORDER BY p.total_time DESC, p.package_name, p.module_name, p.overload;
 ```
 
 ```sql
 SELECT p.*
-FROM debug_log_profiler p
+FROM logs_profiler p
 ORDER BY 1, 2, 3;
 ```
 
