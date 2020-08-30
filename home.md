@@ -1,4 +1,4 @@
-# (de)BUG - PL/SQL logger & debugger
+# BUG - PL/SQL logger & debugger
 
 ## Simple to use yet powerful
 
@@ -10,11 +10,11 @@ simple arguments passing and many interesting features.
 
 - automatic scope recognition and tree building; see demo below and [`bug.log_module`](./packages-bug.log_module)
 - simple arguments passing; see demo below and [`bug.log_module`](./packages-bug.log_module)
-- tracking setup in a table (what, where, who); see [`debug_log_setup`](./tables-debug_log_setup) table
-- DML errors linked to proper log record with passed args; see [`debug_log_dml_errors`](./views-debug_log_dml_errors) view
+- tracking setup in a table (what, where, who); see [`logs_setup`](./tables-logs_setup) table
+- DML errors linked to proper log record with passed args; see [`logs_dml_errors`](./views-logs_dml_errors) view
 - LOBs linked to proper log record; see [`bug.attach_clob`](./packages-bug.attach_clob) and [`bug.attach_blob`](./packages-bug.attach_blob)
 - support scheduler and context passing; see [`bug.log_scheduler`](./packages-bug.log_scheduler)
-- include profiling; see [`debug_log_profiler`](./views-debug_log_profiler) view
+- include profiling; see [`logs_profiler`](./views-logs_profiler) view
 - automatic error backtrace on errors
 - environmental and application contexts logging
 - APEX support (apps, pages, items...)
@@ -87,7 +87,7 @@ BEGIN
     demo.run_both();
     --
     bug.update_timer();                     -- optional
-    bug.set_tree_id(bug.get_root_id());     -- optional to prepare debug_log_tree view
+    bug.set_tree_id(bug.get_root_id());     -- optional to prepare logs_tree view
 END;
 /
 ```
@@ -97,7 +97,7 @@ END;
 
 ```sql
 SELECT t.log_id, t.flag, t.action_name, t.module_name, t.line, t.arguments, t.timer
-FROM debug_log_tree t;
+FROM logs_tree t;
 ```
 
 | LOG_ID | FLAG | ACTION_NAME | MODULE_NAME | LINE | ARGUMENTS | TIMER |
@@ -121,4 +121,3 @@ If you like my work, please consider small donation.
 [![Paypal](https://www.paypalobjects.com/en_US/i/btn/btn_donate_LG.gif)](https://www.paypal.com/cgi-bin/webscr?cmd=_donations&business=EX68GXSFFWV2S&item_name=(de)BUG+-+PL/SQL+debugger&currency_code=EUR&source=url)
 
 <br />
-
