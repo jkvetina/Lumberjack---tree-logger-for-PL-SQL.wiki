@@ -3,17 +3,17 @@
 [Overview](./)
 
 #### Tables
-- [`debug_log`](./tables-debug_log)
-- [`debug_log_lobs`](./tables-debug_log_lobs)
-- [`debug_log_setup`](./tables-debug_log_setup)
+- [`logs`](./tables-logs)
+- [`logs_lobs`](./tables-logs_lobs)
+- [`logs_setup`](./tables-logs_setup)
 - [`contexts`](./tables-contexts)
 
 #### Views
-- [`debug_log_tree`](./views-debug_log_tree)
-- [`debug_log_dml_errors`](./views-debug_log_dml_errors)
-- [`debug_log_profiler`](./views-debug_log_profiler)
-- [`debug_log_profiler_sum`](./views-debug_log_profiler_sum)
-- [`debug_log_modules`](./views-debug_log_modules)
+- [`logs_tree`](./views-logs_tree)
+- [`logs_dml_errors`](./views-logs_dml_errors)
+- [`logs_profiler`](./views-logs_profiler)
+- [`logs_profiler_sum`](./views-logs_profiler_sum)
+- [`logs_modules`](./views-logs_modules)
 
 #### Packages
 - [`bug`](./packages-bug)
