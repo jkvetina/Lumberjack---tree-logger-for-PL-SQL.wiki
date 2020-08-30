@@ -13,8 +13,8 @@ Store requested context values in `logs.message` with `bug.flag_info` flag.
 
 ```sql
 PROCEDURE log_context (
-    in_namespace        logs.arguments%TYPE    := '%',
-    in_filter           logs.arguments%TYPE    := '%'
+    in_namespace        logs.arguments%TYPE     := '%',
+    in_filter           logs.arguments%TYPE     := '%'
 );
 ```
 <!-- END -->
@@ -24,8 +24,8 @@ PROCEDURE log_context (
 
 ```sql
 PROCEDURE log_context (
-    in_namespace        logs.arguments%TYPE    := '%',
-    in_filter           logs.arguments%TYPE    := '%'
+    in_namespace        logs.arguments%TYPE     := '%',
+    in_filter           logs.arguments%TYPE     := '%'
 ) AS
     out_log_id          logs.log_id%TYPE;
     payload             VARCHAR2(32767);
@@ -43,9 +43,9 @@ BEGIN
     END LOOP;
     --
     out_log_id := bug.log__ (
-        in_action_name  => bug.empty_action,
+        in_action_name  => 'LOG_CONTEXT',
         in_flag         => bug.flag_info,
-        in_arguments    => bug.get_arguments('LOG_CONTEXT', in_namespace, in_filter),
+        in_arguments    => bug.get_arguments(in_namespace, in_filter),
         in_message      => payload
     );
 END;

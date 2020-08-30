@@ -15,7 +15,7 @@ If you pass `0` or `NULL` as `in_progress` it starts new tracking. You will see 
 
 ```sql
 PROCEDURE log_progress (
-    in_progress         NUMBER := NULL  -- in percent (0-1)
+    in_progress         NUMBER              := NULL  -- in percent (0-1)
 );
 ```
 <!-- END -->
@@ -25,7 +25,7 @@ PROCEDURE log_progress (
 
 ```sql
 PROCEDURE log_progress (
-    in_progress         NUMBER := NULL
+    in_progress         NUMBER          := NULL
 ) AS
     PRAGMA AUTONOMOUS_TRANSACTION;
     --

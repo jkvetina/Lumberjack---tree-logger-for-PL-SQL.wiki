@@ -23,7 +23,7 @@ PROCEDURE purge_old (
 
 ```sql
 PROCEDURE purge_old (
-    in_age          PLS_INTEGER := NULL
+    in_age          PLS_INTEGER         := NULL
 ) AS
     partition_date  VARCHAR2(10);   -- YYYY-MM-DD
     count_before    PLS_INTEGER;

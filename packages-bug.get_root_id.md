@@ -11,7 +11,7 @@ body: [`bug.get_root_id`](../blob/master/packages/bug.sql#get_root_id)
 
 ```sql
 FUNCTION get_root_id (
-    in_log_id       logs.log_id%TYPE := NULL
+    in_log_id       logs.log_id%TYPE        := NULL
 )
 RETURN logs.log_id%TYPE;
 ```
@@ -22,7 +22,7 @@ RETURN logs.log_id%TYPE;
 
 ```sql
 FUNCTION get_root_id (
-    in_log_id       logs.log_id%TYPE := NULL
+    in_log_id       logs.log_id%TYPE        := NULL
 )
 RETURN logs.log_id%TYPE
 AS

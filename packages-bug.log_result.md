@@ -13,14 +13,14 @@ This function/procedure is same as `bug.log_debug` but designed to distinguish m
 
 ```sql
 FUNCTION log_result (
-    in_arg1         logs.arguments%TYPE    := NULL,
-    in_arg2         logs.arguments%TYPE    := NULL,
-    in_arg3         logs.arguments%TYPE    := NULL,
-    in_arg4         logs.arguments%TYPE    := NULL,
-    in_arg5         logs.arguments%TYPE    := NULL,
-    in_arg6         logs.arguments%TYPE    := NULL,
-    in_arg7         logs.arguments%TYPE    := NULL,
-    in_arg8         logs.arguments%TYPE    := NULL
+    in_arg1         logs.arguments%TYPE     := NULL,
+    in_arg2         logs.arguments%TYPE     := NULL,
+    in_arg3         logs.arguments%TYPE     := NULL,
+    in_arg4         logs.arguments%TYPE     := NULL,
+    in_arg5         logs.arguments%TYPE     := NULL,
+    in_arg6         logs.arguments%TYPE     := NULL,
+    in_arg7         logs.arguments%TYPE     := NULL,
+    in_arg8         logs.arguments%TYPE     := NULL
 )
 RETURN logs.log_id%TYPE;
 ```
@@ -31,14 +31,14 @@ RETURN logs.log_id%TYPE;
 
 ```sql
 FUNCTION log_result (
-    in_arg1         logs.arguments%TYPE    := NULL,
-    in_arg2         logs.arguments%TYPE    := NULL,
-    in_arg3         logs.arguments%TYPE    := NULL,
-    in_arg4         logs.arguments%TYPE    := NULL,
-    in_arg5         logs.arguments%TYPE    := NULL,
-    in_arg6         logs.arguments%TYPE    := NULL,
-    in_arg7         logs.arguments%TYPE    := NULL,
-    in_arg8         logs.arguments%TYPE    := NULL
+    in_arg1         logs.arguments%TYPE     := NULL,
+    in_arg2         logs.arguments%TYPE     := NULL,
+    in_arg3         logs.arguments%TYPE     := NULL,
+    in_arg4         logs.arguments%TYPE     := NULL,
+    in_arg5         logs.arguments%TYPE     := NULL,
+    in_arg6         logs.arguments%TYPE     := NULL,
+    in_arg7         logs.arguments%TYPE     := NULL,
+    in_arg8         logs.arguments%TYPE     := NULL
 )
 RETURN logs.log_id%TYPE AS
 BEGIN

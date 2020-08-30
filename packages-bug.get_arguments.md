@@ -11,14 +11,14 @@ body: [`bug.get_arguments`](../blob/master/packages/bug.sql#get_arguments)
 
 ```sql
 FUNCTION get_arguments (
-    in_arg1         logs.arguments%TYPE    := NULL,
-    in_arg2         logs.arguments%TYPE    := NULL,
-    in_arg3         logs.arguments%TYPE    := NULL,
-    in_arg4         logs.arguments%TYPE    := NULL,
-    in_arg5         logs.arguments%TYPE    := NULL,
-    in_arg6         logs.arguments%TYPE    := NULL,
-    in_arg7         logs.arguments%TYPE    := NULL,
-    in_arg8         logs.arguments%TYPE    := NULL
+    in_arg1         logs.arguments%TYPE     := NULL,
+    in_arg2         logs.arguments%TYPE     := NULL,
+    in_arg3         logs.arguments%TYPE     := NULL,
+    in_arg4         logs.arguments%TYPE     := NULL,
+    in_arg5         logs.arguments%TYPE     := NULL,
+    in_arg6         logs.arguments%TYPE     := NULL,
+    in_arg7         logs.arguments%TYPE     := NULL,
+    in_arg8         logs.arguments%TYPE     := NULL
 )
 RETURN logs.arguments%TYPE;
 ```
@@ -29,14 +29,14 @@ RETURN logs.arguments%TYPE;
 
 ```sql
 FUNCTION get_arguments (
-    in_arg1         logs.arguments%TYPE    := NULL,
-    in_arg2         logs.arguments%TYPE    := NULL,
-    in_arg3         logs.arguments%TYPE    := NULL,
-    in_arg4         logs.arguments%TYPE    := NULL,
-    in_arg5         logs.arguments%TYPE    := NULL,
-    in_arg6         logs.arguments%TYPE    := NULL,
-    in_arg7         logs.arguments%TYPE    := NULL,
-    in_arg8         logs.arguments%TYPE    := NULL
+    in_arg1         logs.arguments%TYPE     := NULL,
+    in_arg2         logs.arguments%TYPE     := NULL,
+    in_arg3         logs.arguments%TYPE     := NULL,
+    in_arg4         logs.arguments%TYPE     := NULL,
+    in_arg5         logs.arguments%TYPE     := NULL,
+    in_arg6         logs.arguments%TYPE     := NULL,
+    in_arg7         logs.arguments%TYPE     := NULL,
+    in_arg8         logs.arguments%TYPE     := NULL
 )
 RETURN logs.arguments%TYPE AS
 BEGIN

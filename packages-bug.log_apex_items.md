@@ -13,8 +13,8 @@ Store APEX items for selected or current page in `logs.message` with `bug.flag_i
 
 ```sql
 PROCEDURE log_apex_items (
-    in_page_id          logs.page_id%TYPE      := NULL,
-    in_filter           logs.arguments%TYPE    := '%'
+    in_page_id          logs.page_id%TYPE       := NULL,
+    in_filter           logs.arguments%TYPE     := '%'
 );
 ```
 <!-- END -->
@@ -24,8 +24,8 @@ PROCEDURE log_apex_items (
 
 ```sql
 PROCEDURE log_apex_items (
-    in_page_id          logs.page_id%TYPE      := NULL,
-    in_filter           logs.arguments%TYPE    := '%'
+    in_page_id          logs.page_id%TYPE       := NULL,
+    in_filter           logs.arguments%TYPE     := '%'
 ) AS
     out_log_id          logs.log_id%TYPE;
     payload             VARCHAR2(32767);
@@ -45,9 +45,9 @@ BEGIN
         END LOOP;
         --
         out_log_id := bug.log__ (
-            in_action_name  => bug.empty_action,
+            in_action_name  => 'LOG_APEX_ITEMS',
             in_flag         => bug.flag_info,
-            in_arguments    => bug.get_arguments('LOG_APEX_ITEMS', in_page_id, in_filter),
+            in_arguments    => bug.get_arguments(in_page_id, in_filter),
             in_message      => payload
         );
     $ELSE

@@ -15,8 +15,8 @@ For this purposes you can call `bug.attach_blob` with binary payload and optiona
 ```sql
 PROCEDURE attach_blob (
     in_payload          BLOB,
-    in_lob_name         logs_lobs.lob_name%TYPE    := NULL,
-    in_log_id           logs_lobs.log_id%TYPE      := NULL
+    in_lob_name         logs_lobs.lob_name%TYPE     := NULL,
+    in_log_id           logs_lobs.log_id%TYPE       := NULL
 );
 ```
 <!-- END -->
@@ -27,8 +27,8 @@ PROCEDURE attach_blob (
 ```sql
 PROCEDURE attach_blob (
     in_payload          BLOB,
-    in_lob_name         logs_lobs.lob_name%TYPE    := NULL,
-    in_log_id           logs_lobs.log_id%TYPE      := NULL
+    in_lob_name         logs_lobs.lob_name%TYPE     := NULL,
+    in_log_id           logs_lobs.log_id%TYPE       := NULL
 ) AS
     rec                 logs_lobs%ROWTYPE;
 BEGIN

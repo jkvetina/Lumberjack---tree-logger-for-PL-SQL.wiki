@@ -16,7 +16,7 @@ initiated in [`bug.log_module`](./packages-bug.log_module) based on settings in 
 
 ```sql
 PROCEDURE update_timer (
-    in_log_id           logs.log_id%TYPE := NULL
+    in_log_id           logs.log_id%TYPE    := NULL
 );
 ```
 <!-- END -->
@@ -26,7 +26,7 @@ PROCEDURE update_timer (
 
 ```sql
 PROCEDURE update_timer (
-    in_log_id           logs.log_id%TYPE := NULL
+    in_log_id           logs.log_id%TYPE        := NULL
 ) AS
     PRAGMA AUTONOMOUS_TRANSACTION;
     --

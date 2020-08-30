@@ -11,9 +11,9 @@ body: [`bug.get_caller__`](../blob/master/packages/bug.sql#get_caller__)
 
 ```sql
 PROCEDURE get_caller__ (
-    in_log_id               logs.log_id%TYPE       := NULL,
-    in_parent_id            logs.log_parent%TYPE   := NULL,
-    in_flag                 logs.flag%TYPE         := NULL,
+    in_log_id               logs.log_id%TYPE        := NULL,
+    in_parent_id            logs.log_parent%TYPE    := NULL,
+    in_flag                 logs.flag%TYPE          := NULL,
     out_module_name     OUT logs.module_name%TYPE,
     out_module_line     OUT logs.module_line%TYPE,
     out_parent_id       OUT logs.log_parent%TYPE
@@ -30,9 +30,9 @@ ACCESSIBLE BY (
 
 ```sql
 PROCEDURE get_caller__ (
-    in_log_id               logs.log_id%TYPE       := NULL,
-    in_parent_id            logs.log_parent%TYPE   := NULL,
-    in_flag                 logs.flag%TYPE         := NULL,
+    in_log_id               logs.log_id%TYPE        := NULL,
+    in_parent_id            logs.log_parent%TYPE    := NULL,
+    in_flag                 logs.flag%TYPE          := NULL,
     out_module_name     OUT logs.module_name%TYPE,
     out_module_line     OUT logs.module_line%TYPE,
     out_parent_id       OUT logs.log_parent%TYPE

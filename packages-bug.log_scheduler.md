@@ -30,9 +30,9 @@ FUNCTION log_scheduler (
 RETURN logs.log_id%TYPE AS
 BEGIN
     RETURN bug.log__ (
-        in_action_name  => NULL,
+        in_action_name  => 'LOG_SCHEDULER',
         in_flag         => bug.flag_scheduler,
-        in_arguments    => 'LOG_SCHEDULER|' || in_scheduler_id,
+        in_arguments    => in_scheduler_id,
         in_parent_id    => in_scheduler_id
     );
 END;

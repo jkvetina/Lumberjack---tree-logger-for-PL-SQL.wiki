@@ -14,15 +14,15 @@ which is stored as `logs.action_name` for easier identification when viewing log
 
 ```sql
 FUNCTION log_error (
-    in_action       logs.action_name%TYPE  := NULL,
-    in_arg1         logs.arguments%TYPE    := NULL,
-    in_arg2         logs.arguments%TYPE    := NULL,
-    in_arg3         logs.arguments%TYPE    := NULL,
-    in_arg4         logs.arguments%TYPE    := NULL,
-    in_arg5         logs.arguments%TYPE    := NULL,
-    in_arg6         logs.arguments%TYPE    := NULL,
-    in_arg7         logs.arguments%TYPE    := NULL,
-    in_arg8         logs.arguments%TYPE    := NULL
+    in_action       logs.action_name%TYPE   := NULL,
+    in_arg1         logs.arguments%TYPE     := NULL,
+    in_arg2         logs.arguments%TYPE     := NULL,
+    in_arg3         logs.arguments%TYPE     := NULL,
+    in_arg4         logs.arguments%TYPE     := NULL,
+    in_arg5         logs.arguments%TYPE     := NULL,
+    in_arg6         logs.arguments%TYPE     := NULL,
+    in_arg7         logs.arguments%TYPE     := NULL,
+    in_arg8         logs.arguments%TYPE     := NULL
 )
 RETURN logs.log_id%TYPE;
 ```
@@ -33,15 +33,15 @@ RETURN logs.log_id%TYPE;
 
 ```sql
 FUNCTION log_error (
-    in_action       logs.action_name%TYPE  := NULL,
-    in_arg1         logs.arguments%TYPE    := NULL,
-    in_arg2         logs.arguments%TYPE    := NULL,
-    in_arg3         logs.arguments%TYPE    := NULL,
-    in_arg4         logs.arguments%TYPE    := NULL,
-    in_arg5         logs.arguments%TYPE    := NULL,
-    in_arg6         logs.arguments%TYPE    := NULL,
-    in_arg7         logs.arguments%TYPE    := NULL,
-    in_arg8         logs.arguments%TYPE    := NULL
+    in_action       logs.action_name%TYPE   := NULL,
+    in_arg1         logs.arguments%TYPE     := NULL,
+    in_arg2         logs.arguments%TYPE     := NULL,
+    in_arg3         logs.arguments%TYPE     := NULL,
+    in_arg4         logs.arguments%TYPE     := NULL,
+    in_arg5         logs.arguments%TYPE     := NULL,
+    in_arg6         logs.arguments%TYPE     := NULL,
+    in_arg7         logs.arguments%TYPE     := NULL,
+    in_arg8         logs.arguments%TYPE     := NULL
 )
 RETURN logs.log_id%TYPE AS
 BEGIN

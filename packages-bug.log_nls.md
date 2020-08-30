@@ -13,7 +13,7 @@ Store requested NLS values for current session in `logs.message` with `bug.flag_
 
 ```sql
 PROCEDURE log_nls (
-    in_filter           logs.arguments%TYPE    := '%'
+    in_filter           logs.arguments%TYPE     := '%'
 );
 ```
 <!-- END -->
@@ -23,7 +23,7 @@ PROCEDURE log_nls (
 
 ```sql
 PROCEDURE log_nls (
-    in_filter           logs.arguments%TYPE    := '%'
+    in_filter           logs.arguments%TYPE     := '%'
 ) AS
     out_log_id          logs.log_id%TYPE;
     payload             VARCHAR2(32767);
@@ -38,9 +38,9 @@ BEGIN
     END LOOP;
     --
     out_log_id := bug.log__ (
-        in_action_name  => bug.empty_action,
+        in_action_name  => 'LOG_NLS',
         in_flag         => bug.flag_info,
-        in_arguments    => bug.get_arguments('LOG_NLS', in_filter),
+        in_arguments    => bug.get_arguments(in_filter),
         in_message      => payload
     );
 END;

@@ -16,14 +16,14 @@ and raise application exception with `in_action|log_id` as name.\
 ```sql
 PROCEDURE raise_error (
     in_action       logs.action_name%TYPE  := NULL,
-    in_arg1         logs.arguments%TYPE    := NULL,
-    in_arg2         logs.arguments%TYPE    := NULL,
-    in_arg3         logs.arguments%TYPE    := NULL,
-    in_arg4         logs.arguments%TYPE    := NULL,
-    in_arg5         logs.arguments%TYPE    := NULL,
-    in_arg6         logs.arguments%TYPE    := NULL,
-    in_arg7         logs.arguments%TYPE    := NULL,
-    in_arg8         logs.arguments%TYPE    := NULL
+    in_arg1         logs.arguments%TYPE     := NULL,
+    in_arg2         logs.arguments%TYPE     := NULL,
+    in_arg3         logs.arguments%TYPE     := NULL,
+    in_arg4         logs.arguments%TYPE     := NULL,
+    in_arg5         logs.arguments%TYPE     := NULL,
+    in_arg6         logs.arguments%TYPE     := NULL,
+    in_arg7         logs.arguments%TYPE     := NULL,
+    in_arg8         logs.arguments%TYPE     := NULL
 );
 ```
 <!-- END -->
@@ -33,15 +33,15 @@ PROCEDURE raise_error (
 
 ```sql
 PROCEDURE raise_error (
-    in_action       logs.action_name%TYPE  := NULL,
-    in_arg1         logs.arguments%TYPE    := NULL,
-    in_arg2         logs.arguments%TYPE    := NULL,
-    in_arg3         logs.arguments%TYPE    := NULL,
-    in_arg4         logs.arguments%TYPE    := NULL,
-    in_arg5         logs.arguments%TYPE    := NULL,
-    in_arg6         logs.arguments%TYPE    := NULL,
-    in_arg7         logs.arguments%TYPE    := NULL,
-    in_arg8         logs.arguments%TYPE    := NULL
+    in_action       logs.action_name%TYPE   := NULL,
+    in_arg1         logs.arguments%TYPE     := NULL,
+    in_arg2         logs.arguments%TYPE     := NULL,
+    in_arg3         logs.arguments%TYPE     := NULL,
+    in_arg4         logs.arguments%TYPE     := NULL,
+    in_arg5         logs.arguments%TYPE     := NULL,
+    in_arg6         logs.arguments%TYPE     := NULL,
+    in_arg7         logs.arguments%TYPE     := NULL,
+    in_arg8         logs.arguments%TYPE     := NULL
 ) AS
     log_id          logs.log_id%TYPE;
     action_name     logs.action_name%TYPE;

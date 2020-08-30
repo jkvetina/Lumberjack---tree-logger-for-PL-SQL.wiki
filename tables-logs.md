@@ -7,13 +7,13 @@ Description of main table with daily partitions based on `create_at` column.
 <!-- TABLE -->
 | ID | Column name                    | Data type        | NN  | PK  | Comment |
 | -: | :----------------------------- | :--------------- | :-: | :-: | :------ |
-|  1 | LOG_ID                         | NUMBER           | Y | Y | Error ID generated from sequence LOG_ID |
-|  2 | LOG_PARENT                     | NUMBER           | N | N | Parent error to easily create tree; dont use FK to avoid deadlocks |
+|  1 | LOG_ID                         | NUMBER           | Y | Y | Log ID generated from `LOG_ID` sequence |
+|  2 | LOG_PARENT                     | NUMBER           | N | N | Parent log record; dont use FK to avoid deadlocks |
 |  3 | APP_ID                         | NUMBER(4)        | Y | N | APEX Application ID |
 |  4 | PAGE_ID                        | NUMBER(6)        | N | N | APEX Application PAGE ID |
 |  5 | USER_ID                        | VARCHAR2(30)     | Y | N | User ID |
-|  6 | FLAG                           | CHAR(1)          | Y | N | Type of error listed in ERR package specification; FK missing for performance reasons |
-|  7 | ACTION_NAME                    | VARCHAR2(32)     | Y | N | Action name to distinguish position in module or warning and error names |
+|  6 | FLAG                           | CHAR(1)          | Y | N | Type of error listed in `bug` package specification; FK missing for performance reasons |
+|  7 | ACTION_NAME                    | VARCHAR2(32)     | Y | N | Action name to distinguish position in module or use it as warning/error names |
 |  8 | MODULE_NAME                    | VARCHAR2(64)     | Y | N | Module name (procedure or function name) |
 |  9 | MODULE_LINE                    | NUMBER(8)        | Y | N | Line in the module |
 | 10 | ARGUMENTS                      | VARCHAR2(1000)   | N | N | Arguments passed to module |
