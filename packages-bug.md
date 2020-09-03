@@ -17,15 +17,15 @@ Best way to start is with [`logs`](./tables-logs) table.
 
 ### Basic functionality
 
-| Module name | Type | IN | OUT | Lines | Description |
-| :---------- | :--: | -: | --: | ----: | :---------- |
-| [`log_module`](./packages-bug.log_module)&nbsp;<sup title="Overload"></sup> | F + P | 8 |  | 18 | Main function called at the very start of every app module (procedure, function) |
-| [`log_action`](./packages-bug.log_action)&nbsp;<sup title="Overload"></sup> | F + P | 9 |  | 19 | Main function used as marker in longer modules; make sure to call `log_module` first |
-| [`log_debug`](./packages-bug.log_debug)&nbsp;<sup title="Overload"></sup> | F + P | 8 |  | 18 | Store record in log with `D` flag |
-| [`log_result`](./packages-bug.log_result)&nbsp;<sup title="Overload"></sup> | F + P | 8 |  | 18 | Store record in log with `R` flag |
-| [`log_warning`](./packages-bug.log_warning)&nbsp;<sup title="Overload"></sup> | F + P | 9 |  | 19 | Store record in log with `W` flag; pass `action_name` |
-| [`log_error`](./packages-bug.log_error)&nbsp;<sup title="Overload"></sup> | F + P | 9 |  | 19 | Store record in log with `E` flag; pass `action_name` |
-| [`raise_error`](./packages-bug.raise_error)&nbsp;<sup title="Overload"></sup> | P | 9 |  | 33 | Log error and `RAISE` app exception `action_name|log_id`; pass `error_name` for user in action |
+| Module name | Type | IN | Lines | Description |
+| :---------- | :--: | -: | ----: | :---------- |
+| [`log_module`](./packages-bug.log_module)&nbsp;<sup title="Overload"></sup> | F + P | 8 | 18 | Main function called at the very start of every app module (procedure, function) |
+| [`log_action`](./packages-bug.log_action)&nbsp;<sup title="Overload"></sup> | F + P | 9 | 19 | Main function used as marker in longer modules; make sure to call `log_module` first |
+| [`log_debug`](./packages-bug.log_debug)&nbsp;<sup title="Overload"></sup> | F + P | 8 | 18 | Store record in log with `D` flag |
+| [`log_result`](./packages-bug.log_result)&nbsp;<sup title="Overload"></sup> | F + P | 8 | 18 | Store record in log with `R` flag |
+| [`log_warning`](./packages-bug.log_warning)&nbsp;<sup title="Overload"></sup> | F + P | 9 | 19 | Store record in log with `W` flag; pass `action_name` |
+| [`log_error`](./packages-bug.log_error)&nbsp;<sup title="Overload"></sup> | F + P | 9 | 19 | Store record in log with `E` flag; pass `action_name` |
+| [`raise_error`](./packages-bug.raise_error)&nbsp;<sup title="Overload"></sup> | P | 9 | 33 | Log error and `RAISE` app exception `action_name|log_id`; pass `error_name` for user in action |
 
 <br />
 
@@ -33,10 +33,10 @@ Best way to start is with [`logs`](./tables-logs) table.
 
 ### Tracking time and progress of long operations
 
-| Module name | Type | IN | OUT | Lines | Description |
-| :---------- | :--: | -: | --: | ----: | :---------- |
-| [`update_timer`](./packages-bug.update_timer)&nbsp;<sup title="Overload"></sup> | P | 1 |  | 36 | Update `logs.timer` for current/requested record |
-| [`log_progress`](./packages-bug.log_progress)&nbsp;<sup title="Overload"></sup> | P | 1 |  | 69 | Update/track progress for LONGOPS |
+| Module name | Type | IN | Lines | Description |
+| :---------- | :--: | -: | ----: | :---------- |
+| [`update_timer`](./packages-bug.update_timer)&nbsp;<sup title="Overload"></sup> | P | 1 | 36 | Update `logs.timer` for current/requested record |
+| [`log_progress`](./packages-bug.log_progress)&nbsp;<sup title="Overload"></sup> | P | 1 | 69 | Update/track progress for LONGOPS |
 
 <br />
 
@@ -44,9 +44,9 @@ Best way to start is with [`logs`](./tables-logs) table.
 
 ### Linking scheduler to correct `user_id` and `log_id`
 
-| Module name | Type | IN | OUT | Lines | Description |
-| :---------- | :--: | -: | --: | ----: | :---------- |
-| [`log_scheduler`](./packages-bug.log_scheduler)&nbsp;<sup title="Overload"></sup> | F + P | 1 |  | 12 | Log scheduler call and link its logs to this `log_id` |
+| Module name | Type | IN | Lines | Description |
+| :---------- | :--: | -: | ----: | :---------- |
+| [`log_scheduler`](./packages-bug.log_scheduler)&nbsp;<sup title="Overload"></sup> | F + P | 1 | 12 | Log scheduler call and link its logs to this `log_id` |
 
 <br />
 
@@ -54,11 +54,11 @@ Best way to start is with [`logs`](./tables-logs) table.
 
 ### Logging large objects
 
-| Module name | Type | IN | OUT | Lines | Description |
-| :---------- | :--: | -: | --: | ----: | :---------- |
-| [`attach_clob`](./packages-bug.attach_clob)&nbsp;<sup title="Overload">1</sup> | P | 3 |  | 17 | Attach `CLOB` to current/requested `log_id` |
-| [`attach_clob`](./packages-bug.attach_clob)&nbsp;<sup title="Overload">2</sup> | P | 3 |  | 17 | Attach `XML` to current/requested `log_id` |
-| [`attach_blob`](./packages-bug.attach_blob)&nbsp;<sup title="Overload"></sup> | P | 3 |  | 17 | Attach `BLOB` to current/requested `log_id` |
+| Module name | Type | IN | Lines | Description |
+| :---------- | :--: | -: | ----: | :---------- |
+| [`attach_clob`](./packages-bug.attach_clob)&nbsp;<sup title="Overload">1</sup> | P | 3 | 17 | Attach `CLOB` to current/requested `log_id` |
+| [`attach_clob`](./packages-bug.attach_clob)&nbsp;<sup title="Overload">2</sup> | P | 3 | 17 | Attach `XML` to current/requested `log_id` |
+| [`attach_blob`](./packages-bug.attach_blob)&nbsp;<sup title="Overload"></sup> | P | 3 | 17 | Attach `BLOB` to current/requested `log_id` |
 
 <br />
 
@@ -66,13 +66,13 @@ Best way to start is with [`logs`](./tables-logs) table.
 
 ### Procedures related to DML error handling
 
-| Module name | Type | IN | OUT | Lines | Description |
-| :---------- | :--: | -: | --: | ----: | :---------- |
-| [`get_dml_query`](./packages-bug.get_dml_query)&nbsp;<sup title="Overload"></sup> | F | 4 |  | 94 | Creates `MERGE` query for selected `_E$` table and row |
-| [`process_dml_error`](./packages-bug.process_dml_error)&nbsp;<sup title="Overload"></sup> | P | 5 |  | 36 | Maps existing `DML` errors to proper row in `logs` table |
-| [`drop_dml_tables`](./packages-bug.drop_dml_tables)&nbsp;<sup title="Overload"></sup> | P | 1 |  | 21 | Drop `DML` error tables matching filter |
-| [`create_dml_tables`](./packages-bug.create_dml_tables)&nbsp;<sup title="Overload"></sup> | P | 1 |  | 38 | Recreates `DML` error tables matching filter |
-| [`create_dml_errors_view`](./packages-bug.create_dml_errors_view)&nbsp;<sup title="Overload"></sup> | P |  |  | 68 | Merge all `DML` error tables (`_E$`) into single view |
+| Module name | Type | IN | Lines | Description |
+| :---------- | :--: | -: | ----: | :---------- |
+| [`get_dml_query`](./packages-bug.get_dml_query)&nbsp;<sup title="Overload"></sup> | F | 4 | 94 | Creates `MERGE` query for selected `_E$` table and row |
+| [`process_dml_error`](./packages-bug.process_dml_error)&nbsp;<sup title="Overload"></sup> | P | 5 | 36 | Maps existing `DML` errors to proper row in `logs` table |
+| [`drop_dml_tables`](./packages-bug.drop_dml_tables)&nbsp;<sup title="Overload"></sup> | P | 1 | 21 | Drop `DML` error tables matching filter |
+| [`create_dml_tables`](./packages-bug.create_dml_tables)&nbsp;<sup title="Overload"></sup> | P | 1 | 38 | Recreates `DML` error tables matching filter |
+| [`create_dml_errors_view`](./packages-bug.create_dml_errors_view)&nbsp;<sup title="Overload"></sup> | P |  | 68 | Merge all `DML` error tables (`_E$`) into single view |
 
 <br />
 
@@ -80,14 +80,14 @@ Best way to start is with [`logs`](./tables-logs) table.
 
 ### Logging environment variables
 
-| Module name | Type | IN | OUT | Lines | Description |
-| :---------- | :--: | -: | --: | ----: | :---------- |
-| [`log_context`](./packages-bug.log_context)&nbsp;<sup title="Overload"></sup> | P | 2 |  | 26 | Log requested `SYS_CONTEXT` values |
-| [`log_nls`](./packages-bug.log_nls)&nbsp;<sup title="Overload"></sup> | P | 1 |  | 22 | Log session `NLS` parameters |
-| [`log_userenv`](./packages-bug.log_userenv)&nbsp;<sup title="Overload"></sup> | P | 1 |  | 45 | Log `USERENV` values |
-| [`log_cgi`](./packages-bug.log_cgi)&nbsp;<sup title="Overload"></sup> | P | 1 |  | 41 | Log `CGI_ENV` values (when called from web/APEX) |
-| [`log_apex_items`](./packages-bug.log_apex_items)&nbsp;<sup title="Overload"></sup> | P | 2 |  | 31 | Get `APEX` items for selected/current page |
-| [`log_apex_globals`](./packages-bug.log_apex_globals)&nbsp;<sup title="Overload"></sup> | P | 1 |  | 29 | Get `APEX` global/app items |
+| Module name | Type | IN | Lines | Description |
+| :---------- | :--: | -: | ----: | :---------- |
+| [`log_context`](./packages-bug.log_context)&nbsp;<sup title="Overload"></sup> | P | 2 | 26 | Log requested `SYS_CONTEXT` values |
+| [`log_nls`](./packages-bug.log_nls)&nbsp;<sup title="Overload"></sup> | P | 1 | 22 | Log session `NLS` parameters |
+| [`log_userenv`](./packages-bug.log_userenv)&nbsp;<sup title="Overload"></sup> | P | 1 | 45 | Log `USERENV` values |
+| [`log_cgi`](./packages-bug.log_cgi)&nbsp;<sup title="Overload"></sup> | P | 1 | 41 | Log `CGI_ENV` values (when called from web/APEX) |
+| [`log_apex_items`](./packages-bug.log_apex_items)&nbsp;<sup title="Overload"></sup> | P | 2 | 31 | Get `APEX` items for selected/current page |
+| [`log_apex_globals`](./packages-bug.log_apex_globals)&nbsp;<sup title="Overload"></sup> | P | 1 | 29 | Get `APEX` global/app items |
 
 <br />
 
@@ -95,13 +95,13 @@ Best way to start is with [`logs`](./tables-logs) table.
 
 ### Working with tree
 
-| Module name | Type | IN | OUT | Lines | Description |
-| :---------- | :--: | -: | --: | ----: | :---------- |
-| [`get_log_id`](./packages-bug.get_log_id)&nbsp;<sup title="Overload"></sup> | F |  |  | 5 | Returns last `log_id` for any flag |
-| [`get_error_id`](./packages-bug.get_error_id)&nbsp;<sup title="Overload"></sup> | F |  |  | 5 | Returns last `log_id` for `E` flag |
-| [`get_root_id`](./packages-bug.get_root_id)&nbsp;<sup title="Overload"></sup> | F | 1 |  | 14 | Finds and returns root `log_id` for passed `log_id` |
-| [`get_tree_id`](./packages-bug.get_tree_id)&nbsp;<sup title="Overload"></sup> | F |  |  | 5 | Returns `log_id` used by `LOGS_TREE` view |
-| [`set_tree_id`](./packages-bug.set_tree_id)&nbsp;<sup title="Overload"></sup> | P | 1 |  | 6 | Set `log_id` for `LOGS_TREE` view |
+| Module name | Type | IN | Lines | Description |
+| :---------- | :--: | -: | ----: | :---------- |
+| [`get_log_id`](./packages-bug.get_log_id)&nbsp;<sup title="Overload"></sup> | F |  | 5 | Returns last `log_id` for any flag |
+| [`get_error_id`](./packages-bug.get_error_id)&nbsp;<sup title="Overload"></sup> | F |  | 5 | Returns last `log_id` for `E` flag |
+| [`get_root_id`](./packages-bug.get_root_id)&nbsp;<sup title="Overload"></sup> | F | 1 | 14 | Finds and returns root `log_id` for passed `log_id` |
+| [`get_tree_id`](./packages-bug.get_tree_id)&nbsp;<sup title="Overload"></sup> | F |  | 5 | Returns `log_id` used by `LOGS_TREE` view |
+| [`set_tree_id`](./packages-bug.set_tree_id)&nbsp;<sup title="Overload"></sup> | P | 1 | 6 | Set `log_id` for `LOGS_TREE` view |
 
 <br />
 
