@@ -1,7 +1,7 @@
-# `ctx.get_contexts`
+# `ctx.load_contexts`
 
-Repository spec: [`ctx.get_contexts`](../blob/master/packages/ctx.spec.sql#get_contexts),
-body: [`ctx.get_contexts`](../blob/master/packages/ctx.sql#get_contexts)
+Repository spec: [`ctx.load_contexts`](../blob/master/packages/ctx.spec.sql#load_contexts),
+body: [`ctx.load_contexts`](../blob/master/packages/ctx.sql#load_contexts)
 
 This procedure retrieves latest payload for requested app/user/session and set it as current.
 
@@ -84,7 +84,7 @@ BEGIN
     ctx.init();
 
     -- get latest payload for current app/user and set it as current
-    ctx.get_contexts (
+    ctx.load_contexts (
         in_app_id           => ctx.get_app_id(),
         in_user_id          => ctx.get_user_id(),
         in_session_db       => NULL,
