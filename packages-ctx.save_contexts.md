@@ -95,6 +95,6 @@ ORDER BY c.updated_at DESC;
 
 | App ID | User ID | Session APEX | Session DB | Payload | Updated At |
 | -----: | :------ | -----------: | ---------: | :------ | :--------: |
-| 0 | `JKVETINA` | 0 | 263.56192 | DATE=2020-07-06 09:01;NUMBER=3.1415;STRING=Hello World; | `SYSTIMESTAMP` |
+| 0 | `JKVETINA` | 0 | 263.56192 | DATE=2020-07-06 09:01&vert;NUMBER=3.1415&vert;STRING=Hello World | `SYSTIMESTAMP` |
 
 <br />
