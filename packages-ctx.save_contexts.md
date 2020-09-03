@@ -1,7 +1,7 @@
-# `ctx.update_contexts`
+# `ctx.save_contexts`
 
-Repository spec: [`ctx.update_contexts`](../blob/master/packages/ctx.spec.sql#update_contexts),
-body: [`ctx.update_contexts`](../blob/master/packages/ctx.sql#update_contexts)
+Repository spec: [`ctx.save_contexts`](../blob/master/packages/ctx.spec.sql#save_contexts),
+body: [`ctx.save_contexts`](../blob/master/packages/ctx.sql#save_contexts)
 
 This procedure stores current contexts into [`contexts`](./tables-contexts) table.
 
@@ -79,7 +79,7 @@ BEGIN
     ctx.set_context('DATE',     SYSDATE);
 
     -- store current contexts into contexts table
-    ctx.update_contexts();
+    ctx.save_contexts();
 END;
 /
 ```
