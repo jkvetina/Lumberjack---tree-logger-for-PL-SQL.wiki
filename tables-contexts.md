@@ -53,8 +53,8 @@ Current application context (`ctx.app_namespace`) names and values stored as a s
 
 ### Retrieving and storing data
 
-To get all data from `contexts` table for current app/user/session use [`ctx.get_contexts`](./packages-ctx.get_contexts).\
-To set/store all current contexts back to the table use [`ctx.update_contexts`](./packages-ctx.update_contexts).
+To get all data from `contexts` table for current app/user/session use [`ctx.load_contexts`](./packages-ctx.load_contexts).\
+To save/store all current contexts back to the table use [`ctx.save_contexts`](./packages-ctx.save_contexts).
 
 You may want to check [`ctx`](./packages-ctx) package for more functions.
 
