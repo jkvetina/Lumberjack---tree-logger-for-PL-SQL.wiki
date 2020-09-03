@@ -11,7 +11,6 @@ body: [`bug.set_session`](../blob/master/packages/bug.sql#set_session)
 
 ```sql
 PROCEDURE set_session (
-    in_user_id          logs.user_id%TYPE,
     in_module_name      logs.module_name%TYPE,
     in_action_name      logs.action_name%TYPE
 );
@@ -19,20 +18,16 @@ PROCEDURE set_session (
 <!-- END -->
 
 <!-- SOURCE_CODE -->
-<details><summary>Show code (17 lines)</summary><p>
+<details><summary>Show code (13 lines)</summary><p>
 
 ```sql
 PROCEDURE set_session (
-    in_user_id          logs.user_id%TYPE,
     in_module_name      logs.module_name%TYPE,
     in_action_name      logs.action_name%TYPE
 ) AS
 BEGIN
-    DBMS_SESSION.SET_IDENTIFIER(in_user_id);                                -- CLIENT_IDENTIFIER
-    DBMS_APPLICATION_INFO.SET_CLIENT_INFO(in_user_id);                      -- CLIENT_INFO
-    --
     IF in_module_name IS NOT NULL THEN
-        DBMS_APPLICATION_INFO.SET_MODULE(in_module_name, in_action_name);   -- MODULE, ACTION
+        DBMS_APPLICATION_INFO.SET_MODULE(in_module_name, in_action_name);   -- USERENV.MODULE, ACTION
     END IF;
     --
     IF in_action_name IS NOT NULL THEN

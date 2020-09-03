@@ -34,7 +34,7 @@ BEGIN
 EXCEPTION
 WHEN OTHERS THEN
     IF in_raise = 'Y' THEN
-        RAISE;
+        RAISE_APPLICATION_ERROR(bug.app_exception_code, 'GET_CONTEXT_FAILED', TRUE);
     END IF;
     --
     RETURN NULL;

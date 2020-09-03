@@ -9,10 +9,10 @@ Description of table for application contexts storage.
 | -: | :----------------------------- | :--------------- | :-: | :-: | :------ |
 |  1 | APP_ID                         | NUMBER(4)        | Y | Y | APEX application ID |
 |  2 | USER_ID                        | VARCHAR2(30)     | Y | Y | User ID |
-|  3 | SESSION_APEX                   | NUMBER           | Y | Y | APEX session ID |
-|  4 | SESSION_DB                     | NUMBER           | Y | Y | Database session ID |
-|  5 | PAYLOAD                        | VARCHAR2(1000)   | N | N | Payload |
-|  6 | UPDATED_AT                     | TIMESTAMP        | Y | N | Timestamp of last update |
+|  3 | SESSION_DB                     | NUMBER           | Y | Y | Database session ID |
+|  4 | SESSION_APEX                   | NUMBER           | Y | Y | APEX session ID |
+|  5 | PAYLOAD                        | VARCHAR2(2000)   | N | N | Payload |
+|  6 | UPDATED_AT                     | DATE             | Y | N | Timestamp of last update |
 <!-- END -->
 
 <br />

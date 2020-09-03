@@ -21,39 +21,32 @@ PROCEDURE apply_payload (
 <!-- END -->
 
 <!-- SOURCE_CODE -->
-<details><summary>Show code (31 lines)</summary><p>
+<details><summary>Show code (24 lines)</summary><p>
 
 ```sql
 PROCEDURE apply_payload (
     in_payload          contexts.payload%TYPE
 ) AS
+    payload_item        contexts.payload%TYPE;
+    payload_name        contexts.payload%TYPE;
+    payload_value       contexts.payload%TYPE;
 BEGIN
-    bug.log_module();
-    --
     IF in_payload IS NULL THEN
         RETURN;
     END IF;
-
-    -- parse payload and store it in SYS_CONTEXT
-    FOR c IN (
-        WITH r AS (
-            SELECT REGEXP_SUBSTR(in_payload, '[^' || ctx.splitter_rows || ']+', 1, LEVEL) AS row_
-            FROM DUAL
-            CONNECT BY LEVEL <= REGEXP_COUNT(in_payload, '[' || ctx.splitter_rows || ']')
-        )
-        SELECT
-            SUBSTR(r.row_, 1, INSTR(r.row_, ctx.splitter_values) - 1)   AS attribute,
-            SUBSTR(r.row_, INSTR(r.row_, ctx.splitter_values) + 1)      AS value
-        FROM r
-    ) LOOP
-        ctx.set_context (
-            in_name     => c.attribute,
-            in_value    => c.value
-        );
+    --
+    FOR i IN 1 .. REGEXP_COUNT(in_payload, '[' || ctx.splitter_rows || ']') + 1 LOOP
+        payload_item    := REGEXP_SUBSTR(in_payload, '[^' || ctx.splitter_rows || ']+', 1, i);
+        payload_name    := RTRIM(SUBSTR(payload_item, 1, INSTR(payload_item, ctx.splitter_values) - 1));
+        payload_value   := SUBSTR(payload_item, INSTR(payload_item, ctx.splitter_values) + 1);
+        --
+        IF payload_name IS NOT NULL THEN
+            ctx.set_context (
+                in_name     => payload_name,
+                in_value    => payload_value
+            );
+        END IF;
     END LOOP;
-EXCEPTION
-WHEN NO_DATA_FOUND THEN
-    NULL;
 END;
 ```
 </p></details>

@@ -16,7 +16,7 @@ RETURN logs.session_db%TYPE;
 <!-- END -->
 
 <!-- SOURCE_CODE -->
-<details><summary>Show code (14 lines)</summary><p>
+<details><summary>Show code (17 lines)</summary><p>
 
 ```sql
 FUNCTION get_session_db

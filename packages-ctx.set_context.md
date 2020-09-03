@@ -14,7 +14,7 @@ For another example see also [`ctx.update_contexts`](./packages-ctx.update_conte
 ```sql
 PROCEDURE set_context (
     in_name     VARCHAR2,
-    in_value    VARCHAR2
+    in_value    VARCHAR2        := NULL
 );
 ```
 <!-- END -->
@@ -25,11 +25,11 @@ PROCEDURE set_context (
 ```sql
 PROCEDURE set_context (
     in_name     VARCHAR2,
-    in_value    VARCHAR2
+    in_value    VARCHAR2        := NULL
 ) AS
 BEGIN
     IF in_name LIKE '%\_\_' ESCAPE '\' OR in_name IS NULL THEN
-        RAISE_APPLICATION_ERROR(-20000, 'SET_CTX_FORBIDDEN', TRUE);
+        RAISE_APPLICATION_ERROR(bug.app_exception_code, 'SET_CTX_FORBIDDEN', TRUE);
     END IF;
     --
     IF in_value IS NULL THEN
@@ -50,7 +50,7 @@ BEGIN
     );
 EXCEPTION
 WHEN OTHERS THEN
-    RAISE_APPLICATION_ERROR(-20000, 'SET_CTX_FAILED', TRUE);
+    RAISE_APPLICATION_ERROR(bug.app_exception_code, 'SET_CTX_FAILED', TRUE);
 END;
 ```
 </p></details>

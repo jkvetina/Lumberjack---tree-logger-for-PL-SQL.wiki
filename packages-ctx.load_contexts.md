@@ -22,7 +22,7 @@ PROCEDURE load_contexts (
 <!-- END -->
 
 <!-- SOURCE_CODE -->
-<details><summary>Show code (50 lines)</summary><p>
+<details><summary>Show code (44 lines)</summary><p>
 
 ```sql
 PROCEDURE load_contexts (
@@ -35,45 +35,39 @@ PROCEDURE load_contexts (
 BEGIN
     rec.app_id          := COALESCE(in_app_id,          ctx.get_app_id(),       0);
     rec.user_id         := COALESCE(in_user_id,         ctx.get_user_id());
-    rec.session_apex    := COALESCE(in_session_apex,    ctx.get_session_apex(), 0);
     rec.session_db      := COALESCE(in_session_db,      ctx.get_session_db(),   0);
+    rec.session_apex    := COALESCE(in_session_apex,    ctx.get_session_apex(), 0);
     --
     bug.log_module(rec.app_id, rec.user_id, rec.session_db, rec.session_apex);
 
-    -- retrieve latest payload
+    -- find best session
     BEGIN
-        -- find exact match first
+        -- try exact match first
         SELECT x.payload INTO rec.payload
         FROM contexts x
         WHERE x.app_id          = rec.app_id
             AND x.user_id       = rec.user_id
-            AND x.session_apex  = rec.session_apex
-            AND x.session_db    = rec.session_db;
+            AND x.session_db    = rec.session_db
+            AND x.session_apex  = rec.session_apex;
     EXCEPTION
     WHEN NO_DATA_FOUND THEN
-        BEGIN
-            -- find latest session
-            SELECT x.payload INTO rec.payload
-            FROM (
-                SELECT x.payload
-                FROM contexts x
-                WHERE x.app_id      = rec.app_id
-                    AND x.user_id   = rec.user_id
-                ORDER BY x.updated_at
-            ) x
-            WHERE ROWNUM = 1;
-        EXCEPTION
-        WHEN NO_DATA_FOUND THEN
-            RETURN;  -- no session available, no need to continue
-        END;
+        -- try partial match and use latest session
+        SELECT MIN(x.payload) KEEP (DENSE_RANK FIRST
+            ORDER BY CASE
+                    WHEN x.session_apex = rec.session_apex  THEN 1
+                    WHEN x.session_db   = rec.session_db    THEN 2
+                    END NULLS LAST,
+                x.updated_at DESC
+            )
+        INTO rec.payload
+        FROM contexts x
+        WHERE x.app_id          = rec.app_id
+            AND x.user_id       = rec.user_id;
     END;
-
-    -- parse payload to SYS_CONTEXT and set user
-    ctx.apply_payload(rec.payload);
-    ctx.set_user_id(in_user_id);
-EXCEPTION
-WHEN NO_DATA_FOUND THEN
-    NULL;
+    --
+    IF rec.payload IS NOT NULL THEN
+        ctx.apply_payload(rec.payload);
+    END IF;
 END;
 ```
 </p></details>

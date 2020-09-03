@@ -17,7 +17,7 @@ PROCEDURE save_contexts;
 <!-- END -->
 
 <!-- SOURCE_CODE -->
-<details><summary>Show code (27 lines)</summary><p>
+<details><summary>Show code (34 lines)</summary><p>
 
 ```sql
 PROCEDURE save_contexts
@@ -28,24 +28,31 @@ AS
 BEGIN
     rec.app_id          := NVL(ctx.get_app_id(), 0);
     rec.user_id         := ctx.get_user_id();
-    rec.session_apex    := NVL(ctx.get_session_apex(),  0);
     rec.session_db      := NVL(ctx.get_session_db(),    0);
+    rec.session_apex    := NVL(ctx.get_session_apex(),  0);
     rec.payload         := ctx.get_payload();
-    rec.updated_at      := SYSTIMESTAMP;
+    rec.updated_at      := SYSDATE;
     --
-    bug.log_module(rec.user_id, rec.session_apex, rec.session_db);
-    --
-    UPDATE contexts SET ROW = rec;
+    bug.log_module(rec.app_id, rec.user_id, rec.session_db, rec.session_apex);
+
+    -- store new values
+    UPDATE contexts x
+    SET x.payload           = rec.payload,
+        x.updated_at        = rec.updated_at
+    WHERE x.app_id          = rec.app_id
+        AND x.user_id       = rec.user_id
+        AND x.session_db    = rec.session_db
+        AND x.session_apex  = rec.session_apex;
     --
     IF SQL%ROWCOUNT = 0 THEN
-        INSERT INTO contexts VALUES rec;
+        RAISE_APPLICATION_ERROR(bug.app_exception_code, 'SESSION_MISSING', TRUE);
     END IF;
     --
     COMMIT;
 EXCEPTION
 WHEN OTHERS THEN
     ROLLBACK;
-    RAISE;
+    RAISE_APPLICATION_ERROR(bug.app_exception_code, 'SAVE_CONTEXTS_FAILED', TRUE);
 END;
 ```
 </p></details>

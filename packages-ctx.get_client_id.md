@@ -24,7 +24,7 @@ RETURN VARCHAR2;
 FUNCTION get_client_id (
     in_user_id          contexts.user_id%TYPE := NULL
 )
-RETURN VARCHAR2 AS
+RETURN VARCHAR2 AS      -- mimic APEX client_id
 BEGIN
     RETURN
         NVL(in_user_id, ctx.get_user_id()) || ':' ||

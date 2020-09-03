@@ -19,8 +19,8 @@ PROCEDURE get_caller__ (
     out_parent_id       OUT logs.log_parent%TYPE
 )
 ACCESSIBLE BY (
-    PACKAGE err,
-    PACKAGE err_ut
+    PACKAGE bug,
+    PACKAGE bug_ut
 );
 ```
 <!-- END -->
@@ -38,8 +38,8 @@ PROCEDURE get_caller__ (
     out_parent_id       OUT logs.log_parent%TYPE
 )
 ACCESSIBLE BY (
-    PACKAGE err,
-    PACKAGE err_ut
+    PACKAGE bug,
+    PACKAGE bug_ut
 ) AS
     curr_module     logs.module_name%TYPE;
     curr_index      logs.module_name%TYPE;
