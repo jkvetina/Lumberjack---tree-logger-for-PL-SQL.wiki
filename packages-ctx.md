@@ -15,6 +15,18 @@ Best way to start is with [`contexts`](./tables-contexts) table.
 
 
 
+### Initialization
+
+| Module name | Type | IN | OUT | Lines | Description |
+| :---------- | :--: | -: | --: | ----: | :---------- |
+| [`init`](./packages-ctx.init)&nbsp;<sup title="Overload"></sup> | P | 2 |  | 22 | Initialize app contexts and `DBMS_SESSION` |
+| [`set_user_id`](./packages-ctx.set_user_id)&nbsp;<sup title="Overload"></sup> | P | 2 |  | 67 | Set user_id when running from `DBMS_SCHEDULER`, trigger... |
+| [`save_contexts`](./packages-ctx.save_contexts)&nbsp;<sup title="Overload"></sup> | P |  |  | 34 | Store current contexts to `contexts` table |
+
+<br />
+
+
+
 ### Basic functionality
 
 | Module name | Type | IN | OUT | Lines | Description |
@@ -24,18 +36,6 @@ Best way to start is with [`contexts`](./tables-contexts) table.
 | [`get_context_date`](./packages-ctx.get_context_date)&nbsp;<sup title="Overload"></sup> | F | 2 |  | 15 | Returns desired app context as `DATE` |
 | [`set_context`](./packages-ctx.set_context)&nbsp;<sup title="Overload">1</sup> | P | 2 |  | 29 | Set application context value |
 | [`set_context`](./packages-ctx.set_context)&nbsp;<sup title="Overload">2</sup> | P | 2 |  | 16 | Set application context value (date) |
-
-<br />
-
-
-
-### Initialization
-
-| Module name | Type | IN | OUT | Lines | Description |
-| :---------- | :--: | -: | --: | ----: | :---------- |
-| [`init`](./packages-ctx.init)&nbsp;<sup title="Overload"></sup> | P | 2 |  | 22 | Initialize app contexts and `DBMS_SESSION` |
-| [`set_user_id`](./packages-ctx.set_user_id)&nbsp;<sup title="Overload"></sup> | P | 2 |  | 67 | Set user_id when running from `DBMS_SCHEDULER`, trigger... |
-| [`save_contexts`](./packages-ctx.save_contexts)&nbsp;<sup title="Overload"></sup> | P |  |  | 34 | Store current contexts to `contexts` table |
 
 <br />
 
