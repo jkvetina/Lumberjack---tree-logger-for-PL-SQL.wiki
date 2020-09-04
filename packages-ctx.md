@@ -21,7 +21,8 @@ Best way to start is with [`contexts`](./tables-contexts) table.
 | :---------- | :--: | -: | ----: | :---------- |
 | [`init`](./packages-ctx.init)&nbsp;<sup title="Overload"></sup> | P | 2 | 22 | Initialize app contexts and `DBMS_SESSION` |
 | [`set_user_id`](./packages-ctx.set_user_id)&nbsp;<sup title="Overload"></sup> | P | 2 | 67 | Set user_id when running from `DBMS_SCHEDULER`, trigger... |
-| [`save_contexts`](./packages-ctx.save_contexts)&nbsp;<sup title="Overload"></sup> | P |  | 34 | Store current contexts to `contexts` table |
+| [`save_contexts`](./packages-ctx.save_contexts)&nbsp;<sup title="Overload">1</sup> | P |  | 34 | Store current contexts to `contexts` table |
+| [`save_contexts`](./packages-ctx.save_contexts)&nbsp;<sup title="Overload">2</sup> | P | 1 | 22 | Store contexts into `logs.log_id` for `bug.log_scheduler` |
 
 <br />
 

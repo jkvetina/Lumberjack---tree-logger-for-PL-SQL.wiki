@@ -45,7 +45,7 @@ BEGIN
         AND x.session_apex  = rec.session_apex;
     --
     IF SQL%ROWCOUNT = 0 THEN
-        RAISE_APPLICATION_ERROR(bug.app_exception_code, 'SESSION_MISSING', TRUE);
+        RAISE NO_DATA_FOUND;
     END IF;
     --
     COMMIT;

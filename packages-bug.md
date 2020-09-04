@@ -47,6 +47,7 @@ Best way to start is with [`logs`](./tables-logs) table.
 | Module name | Type | IN | Lines | Description |
 | :---------- | :--: | -: | ----: | :---------- |
 | [`log_scheduler`](./packages-bug.log_scheduler)&nbsp;<sup title="Overload"></sup> | F + P | 1 | 12 | Log scheduler call and link its logs to this `log_id` |
+| [`start_scheduler`](./packages-bug.start_scheduler)&nbsp;<sup title="Overload"></sup> | P | 3 | 31 | Create and start one time scheduler |
 
 <br />
 
