@@ -55,9 +55,9 @@ BEGIN
     bug.log_scheduler(in_log_id);       -- in jobs use log_scheduler instead of log_module
 
     -- your code
-    NULL;
+    DBMS_SESSION.SLEEP(10);
     --
-    bug.log_result('JOB_FINISHED');     -- optional
+    bug.log_result('DONE');             -- optional
     bug.update_timer();                 -- optional
 EXCEPTION
 WHEN OTHERS THEN
@@ -66,7 +66,7 @@ END;
 ```
 
 
-#### 2) create and start job by user
+#### 2) create job and pass user_id and contexts
 
 ```sql
 DECLARE
@@ -74,29 +74,37 @@ DECLARE
     job_name    logs.action_name%TYPE   := 'JOB_NAME';
 BEGIN
     -- create log record, return assigned id and pass this to job to use it as parent
-    log_id := bug.log_module('DEMO', job_name);
+    log_id      := bug.log_module('DEMO', job_name);
+    job_name    := job_name || '_' || log_id;
 
-    -- login user for anonymous blocks, otherwise user should be set by app
-    ctx.init('JKVETINA');
+    -- set contexts passed to job anonymously
+    ctx.init('JKVETINA');               -- cleanup contexts + pass user_id
+    ctx.set_context('NAME', 'VALUE');   -- set what you need in job
+    ctx.save_contexts(log_id);          -- store into logs.contexts for job
 
-    -- setup contexts which can be accessed by different session (job)
-    ctx.set_context('NAME', 'VALUE');
-    ctx.save_contexts();                -- to have current contexts available in job
-    COMMIT;                             -- commit is needed before starting job
+    -- you may need to commit before starting job
+    COMMIT;
 
     -- create and run job
-    DBMS_SCHEDULER.CREATE_JOB(job_name || '_' || log_id,
-        job_type            => 'PLSQL_BLOCK',
-        job_action          => 'BEGIN run_job_something(' || log_id || '); END;',
+    DBMS_SCHEDULER.CREATE_JOB (
+        job_name,
+        job_type            => 'STORED_PROCEDURE',
+        job_action          => 'RUN_JOB_SOMETHING',
+        number_of_arguments => 1,
         start_date          => SYSDATE,
-        enabled             => TRUE,
+        enabled             => FALSE,
         auto_drop           => TRUE
     );
     --
+    DBMS_SCHEDULER.SET_JOB_ARGUMENT_VALUE(job_name, argument_position => 1, argument_value => log_id);
+    --
+    DBMS_SCHEDULER.ENABLE(job_name);
+    COMMIT;
+    --
     bug.update_timer();                         -- optional
     bug.set_tree_id(bug.get_root_id(log_id));   -- optional to prepare logs_tree view
-    COMMIT;
 END;
+/
 ```
 
 
@@ -112,8 +120,8 @@ FROM logs_tree t;
 | 719 | `M` | `__anonymous_block`               | 6   | DEMO&vert;JOB_NAME             | NAME=VALUE | 374.28818 |
 | 720 | `X` | &emsp; `CTX.INIT`                 | 12  | JKVETINA                       | NAME=VALUE | 374.28818 |
 | 721 | `X` | &emsp; &emsp; `CTX.SET_USER_ID`   | 63  | JKVETINA                       |            | 374.28818 |
-| 722 | `X` | &emsp; `CTX.UPDATE_CONTEXTS`      | 304 | JKVETINA&vert;0&vert;374.28818 | NAME=VALUE | 374.28818 |
+| 722 | `X` | &emsp; `CTX.SAVE_CONTEXTS`        | 304 | JKVETINA&vert;0&vert;374.28818 | NAME=VALUE | 374.28818 |
 | 723 | `S` | &emsp; `RUN_JOB_SOMETHING`        | 5   | LOG_SCHEDULER&vert;719         | NAME=VALUE | 266.39899 |
-| 724 | `R` | &emsp; &emsp; `RUN_JOB_SOMETHING` | 11  | JOB_FINISHED                   | NAME=VALUE | 266.39899 |
+| 724 | `R` | &emsp; &emsp; `RUN_JOB_SOMETHING` | 11  | DONE                           | NAME=VALUE | 266.39899 |
 
 <br />
