@@ -70,7 +70,6 @@ BEGIN
     bug.log_module();
 
     -- login user for anonymous blocks, otherwise user should be set by app
-    ctx.init();
     ctx.set_user_id('JKVETINA');
 
     -- set some contexts
