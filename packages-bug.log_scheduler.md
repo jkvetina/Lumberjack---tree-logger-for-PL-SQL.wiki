@@ -3,8 +3,9 @@
 Repository spec: [`bug.log_scheduler`](../blob/master/packages/bug.spec.sql#log_scheduler),
 body: [`bug.log_scheduler`](../blob/master/packages/bug.sql#log_scheduler)
 
-This function is designed to store log record with job/scheduler name, `bug.flag_scheduler` flag
-and returning `log_id` passed to `DBMS_SCHEDULER` so all logs from it can be linked to this record.
+This function/procedure is designed as a replacement of `bug.log_module` call at the start of the job/scheduler.
+It uses `bug.flag_scheduler` flag and loads contexts and user_id from specified `log_id` record so `DBMS_SCHEDULER`
+can continue within same boundaries as caller and tree is not broken.
 
 <br />
 
