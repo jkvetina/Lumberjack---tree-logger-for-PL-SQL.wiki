@@ -9,7 +9,7 @@ For another example see also [`ctx.update_contexts`](./packages-ctx.update_conte
 
 
 
-#### Signature <!-- SIGNATURE -->
+#### Signature (1) <!-- desc_spec($this, 1) -->
 
 ```sql
 PROCEDURE set_context (
@@ -19,7 +19,7 @@ PROCEDURE set_context (
 ```
 <!-- END -->
 
-<!-- SOURCE_CODE -->
+<!-- desc_body($this, 1) -->
 <details><summary>Show code (29 lines)</summary><p>
 
 ```sql
@@ -51,6 +51,43 @@ BEGIN
 EXCEPTION
 WHEN OTHERS THEN
     RAISE_APPLICATION_ERROR(bug.app_exception_code, 'SET_CTX_FAILED', TRUE);
+END;
+```
+</p></details>
+<!-- END -->
+<br />
+
+
+
+#### Signature (2) <!-- desc_spec($this, 2) -->
+
+```sql
+PROCEDURE set_context (
+    in_name     VARCHAR2,
+    in_value    DATE
+);
+```
+<!-- END -->
+
+<!-- desc_body($this, 2) -->
+<details><summary>Show code (16 lines)</summary><p>
+
+```sql
+PROCEDURE set_context (
+    in_name     VARCHAR2,
+    in_value    DATE
+) AS
+    str_value   VARCHAR2(30);
+BEGIN
+    str_value := TO_CHAR(in_value, ctx.format_date_time);
+    --
+    ctx.set_context (
+        in_name     => in_name,
+        in_value    => str_value
+    );
+EXCEPTION
+WHEN OTHERS THEN
+    RAISE_APPLICATION_ERROR(bug.app_exception_code, 'SET_CTX_DATE_FAILED', TRUE);
 END;
 ```
 </p></details>
