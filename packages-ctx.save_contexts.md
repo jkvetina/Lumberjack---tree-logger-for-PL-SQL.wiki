@@ -9,14 +9,14 @@ This procedure stores current contexts into [`contexts`](./tables-contexts) tabl
 
 
 
-#### Signature <!-- SIGNATURE -->
+#### Signature (1) <!-- desc_spec($this, 1) -->
 
 ```sql
 PROCEDURE save_contexts;
 ```
 <!-- END -->
 
-<!-- SOURCE_CODE -->
+<!-- desc_body($this, 1) -->
 <details><summary>Show code (42 lines)</summary><p>
 
 ```sql
@@ -51,6 +51,49 @@ BEGIN
         AND x.user_id       = rec.user_id
         AND x.session_db    = rec.session_db
         AND x.session_apex  = rec.session_apex;
+    --
+    IF SQL%ROWCOUNT = 0 THEN
+        RAISE NO_DATA_FOUND;
+    END IF;
+    --
+    COMMIT;
+EXCEPTION
+WHEN OTHERS THEN
+    ROLLBACK;
+    RAISE_APPLICATION_ERROR(bug.app_exception_code, 'SAVE_CONTEXTS_FAILED', TRUE);
+END;
+```
+</p></details>
+<!-- END -->
+<br />
+
+
+
+#### Signature (2) <!-- desc_spec($this, 2) -->
+
+```sql
+PROCEDURE save_contexts (
+    in_log_id           logs.log_id%TYPE
+);
+```
+<!-- END -->
+
+<!-- desc_body($this, 2) -->
+<details><summary>Show code (23 lines)</summary><p>
+
+```sql
+PROCEDURE save_contexts (
+    in_log_id           logs.log_id%TYPE
+) AS
+    PRAGMA AUTONOMOUS_TRANSACTION;
+BEGIN
+    bug.log_module(in_log_id);
+
+    -- store new values
+    UPDATE logs e
+    SET e.contexts  = ctx.get_payload(),
+        e.user_id   = ctx.get_user_id()
+    WHERE e.log_id  = in_log_id;
     --
     IF SQL%ROWCOUNT = 0 THEN
         RAISE NO_DATA_FOUND;
