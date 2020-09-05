@@ -11,30 +11,62 @@ can continue within same boundaries as caller and tree is not broken.
 
 
 
-#### Signature <!-- SIGNATURE -->
+#### Signature (1) <!-- desc_spec($this, 1) -->
 
 ```sql
 FUNCTION log_scheduler (
-    in_scheduler_id     logs.log_id%TYPE
+    in_log_id           logs.log_id%TYPE
 )
 RETURN logs.log_id%TYPE;
 ```
 <!-- END -->
 
-<!-- SOURCE_CODE -->
+<!-- desc_body($this, 1) -->
 <details><summary>Show code (12 lines)</summary><p>
 
 ```sql
 FUNCTION log_scheduler (
-    in_scheduler_id     logs.log_id%TYPE
+    in_log_id           logs.log_id%TYPE
 )
 RETURN logs.log_id%TYPE AS
 BEGIN
     RETURN bug.log__ (
         in_action_name  => 'LOG_SCHEDULER',
         in_flag         => bug.flag_scheduler,
-        in_arguments    => in_scheduler_id,
-        in_parent_id    => in_scheduler_id
+        in_arguments    => in_log_id,
+        in_parent_id    => in_log_id
+    );
+END;
+```
+</p></details>
+<!-- END -->
+<br />
+
+
+
+#### Signature (2) <!-- desc_spec($this, 2) -->
+
+```sql
+PROCEDURE log_scheduler (
+    in_log_id           logs.log_id%TYPE
+);
+```
+<!-- END -->
+
+<!-- desc_body($this, 2) -->
+<details><summary>Show code (12 lines)</summary><p>
+
+```sql
+PROCEDURE log_scheduler (
+    in_log_id           logs.log_id%TYPE
+) AS
+    out_log_id          logs.log_id%TYPE;
+BEGIN
+    out_log_id := bug.log__ (
+        in_action_name  => 'LOG_SCHEDULER',
+        in_flag         => bug.flag_scheduler,
+        in_arguments    => in_log_id,
+        in_parent_id    => in_log_id
     );
 END;
 ```
