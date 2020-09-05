@@ -17,12 +17,13 @@ Best way to start is with [`contexts`](./tables-contexts) table.
 
 ### Initialization
 
-| Module name | Type | IN | Lines | Description |
-| :---------- | :--: | -: | ----: | :---------- |
-| [`init`](./packages-ctx.init)&nbsp;<sup title="Overload"></sup> | P | 2 | 22 | Initialize app contexts and `DBMS_SESSION` |
-| [`set_user_id`](./packages-ctx.set_user_id)&nbsp;<sup title="Overload"></sup> | P | 2 | 67 | Set user_id when running from `DBMS_SCHEDULER`, trigger... |
-| [`save_contexts`](./packages-ctx.save_contexts)&nbsp;<sup title="Overload">1</sup> | P |  | 34 | Store current contexts to `contexts` table |
-| [`save_contexts`](./packages-ctx.save_contexts)&nbsp;<sup title="Overload">2</sup> | P | 1 | 22 | Store contexts into `logs.log_id` for `bug.log_scheduler` |
+| Module name | Type | Private | IN | Lines | Description |
+| :---------- | :--: | :-----: | -: | ----: | :---------- |
+| [`init__`](./packages-ctx.init__)&nbsp;<sup title="Overload"></sup> | P | Y |  | 14 | Initialize contexts and `DBMS_SESSION` things |
+| [`set_user_id`](./packages-ctx.set_user_id)&nbsp;<sup title="Overload">1</sup> | P |  | 1 | 21 | Set user_id and contexts from previous session |
+| [`set_user_id`](./packages-ctx.set_user_id)&nbsp;<sup title="Overload">2</sup> | P |  | 2 | 61 | Set user_id and set contexts from payload |
+| [`save_contexts`](./packages-ctx.save_contexts)&nbsp;<sup title="Overload">1</sup> | P |  |  | 42 | Store current contexts to `contexts` table |
+| [`save_contexts`](./packages-ctx.save_contexts)&nbsp;<sup title="Overload">2</sup> | P |  | 1 | 23 | Store contexts into `logs.log_id` for `bug.log_scheduler` |
 
 <br />
 

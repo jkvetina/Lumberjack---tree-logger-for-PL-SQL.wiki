@@ -23,9 +23,9 @@ FUNCTION get_user_id
 RETURN logs.user_id%TYPE AS
 BEGIN
     RETURN COALESCE(
-        SYS_CONTEXT(ctx.app_namespace, ctx.app_user_id),
+        SYS_CONTEXT(ctx.app_namespace, ctx.app_user_attr),
         SYS_CONTEXT('APEX$SESSION', 'APP_USER'),
-        USER
+        ctx.app_user
     );
 END;
 ```

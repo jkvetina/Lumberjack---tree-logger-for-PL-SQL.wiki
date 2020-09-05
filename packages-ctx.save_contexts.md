@@ -17,7 +17,7 @@ PROCEDURE save_contexts;
 <!-- END -->
 
 <!-- SOURCE_CODE -->
-<details><summary>Show code (34 lines)</summary><p>
+<details><summary>Show code (42 lines)</summary><p>
 
 ```sql
 PROCEDURE save_contexts
@@ -28,6 +28,14 @@ AS
 BEGIN
     rec.app_id          := NVL(ctx.get_app_id(), 0);
     rec.user_id         := ctx.get_user_id();
+
+    -- dont store contexts for generic user
+    IF rec.user_id = ctx.app_user THEN
+        bug.log_module(rec.app_id, rec.user_id);
+        --
+        RAISE NO_DATA_FOUND;
+    END IF;
+
     rec.session_db      := NVL(ctx.get_session_db(),    0);
     rec.session_apex    := NVL(ctx.get_session_apex(),  0);
     rec.payload         := ctx.get_payload();
