@@ -97,3 +97,28 @@ END;
 <!-- END -->
 <br />
 
+
+
+### Minimal example
+
+```sql
+BEGIN
+    bug.log_module();
+
+    -- option a) clear all contexts
+    -- you cant use ctx.save_contexts without proper user_id
+    ctx.set_user_id();
+
+    -- option b) set user_id and clear all contexts
+    ctx.set_user_id('JKVETINA', '');
+
+    -- option c) set user_id and load contexts from previous session
+    ctx.set_user_id('JKVETINA');
+
+    -- your code
+    NULL;
+END;
+/
+```
+
+<br />
