@@ -78,9 +78,9 @@ BEGIN
     job_name    := job_name || '_' || log_id;
 
     -- set contexts passed to job anonymously
-    ctx.init('JKVETINA');               -- cleanup contexts + pass user_id
+    ctx.set_user_id('JKVETINA', '');    -- cleanup users contexts
     ctx.set_context('NAME', 'VALUE');   -- set what you need in job
-    ctx.save_contexts(log_id);          -- store into logs.contexts for job
+    ctx.save_contexts(log_id);          -- store contexts and user_id for job
 
     -- you may need to commit before starting job
     COMMIT;
