@@ -165,3 +165,37 @@ FROM logs_tree t;
 | 207 | JKVETINA | `R` | &emsp; &emsp; `RUN_JOB_SOMETHING`      |  10 | NAME=VALUE | 256.31134 |
 
 <br />
+
+
+
+### Alternative with `bug.start_scheduler`
+
+```sql
+DECLARE
+    log_id      logs.log_id%TYPE;
+    job_name    logs.action_name%TYPE   := 'JOB_NAME';
+BEGIN
+    -- create log record, return assigned id and pass this to job to use it as parent
+    log_id      := bug.log_module('DEMO', job_name);
+    job_name    := job_name || '_' || log_id;
+
+    -- set contexts passed to job anonymously
+    ctx.set_user_id('JKVETINA', '');        -- cleanup users contexts
+    ctx.set_context('NAME', 'VALUE');       -- set what you need in job
+
+    -- you may need to commit before starting job
+    COMMIT;
+
+    -- create and run job
+    bug.start_scheduler (
+        in_job_name     => job_name,
+        in_statement    => 'DBMS_SESSION.SLEEP(10); bug.log_result(''DONE'');',
+        in_comments     => NULL,
+        in_priority     => NULL
+    );
+    --
+    bug.update_timer(log_id);                   -- optional
+    bug.set_tree_id(bug.get_root_id(log_id));   -- optional to prepare logs_tree view
+END;
+/
+```
