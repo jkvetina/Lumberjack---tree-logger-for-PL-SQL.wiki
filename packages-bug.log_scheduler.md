@@ -144,17 +144,22 @@ END;
 #### 3) check log table
 
 ```sql
-SELECT t.log_id, t.flag, t.module_name, t.line, t.arguments, t.contexts, t.session_db
+SELECT
+    t.log_id, t.user_id, t.flag,
+    t.action_name, t.module_name, t.line, t.arguments,
+    t.contexts, t.session_db, t.timer
 FROM logs_tree t;
 ```
 
-| LOG_ID | FLAG | MODULE_NAME | LINE | ARGUMENTS | CONTEXTS | SESSION_DB |
-| -----: | :--: | :---------- | ---: | :-------- | :------- | ---------: |
-| 719 | `M` | `__anonymous_block`               | 6   | DEMO&vert;JOB_NAME             | NAME=VALUE | 374.28818 |
-| 720 | `X` | &emsp; `CTX.INIT`                 | 12  | JKVETINA                       | NAME=VALUE | 374.28818 |
-| 721 | `X` | &emsp; &emsp; `CTX.SET_USER_ID`   | 63  | JKVETINA                       |            | 374.28818 |
-| 722 | `X` | &emsp; `CTX.SAVE_CONTEXTS`        | 304 | JKVETINA&vert;0&vert;374.28818 | NAME=VALUE | 374.28818 |
-| 723 | `S` | &emsp; `RUN_JOB_SOMETHING`        | 5   | LOG_SCHEDULER&vert;719         | NAME=VALUE | 266.39899 |
-| 724 | `R` | &emsp; &emsp; `RUN_JOB_SOMETHING` | 11  | DONE                           | NAME=VALUE | 266.39899 |
+| LOG_ID | USER_ID | FLAG | MODULE_NAME | LINE | CONTEXTS | SESSION_DB | TIMER |
+| :----- | :------ | :--- | :---------- | ---: | :------- | ---------: | :---- |
+| 200 | JKVETINA | `M` | `__anonymous_block`                    |   6 | NAME=VALUE | 380.65013 | 00:00:00,198193 |
+| 201 | -        | `X` | &emsp; `CTX.SET_USER_ID`               |  58 |            | 380.65013 |                 |
+| 202 | JKVETINA | `I` | &emsp; &emsp; `CTX.SET_USER_ID`        | 100 |            | 380.65013 |                 |
+| 203 | JKVETINA | `X` | &emsp; `CTX.SAVE_CONTEXTS`             | 418 | NAME=VALUE | 380.65013 |                 |
+| 204 | JKVETINA | `S` | &emsp; `RUN_JOB_SOMETHING`             |   5 | NAME=VALUE | 256.31134 | 00:00:10.013134 |
+| 205 | -        | `X` | &emsp; &emsp; `CTX.SET_USER_ID`        |   0 |            | 256.31134 |                 |
+| 206 | JKVETINA | `I` | &emsp; &emsp; &emsp; `CTX.SET_USER_ID` |   0 |            | 256.31134 |                 |
+| 207 | JKVETINA | `R` | &emsp; &emsp; `RUN_JOB_SOMETHING`      |  10 | NAME=VALUE | 256.31134 |                 |
 
 <br />
