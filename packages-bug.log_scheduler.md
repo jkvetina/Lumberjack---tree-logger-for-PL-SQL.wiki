@@ -151,15 +151,15 @@ SELECT
 FROM logs_tree t;
 ```
 
-| LOG_ID | USER_ID | FLAG | MODULE_NAME | LINE | CONTEXTS | SESSION_DB | TIMER |
-| :----- | :------ | :--- | :---------- | ---: | :------- | ---------: | :---- |
-| 200 | JKVETINA | `M` | `__anonymous_block`                    |   6 | NAME=VALUE | 380.65013 | 00:00:00,198193 |
-| 201 | -        | `X` | &emsp; `CTX.SET_USER_ID`               |  58 |            | 380.65013 |                 |
-| 202 | JKVETINA | `I` | &emsp; &emsp; `CTX.SET_USER_ID`        | 100 |            | 380.65013 |                 |
-| 203 | JKVETINA | `X` | &emsp; `CTX.SAVE_CONTEXTS`             | 418 | NAME=VALUE | 380.65013 |                 |
-| 204 | JKVETINA | `S` | &emsp; `RUN_JOB_SOMETHING`             |   5 | NAME=VALUE | 256.31134 | 00:00:10.013134 |
-| 205 | -        | `X` | &emsp; &emsp; `CTX.SET_USER_ID`        |   0 |            | 256.31134 |                 |
-| 206 | JKVETINA | `I` | &emsp; &emsp; &emsp; `CTX.SET_USER_ID` |   0 |            | 256.31134 |                 |
-| 207 | JKVETINA | `R` | &emsp; &emsp; `RUN_JOB_SOMETHING`      |  10 | NAME=VALUE | 256.31134 |                 |
+| LOG_ID | USER_ID | FLAG | MODULE_NAME | LINE | CONTEXTS | SESSION_DB |
+| :----- | :------ | :--- | :---------- | ---: | :------- | ---------: |
+| 200 | JKVETINA | `M` | `__anonymous_block`                    |   6 | NAME=VALUE | 380.65013 |
+| 201 | -        | `X` | &emsp; `CTX.SET_USER_ID`               |  58 |            | 380.65013 |
+| 202 | JKVETINA | `I` | &emsp; &emsp; `CTX.SET_USER_ID`        | 100 |            | 380.65013 |
+| 203 | JKVETINA | `X` | &emsp; `CTX.SAVE_CONTEXTS`             | 418 | NAME=VALUE | 380.65013 |
+| 204 | JKVETINA | `S` | &emsp; `RUN_JOB_SOMETHING`             |   5 | NAME=VALUE | 256.31134 |
+| 205 | -        | `X` | &emsp; &emsp; `CTX.SET_USER_ID`        |   0 |            | 256.31134 |
+| 206 | JKVETINA | `I` | &emsp; &emsp; &emsp; `CTX.SET_USER_ID` |   0 |            | 256.31134 |
+| 207 | JKVETINA | `R` | &emsp; &emsp; `RUN_JOB_SOMETHING`      |  10 | NAME=VALUE | 256.31134 |
 
 <br />
