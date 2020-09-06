@@ -7,7 +7,7 @@ This function/procedure is designed as a replacement of `bug.log_module` call at
 It uses `bug.flag_scheduler` flag and loads contexts and user_id from specified `log_id` record so `DBMS_SCHEDULER`
 can continue within same boundaries as caller and tree is not broken.
 
-To create one time job you can use [`bug.start_scheduler`](./packages-bug-start_scheduler).
+To create one time job you can use [`bug.start_scheduler`](./packages-bug.start_scheduler).
 
 <br />
 
