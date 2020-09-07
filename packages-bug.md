@@ -35,7 +35,7 @@ Best way to start is with [`logs`](./tables-logs) table.
 
 | Module name | Type | IN | Lines | Description |
 | :---------- | :--: | -: | ----: | :---------- |
-| [`update_timer`](./packages-bug.update_timer)&nbsp;<sup title="Overload"></sup> | P | 1 | 36 | Update `logs.timer` for current/requested record |
+| [`update_timer`](./packages-bug.update_timer)&nbsp;<sup title="Overload"></sup> | P | 1 | 40 | Update `logs.timer` for current/requested record |
 | [`log_progress`](./packages-bug.log_progress)&nbsp;<sup title="Overload"></sup> | P | 1 | 69 | Update/track progress for LONGOPS |
 
 <br />
@@ -47,7 +47,7 @@ Best way to start is with [`logs`](./tables-logs) table.
 | Module name | Type | IN | Lines | Description |
 | :---------- | :--: | -: | ----: | :---------- |
 | [`log_scheduler`](./packages-bug.log_scheduler)&nbsp;<sup title="Overload"></sup> | F + P | 1 | 12 | Log scheduler call and link its logs to this `log_id` |
-| [`start_scheduler`](./packages-bug.start_scheduler)&nbsp;<sup title="Overload"></sup> | P | 4 | 38 | Create and start one time scheduler |
+| [`start_scheduler`](./packages-bug.start_scheduler)&nbsp;<sup title="Overload"></sup> | P | 4 | 50 | Create and start one time scheduler |
 
 <br />
 
@@ -118,10 +118,10 @@ Best way to start is with [`logs`](./tables-logs) table.
 | [`get_error_stack`](./packages-bug.get_error_stack)&nbsp;<sup title="Overload"></sup> | F |  |  |  | 23 | Returns error stack |
 | [`get_arguments`](./packages-bug.get_arguments)&nbsp;<sup title="Overload"></sup> | F |  | 8 |  | 22 | Returns arguments merged into one string |
 | [`set_session`](./packages-bug.set_session)&nbsp;<sup title="Overload"></sup> | P |  | 2 |  | 13 | Update `DBMS_SESSION` and `DBMS_APPLICATION_INFO` with current module and action |
-| [`start_profilers`](./packages-bug.start_profilers)&nbsp;<sup title="Overload"></sup> | P |  | 1 |  | 70 | Start profilers |
-| [`stop_profilers`](./packages-bug.stop_profilers)&nbsp;<sup title="Overload"></sup> | P |  | 1 |  | 25 | Stop running profilers |
-| [`log__`](./packages-bug.log__)&nbsp;<sup title="Overload"></sup> | F | Y | 5 |  | 180 | Internal function which creates records in logs table; returns assigned `log_id` |
-| [`purge_old`](./packages-bug.purge_old)&nbsp;<sup title="Overload"></sup> | P |  | 1 |  | 60 | Purge old records from `logs` table |
+| [`start_profilers`](./packages-bug.start_profilers)&nbsp;<sup title="Overload"></sup> | P |  | 1 |  | 41 | Start profilers |
+| [`stop_profilers`](./packages-bug.stop_profilers)&nbsp;<sup title="Overload"></sup> | P |  | 1 |  | 21 | Stop running profilers |
+| [`log__`](./packages-bug.log__)&nbsp;<sup title="Overload"></sup> | F | Y | 5 |  | 186 | Internal function which creates records in logs table; returns assigned `log_id` |
+| [`purge_old`](./packages-bug.purge_old)&nbsp;<sup title="Overload"></sup> | P |  | 1 |  | 70 | Purge old records from `logs` table |
 
 <br />
 

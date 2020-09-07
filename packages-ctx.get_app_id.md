@@ -22,7 +22,7 @@ RETURN logs.app_id%TYPE;
 FUNCTION get_app_id
 RETURN logs.app_id%TYPE AS
 BEGIN
-    RETURN TO_NUMBER(SYS_CONTEXT('APEX$SESSION', 'APP_ID'));
+    RETURN NVL(TO_NUMBER(SYS_CONTEXT('APEX$SESSION', 'APP_ID')), 0);
 END;
 ```
 </p></details>

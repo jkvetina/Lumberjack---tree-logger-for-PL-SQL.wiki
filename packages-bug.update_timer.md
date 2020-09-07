@@ -22,7 +22,7 @@ PROCEDURE update_timer (
 <!-- END -->
 
 <!-- SOURCE_CODE -->
-<details><summary>Show code (36 lines)</summary><p>
+<details><summary>Show code (40 lines)</summary><p>
 
 ```sql
 PROCEDURE update_timer (
@@ -42,7 +42,11 @@ BEGIN
     END IF;
 
     -- when updating timer for same module which initiated start_profilers
-    bug.stop_profilers(NVL(in_log_id, rec.log_parent));
+    $IF $$PROFILER_INSTALLED $THEN
+        IF rec.flag != bug.flag_profiler AND rows_profiler.COUNT > 0 AND curr_profiler_id IS NOT NULL THEN
+            bug.stop_profilers(NVL(in_log_id, rec.log_parent));
+        END IF;
+    $END
 
     -- update timer
     UPDATE logs e
