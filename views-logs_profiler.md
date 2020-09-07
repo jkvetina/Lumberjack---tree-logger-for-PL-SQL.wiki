@@ -99,12 +99,12 @@ Profiling starts when `bug.log_module` is called from `ctx.init` and it ends whe
 
 | User_id  | Module_name | Flag | Track | Profiler | Coverage |
 | :------- | :---------- | :--: | :---: | :------: | :------: |
-| `JKVETINA` | `CTX.INIT` | `%` | `Y` | `Y` | `Y` |
+| `JKVETINA` | `CTX.SET_USER_ID` | `%` | `Y` | `Y` | `Y` |
 
 ```sql
 INSERT INTO logs_setup (user_id, module_name, flag, track, profiler, hprof, coverage)
 VALUES (
-    'JKVETINA', 'CTX.INIT', '%', 'Y', 'Y', 'N', 'Y'
+    'JKVETINA', 'CTX.SET_USER_ID', '%', 'Y', 'Y', 'N', 'Y'
 );
 ```
 
@@ -131,8 +131,7 @@ It can be run manually, or within your app or even via job/scheduler.
 BEGIN
     bug.log_module('PROFILER_DEMO');
     --
-    ctx.init();                            -- selected trigger for profiler
-    ctx.set_user_id('JKVETINA');           -- optional
+    ctx.set_user_id('JKVETINA');           -- selected trigger for profiler
     --
     NULL;                                  -- your code
     --
