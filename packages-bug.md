@@ -108,7 +108,18 @@ Best way to start is with [`logs`](./tables-logs) table.
 
 
 
-### Others
+### Working with `DBMS_PROFILER`
+
+| Module name | Type | IN | Lines | Description |
+| :---------- | :--: | -: | ----: | :---------- |
+| [`start_profilers`](./packages-bug.start_profilers)&nbsp;<sup title="Overload"></sup> | P | 1 | 41 | Start profilers |
+| [`stop_profilers`](./packages-bug.stop_profilers)&nbsp;<sup title="Overload"></sup> | P | 1 | 21 | Stop running profilers |
+
+<br />
+
+
+
+### Call stack parsers
 
 | Module name | Type | Private | IN | OUT | Lines | Description |
 | :---------- | :--: | :-----: | -: | --: | ----: | :---------- |
@@ -116,12 +127,28 @@ Best way to start is with [`logs`](./tables-logs) table.
 | [`get_caller__`](./packages-bug.get_caller__)&nbsp;<sup title="Overload"></sup> | P | Y | 3 | 3 | 85 | Return detailed info about caller |
 | [`get_call_stack`](./packages-bug.get_call_stack)&nbsp;<sup title="Overload"></sup> | F |  |  |  | 23 | Returns clean call stack |
 | [`get_error_stack`](./packages-bug.get_error_stack)&nbsp;<sup title="Overload"></sup> | F |  |  |  | 23 | Returns error stack |
-| [`get_arguments`](./packages-bug.get_arguments)&nbsp;<sup title="Overload"></sup> | F |  | 8 |  | 22 | Returns arguments merged into one string |
-| [`set_session`](./packages-bug.set_session)&nbsp;<sup title="Overload"></sup> | P |  | 2 |  | 13 | Update `DBMS_SESSION` and `DBMS_APPLICATION_INFO` with current module and action |
-| [`start_profilers`](./packages-bug.start_profilers)&nbsp;<sup title="Overload"></sup> | P |  | 1 |  | 41 | Start profilers |
-| [`stop_profilers`](./packages-bug.stop_profilers)&nbsp;<sup title="Overload"></sup> | P |  | 1 |  | 21 | Stop running profilers |
-| [`log__`](./packages-bug.log__)&nbsp;<sup title="Overload"></sup> | F | Y | 5 |  | 186 | Internal function which creates records in logs table; returns assigned `log_id` |
-| [`purge_old`](./packages-bug.purge_old)&nbsp;<sup title="Overload"></sup> | P |  | 1 |  | 70 | Purge old records from `logs` table |
+
+<br />
+
+
+
+### Others
+
+| Module name | Type | Private | IN | Lines | Description |
+| :---------- | :--: | :-----: | -: | ----: | :---------- |
+| [`get_arguments`](./packages-bug.get_arguments)&nbsp;<sup title="Overload"></sup> | F |  | 8 | 22 | Returns arguments merged into one string |
+| [`set_session`](./packages-bug.set_session)&nbsp;<sup title="Overload"></sup> | P |  | 2 | 13 | Update `DBMS_SESSION` and `DBMS_APPLICATION_INFO` with current module and action |
+| [`log__`](./packages-bug.log__)&nbsp;<sup title="Overload"></sup> | F | Y | 5 | 186 | Internal function which creates records in logs table; returns assigned `log_id` |
+
+<br />
+
+
+
+### Purging
+
+| Module name | Type | IN | Lines | Description |
+| :---------- | :--: | -: | ----: | :---------- |
+| [`purge_old`](./packages-bug.purge_old)&nbsp;<sup title="Overload"></sup> | P | 1 | 70 | Purge old records from `logs` table |
 
 <br />
 
