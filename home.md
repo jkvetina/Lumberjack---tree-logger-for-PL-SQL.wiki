@@ -14,7 +14,7 @@ simple arguments passing and many interesting features.
 - DML errors linked to proper log record with passed args; see [`logs_dml_errors`](./views-logs_dml_errors) view
 - LOBs linked to proper log record; see [`bug.attach_clob`](./packages-bug.attach_clob) and [`bug.attach_blob`](./packages-bug.attach_blob)
 - support scheduler and context passing; see [`bug.log_scheduler`](./packages-bug.log_scheduler) and [`bug.start_scheduler`](./packages-bug.start_scheduler)
-- include profiling; see [`logs_profiler`](./views-logs_profiler) view
+- include profiling; see [`logs_profiler`](./views-logs_profiler) and [`logs_profiler_sum`](./views-logs_profiler_sum) views
 - automatic error backtrace on errors
 - environmental and application contexts logging
 - APEX support (apps, pages, items...)
