@@ -103,7 +103,6 @@ END;
 ### Minimal example
 
 ```sql
-PROCEDURE your_procedure AS
 BEGIN
     bug.log_module();
 
@@ -114,10 +113,20 @@ BEGIN
         );
 
         -- your code
-        NULL;
-        --DBMS_SESSION.SLEEP(DBMS_RANDOM.VALUE() / 1);
+        DBMS_SESSION.SLEEP(DBMS_RANDOM.VALUE() / 1);
     END LOOP;
 END;
+/
+```
+
+
+#### Check results from another session
+
+```sql
+SELECT t.log_id, t.log_parent, t.arguments, t.message, t.timer
+FROM logs t
+ORDER BY 1 DESC;
 ```
 
 <br />
+
