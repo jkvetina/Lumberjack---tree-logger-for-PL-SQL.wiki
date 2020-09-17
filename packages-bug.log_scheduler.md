@@ -149,8 +149,10 @@ END;
 SELECT
     t.log_id, t.user_id, t.flag,
     t.action_name, t.module_name, t.line, t.arguments,
-    t.contexts, t.session_db, t.timer
-FROM logs_tree t;
+    t.timer, s.contexts, s.session_db, t.session_id
+FROM logs_tree t
+LEFT JOIN sessions s
+    ON s.session_id = t.session_id;
 ```
 
 | LOG_ID | USER_ID | FLAG | MODULE_NAME | LINE | CONTEXTS | SESSION_DB |
