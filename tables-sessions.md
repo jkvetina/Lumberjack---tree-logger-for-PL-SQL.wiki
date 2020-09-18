@@ -7,12 +7,16 @@ Description of table for application contexts storage.
 <!-- TABLE -->
 | ID | Column name                    | Data type        | NN  | PK  | Comment |
 | -: | :----------------------------- | :--------------- | :-: | :-: | :------ |
-|  1 | APP_ID                         | NUMBER(4)        | Y | Y | APEX application ID |
-|  2 | USER_ID                        | VARCHAR2(30)     | Y | Y | User ID |
-|  3 | SESSION_DB                     | NUMBER           | Y | Y | Database session ID |
-|  4 | SESSION_APEX                   | NUMBER           | Y | Y | APEX session ID |
-|  5 | PAYLOAD                        | VARCHAR2(2000)   | N | N | Payload; should match `logs.contexts` |
-|  6 | UPDATED_AT                     | DATE             | Y | N | Timestamp of last update |
+|  1 | SESSION_ID                     | NUMBER           | Y | Y | Session ID used as a reference in `logs.session_id` |
+|  2 | USER_ID                        | VARCHAR2(30)     | Y | N | User ID |
+|  3 | APP_ID                         | NUMBER(4)        | Y | N | APEX application ID |
+|  4 | PAGE_ID                        | NUMBER(6)        | Y | N | APEX page ID |
+|  5 | CONTEXTS                       | VARCHAR2(1000)   | N | N | `SYS_CONTEXT` items |
+|  6 | APEX_GLOBALS                   | VARCHAR2(1000)   | N | N | APEX global items |
+|  7 | APEX_LOCALS                    | VARCHAR2(1000)   | N | N | APEX local items |
+|  8 | SESSION_DB                     | NUMBER           | Y | N | Database session ID |
+|  9 | SESSION_APEX                   | NUMBER           | Y | N | APEX session ID |
+| 10 | CREATED_AT                     | TIMESTAMP        | Y | N | Timestamp of creation |
 <!-- END -->
 
 <br />

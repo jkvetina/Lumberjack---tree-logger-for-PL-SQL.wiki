@@ -7,9 +7,9 @@ Description of table which is used to adjust what is logged and what not.
 <!-- TABLE -->
 | ID | Column name                    | Data type        | NN  | PK  | Comment |
 | -: | :----------------------------- | :--------------- | :-: | :-: | :------ |
-|  1 | APP_ID                         | NUMBER(4)        | N | N | App ID; `0` for no APEX, `NULL` for any app |
-|  2 | PAGE_ID                        | NUMBER(6)        | N | N | APEX page ID; `NULL` for any page |
-|  3 | USER_ID                        | VARCHAR2(30)     | N | N | User ID; `NULL` or `%` for any user |
+|  1 | USER_ID                        | VARCHAR2(30)     | N | N | User ID; `NULL` or `%` for any user |
+|  2 | APP_ID                         | NUMBER(4)        | N | N | App ID; `0` for no APEX, `NULL` for any app |
+|  3 | PAGE_ID                        | NUMBER(6)        | N | N | APEX page ID; `NULL` for any page |
 |  4 | FLAG                           | CHAR(1)          | N | N | Flag to differentiate logs; `NULL` for any flag |
 |  5 | MODULE_NAME                    | VARCHAR2(30)     | N | N | Module name; `NULL` for any module |
 |  6 | TRACK                          | CHAR(1)          | Y | N | `Y` = track; `N` = dont track; `Y` > `N` |

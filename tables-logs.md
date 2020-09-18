@@ -9,21 +9,18 @@ Description of main table with daily partitions based on `create_at` column.
 | -: | :----------------------------- | :--------------- | :-: | :-: | :------ |
 |  1 | LOG_ID                         | NUMBER           | Y | Y | Log ID generated from `LOG_ID` sequence |
 |  2 | LOG_PARENT                     | NUMBER           | N | N | Parent log record; dont use FK to avoid deadlocks |
-|  3 | APP_ID                         | NUMBER(4)        | Y | N | APEX Application ID |
-|  4 | PAGE_ID                        | NUMBER(6)        | N | N | APEX Application PAGE ID |
-|  5 | USER_ID                        | VARCHAR2(30)     | Y | N | User ID |
+|  3 | USER_ID                        | VARCHAR2(30)     | Y | N | User ID |
+|  4 | APP_ID                         | NUMBER(4)        | Y | N | APEX Application ID |
+|  5 | PAGE_ID                        | NUMBER(6)        | Y | N | APEX Application PAGE ID |
 |  6 | FLAG                           | CHAR(1)          | Y | N | Type of error listed in `bug` package specification; FK missing for performance reasons |
 |  7 | ACTION_NAME                    | VARCHAR2(32)     | Y | N | Action name to distinguish position in module or use it as warning/error names |
 |  8 | MODULE_NAME                    | VARCHAR2(64)     | Y | N | Module name (procedure or function name) |
 |  9 | MODULE_LINE                    | NUMBER(8)        | Y | N | Line in the module |
 | 10 | ARGUMENTS                      | VARCHAR2(1000)   | N | N | Arguments passed to module |
 | 11 | MESSAGE                        | VARCHAR2(4000)   | N | N | Formatted call stack, error stack or query with DML error |
-| 12 | CONTEXTS                       | VARCHAR2(1000)   | N | N | Your APP contexts in time of creating log record |
-| 13 | SESSION_APEX                   | NUMBER           | N | N | APEX session ID |
-| 14 | SESSION_DB                     | NUMBER           | N | N | Database session ID |
-| 15 | SCN                            | NUMBER           | N | N | System change number |
-| 16 | TIMER                          | VARCHAR2(15)     | N | N | Timer for current row in seconds |
-| 17 | CREATED_AT                     | TIMESTAMP        | Y | N | Timestamp of creation |
+| 12 | SESSION_ID                     | NUMBER           | N | N |  |
+| 13 | TIMER                          | VARCHAR2(15)     | N | N | Timer for current row in seconds |
+| 14 | CREATED_AT                     | TIMESTAMP        | Y | N | Timestamp of creation |
 <!-- END -->
 
 <br />
