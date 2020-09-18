@@ -22,6 +22,9 @@ Best way to start is with [`sessions`](./tables-sessions) table.
 | [`init__`](./packages-ctx.init__)&nbsp;<sup title="Overload"></sup> | P | Y |  | 16 | Initialize session |
 | [`set_user_id`](./packages-ctx.set_user_id)&nbsp;<sup title="Overload">1</sup> | P |  | 2 | 25 | Set user_id and contexts from previous session |
 | [`set_user_id`](./packages-ctx.set_user_id)&nbsp;<sup title="Overload">2</sup> | P |  | 3 | 36 | Set user_id and apply contexts from `session` table |
+| [`load_session`](./packages-ctx.load_session)&nbsp;<sup title="Overload"></sup> | P |  | 6 | 56 | Load/get contexts from `sessions` table and set them as current |
+| [`update_session`](./packages-ctx.update_session)&nbsp;<sup title="Overload">1</sup> | P |  |  | 32 | Store current contexts and items to `sessions` table |
+| [`update_session`](./packages-ctx.update_session)&nbsp;<sup title="Overload">2</sup> | P |  | 1 | 17 | Store current contexts and update logs table |
 
 <br />
 
@@ -66,9 +69,6 @@ Best way to start is with [`sessions`](./tables-sessions) table.
 | [`get_apex_locals`](./packages-ctx.get_apex_locals)&nbsp;<sup title="Overload"></sup> | F |  | 19 | Prepare/get current APEX page items |
 | [`apply_contexts`](./packages-ctx.apply_contexts)&nbsp;<sup title="Overload"></sup> | P | 1 | 24 | Set contexts from payload (available thru `SYS_CONTEXT`) |
 | [`apply_items`](./packages-ctx.apply_items)&nbsp;<sup title="Overload"></sup> | P | 1 | 23 | Parse/set APEX items |
-| [`load_session`](./packages-ctx.load_session)&nbsp;<sup title="Overload"></sup> | P | 6 | 56 | Load/get contexts from `sessions` table and set them as current |
-| [`update_session`](./packages-ctx.update_session)&nbsp;<sup title="Overload">1</sup> | P |  | 32 | Store current contexts and items to `sessions` table |
-| [`update_session`](./packages-ctx.update_session)&nbsp;<sup title="Overload">2</sup> | P | 1 | 17 | Store current contexts and update logs table |
 
 <br />
 
