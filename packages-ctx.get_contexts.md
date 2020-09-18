@@ -12,19 +12,19 @@ This function converts current contexts into payload string.
 #### Signature <!-- SIGNATURE -->
 
 ```sql
-FUNCTION get_payload
-RETURN contexts.payload%TYPE;
+FUNCTION get_contexts
+RETURN sessions.contexts%TYPE;
 ```
 <!-- END -->
 
 <!-- SOURCE_CODE -->
-<details><summary>Show code (19 lines)</summary><p>
+<details><summary>Show code (17 lines)</summary><p>
 
 ```sql
-FUNCTION get_payload
-RETURN contexts.payload%TYPE
+FUNCTION get_contexts
+RETURN sessions.contexts%TYPE
 AS
-    out_payload     contexts.payload%TYPE;
+    out_payload     sessions.contexts%TYPE;
 BEGIN
     SELECT
         LISTAGG(s.attribute || ctx.splitter_values || s.value, ctx.splitter_rows)
@@ -37,8 +37,6 @@ BEGIN
         AND s.value         IS NOT NULL;
     --
     RETURN out_payload;
-END;
-
 END;
 ```
 </p></details>

@@ -11,22 +11,24 @@ body: [`ctx.get_user_id`](../blob/master/packages/ctx.sql#get_user_id)
 
 ```sql
 FUNCTION get_user_id
-RETURN logs.user_id%TYPE;
+RETURN sessions.user_id%TYPE;
 ```
 <!-- END -->
 
 <!-- SOURCE_CODE -->
-<details><summary>Show code (9 lines)</summary><p>
+<details><summary>Show code (11 lines)</summary><p>
 
 ```sql
 FUNCTION get_user_id
-RETURN logs.user_id%TYPE AS
+RETURN sessions.user_id%TYPE AS
 BEGIN
-    RETURN COALESCE (
-        SYS_CONTEXT(ctx.app_namespace, ctx.app_user_attr),
-        SYS_CONTEXT('APEX$SESSION', 'APP_USER'),
-        ctx.app_user
-    );
+    RETURN NVL(NULLIF(
+        COALESCE (
+            SYS_CONTEXT('APEX$SESSION', 'APP_USER'),            -- APEX first, because it is more reliable
+            SYS_CONTEXT(ctx.app_namespace, ctx.app_user_attr),
+            ctx.app_user
+        ),
+        bug.dml_tables_owner), bug.empty_user);        
 END;
 ```
 </p></details>

@@ -11,7 +11,7 @@ body: [`ctx.get_session_db`](../blob/master/packages/ctx.sql#get_session_db)
 
 ```sql
 FUNCTION get_session_db
-RETURN logs.session_db%TYPE;
+RETURN sessions.session_db%TYPE;
 ```
 <!-- END -->
 
@@ -20,8 +20,11 @@ RETURN logs.session_db%TYPE;
 
 ```sql
 FUNCTION get_session_db
-RETURN logs.session_db%TYPE AS
+RETURN sessions.session_db%TYPE AS
 BEGIN
+    --
+    -- @TODO: explore DBMS_SESSION.UNIQUE_SESSION_ID
+    --
     IF recent_session_db IS NULL THEN
         SELECT TO_NUMBER(s.sid || '.' || s.serial#) INTO recent_session_db
         FROM v$session s

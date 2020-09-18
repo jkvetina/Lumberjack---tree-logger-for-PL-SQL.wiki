@@ -14,8 +14,8 @@ You might want to check also [`ctx.get_contexts`](./packages-ctx.get_contexts) p
 #### Signature <!-- SIGNATURE -->
 
 ```sql
-PROCEDURE apply_payload (
-    in_payload          contexts.payload%TYPE
+PROCEDURE apply_contexts (
+    in_contexts         sessions.contexts%TYPE
 );
 ```
 <!-- END -->
@@ -24,19 +24,19 @@ PROCEDURE apply_payload (
 <details><summary>Show code (24 lines)</summary><p>
 
 ```sql
-PROCEDURE apply_payload (
-    in_payload          contexts.payload%TYPE
+PROCEDURE apply_contexts (
+    in_contexts         sessions.contexts%TYPE
 ) AS
-    payload_item        contexts.payload%TYPE;
-    payload_name        contexts.payload%TYPE;
-    payload_value       contexts.payload%TYPE;
+    payload_item        sessions.contexts%TYPE;
+    payload_name        sessions.contexts%TYPE;
+    payload_value       sessions.contexts%TYPE;
 BEGIN
-    IF in_payload IS NULL THEN
+    IF in_contexts IS NULL THEN
         RETURN;
     END IF;
     --
-    FOR i IN 1 .. REGEXP_COUNT(in_payload, '[' || ctx.splitter_rows || ']') + 1 LOOP
-        payload_item    := REGEXP_SUBSTR(in_payload, '[^' || ctx.splitter_rows || ']+', 1, i);
+    FOR i IN 1 .. REGEXP_COUNT(in_contexts, '[' || ctx.splitter_rows || ']') + 1 LOOP
+        payload_item    := REGEXP_SUBSTR(in_contexts, '[^' || ctx.splitter_rows || ']+', 1, i);
         payload_name    := RTRIM(SUBSTR(payload_item, 1, INSTR(payload_item, ctx.splitter_values) - 1));
         payload_value   := SUBSTR(payload_item, INSTR(payload_item, ctx.splitter_values) + 1);
         --

@@ -12,62 +12,76 @@ This procedure retrieves latest payload for requested app/user/session and set i
 #### Signature <!-- SIGNATURE -->
 
 ```sql
-PROCEDURE load_contexts (
-    in_user_id          contexts.user_id%TYPE       := NULL,
-    in_app_id           contexts.app_id%TYPE        := NULL,
-    in_session_db       contexts.session_db%TYPE    := NULL,
-    in_session_apex     contexts.session_apex%TYPE  := NULL
+PROCEDURE load_session (
+    in_user_id          sessions.user_id%TYPE       := NULL,
+    in_app_id           sessions.app_id%TYPE        := NULL,
+    in_page_id          sessions.page_id%TYPE       := NULL,
+    in_session_db       sessions.session_db%TYPE    := NULL,
+    in_session_apex     sessions.session_apex%TYPE  := NULL,
+    in_created_at_min   sessions.created_at%TYPE    := NULL
 );
 ```
 <!-- END -->
 
 <!-- SOURCE_CODE -->
-<details><summary>Show code (44 lines)</summary><p>
+<details><summary>Show code (56 lines)</summary><p>
 
 ```sql
-PROCEDURE load_contexts (
-    in_user_id          contexts.user_id%TYPE       := NULL,
-    in_app_id           contexts.app_id%TYPE        := NULL,
-    in_session_db       contexts.session_db%TYPE    := NULL,
-    in_session_apex     contexts.session_apex%TYPE  := NULL
+PROCEDURE load_session (
+    in_user_id          sessions.user_id%TYPE       := NULL,
+    in_app_id           sessions.app_id%TYPE        := NULL,
+    in_page_id          sessions.page_id%TYPE       := NULL,
+    in_session_db       sessions.session_db%TYPE    := NULL,
+    in_session_apex     sessions.session_apex%TYPE  := NULL,
+    in_created_at_min   sessions.created_at%TYPE    := NULL
 ) AS
-    rec                 contexts%ROWTYPE;
+    rec                 sessions%ROWTYPE;
 BEGIN
-    rec.app_id          := COALESCE(in_app_id,          ctx.get_app_id(),       0);
     rec.user_id         := COALESCE(in_user_id,         ctx.get_user_id());
+    rec.app_id          := COALESCE(in_app_id,          ctx.get_app_id(),       0);
+    rec.page_id         := COALESCE(in_page_id,         ctx.get_page_id(),      0);
     rec.session_db      := COALESCE(in_session_db,      ctx.get_session_db(),   0);
     rec.session_apex    := COALESCE(in_session_apex,    ctx.get_session_apex(), 0);
     --
-    bug.log_module(rec.app_id, rec.user_id, rec.session_db, rec.session_apex);
+    --bug.log_module(rec.user_id, rec.app_id, rec.page_id, rec.session_db, rec.session_apex);
 
-    -- find best session
-    BEGIN
-        -- try exact match first
-        SELECT x.payload INTO rec.payload
-        FROM contexts x
-        WHERE x.app_id          = rec.app_id
-            AND x.user_id       = rec.user_id
-            AND x.session_db    = rec.session_db
-            AND x.session_apex  = rec.session_apex;
-    EXCEPTION
-    WHEN NO_DATA_FOUND THEN
-        -- try partial match and use latest session
-        SELECT MIN(x.payload) KEEP (DENSE_RANK FIRST
-            ORDER BY CASE
-                    WHEN x.session_apex = rec.session_apex  THEN 1
-                    WHEN x.session_db   = rec.session_db    THEN 2
-                    END NULLS LAST,
-                x.updated_at DESC
-            )
-        INTO rec.payload
-        FROM contexts x
-        WHERE x.app_id          = rec.app_id
-            AND x.user_id       = rec.user_id;
-    END;
-    --
-    IF rec.payload IS NOT NULL THEN
-        ctx.apply_payload(rec.payload);
+    -- find best session, try exact match first
+    SELECT MIN(s.contexts) KEEP (DENSE_RANK FIRST ORDER BY s.session_id DESC)
+    INTO rec.contexts
+    FROM sessions s
+    WHERE s.user_id         = rec.user_id
+        AND s.app_id        = rec.app_id
+        AND s.page_id       = rec.page_id
+        AND s.session_db    = rec.session_db
+        AND s.session_apex  = rec.session_apex
+        AND s.created_at    >= NVL(in_created_at_min, TRUNC(SYSDATE));
+
+    -- try partial match, use latest session
+    IF rec.contexts IS NULL THEN
+        SELECT
+            MIN(s.contexts) KEEP (DENSE_RANK FIRST
+                ORDER BY CASE
+                        WHEN s.session_apex = rec.session_apex  THEN 1
+                        WHEN s.session_db   = rec.session_db    THEN 2
+                        END NULLS LAST,
+                    s.session_id DESC
+                )
+        INTO rec.contexts
+        FROM sessions s
+        WHERE s.user_id         = rec.user_id
+            AND s.app_id        = rec.app_id
+            AND s.created_at    >= NVL(in_created_at_min, TRUNC(SYSDATE));
     END IF;
+
+    -- prepare contexts
+    IF rec.contexts IS NOT NULL THEN
+        ctx.apply_contexts(rec.contexts);
+    END IF;
+
+    --
+    -- @TODO: prepare APEX items
+    --
+    NULL;
 END;
 ```
 </p></details>

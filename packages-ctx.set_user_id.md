@@ -15,33 +15,38 @@ Current user_id can be retrieved by [`ctx.get_user_id`](./packages-ctx.get_user_
 
 ```sql
 PROCEDURE set_user_id (
-    in_user_id          logs.user_id%TYPE       := NULL
+    in_user_id          sessions.user_id%TYPE   := NULL,
+    in_message          logs.message%TYPE       := NULL
 );
 ```
 <!-- END -->
 
 <!-- desc_body($this, 1) -->
-<details><summary>Show code (21 lines)</summary><p>
+<details><summary>Show code (25 lines)</summary><p>
 
 ```sql
 PROCEDURE set_user_id (
-    in_user_id          logs.user_id%TYPE       := NULL
+    in_user_id          sessions.user_id%TYPE       := NULL,
+    in_message          logs.message%TYPE           := NULL
 ) AS
 BEGIN
     ctx.init__();
 
-    -- load contexts from previous session
+    -- load sessions from previous session
     IF in_user_id IS NOT NULL THEN
-        ctx.load_contexts (
+        ctx.load_session (
             in_user_id          => in_user_id,
             in_app_id           => ctx.get_app_id(),
+            in_page_id          => ctx.get_page_id(),
             in_session_db       => ctx.get_session_db(),
-            in_session_apex     => ctx.get_session_apex()
+            in_session_apex     => ctx.get_session_apex(),
+            in_created_at_min   => NULL
         );
         --
         ctx.set_user_id (
             in_user_id  => in_user_id,
-            in_payload  => ctx.get_payload()
+            in_contexts  => ctx.get_contexts(),
+            in_message  => in_message
         );
     END IF;
 END;
@@ -56,27 +61,25 @@ END;
 
 ```sql
 PROCEDURE set_user_id (
-    in_user_id          logs.user_id%TYPE,
-    in_payload          contexts.payload%TYPE
+    in_user_id          sessions.user_id%TYPE,
+    in_contexts         sessions.contexts%TYPE,
+    in_message          logs.message%TYPE       := NULL
 );
 ```
 <!-- END -->
 
 <!-- desc_body($this, 2) -->
-<details><summary>Show code (61 lines)</summary><p>
+<details><summary>Show code (36 lines)</summary><p>
 
 ```sql
 PROCEDURE set_user_id (
-    in_user_id          logs.user_id%TYPE,
-    in_payload          contexts.payload%TYPE
+    in_user_id          sessions.user_id%TYPE,
+    in_contexts         sessions.contexts%TYPE,
+    in_message          logs.message%TYPE           := NULL
 ) AS
     PRAGMA AUTONOMOUS_TRANSACTION;
-    --
-    rec                 contexts%ROWTYPE;
-    old_sess_db         contexts.session_db%TYPE;
-    old_sess_apex       contexts.session_apex%TYPE;
 BEGIN
-    bug.log_module(in_user_id, LENGTH(in_payload));
+    bug.log_module(in_user_id, LENGTH(in_contexts), in_message);
     --
     ctx.init__();
 
@@ -92,35 +95,13 @@ BEGIN
         client_id   => ctx.get_client_id(in_user_id)
     );
 
-    -- prepare record
-    rec.app_id          := NVL(ctx.get_app_id(), 0);
-    rec.user_id         := in_user_id;
-    rec.session_db      := NVL(ctx.get_session_db(),    0);
-    rec.session_apex    := NVL(ctx.get_session_apex(),  0);
-    rec.updated_at      := SYSDATE;
-
-    -- load contexts
-    IF in_payload IS NOT NULL THEN
-        ctx.apply_payload(in_payload);
-        rec.payload := in_payload;
+    -- load resp. apply passed contexts
+    IF in_contexts IS NOT NULL THEN
+        ctx.apply_contexts(in_contexts);
     END IF;
 
     -- store new values
-    UPDATE contexts x
-    SET x.payload           = rec.payload,
-        x.updated_at        = rec.updated_at
-    WHERE x.app_id          = rec.app_id
-        AND x.user_id       = rec.user_id
-        AND x.session_db    = rec.session_db
-        AND x.session_apex  = rec.session_apex;
-    --
-    IF SQL%ROWCOUNT = 0 THEN
-        INSERT INTO contexts VALUES rec;
-        COMMIT;
-        --
-        bug.log_userenv();
-    END IF;
-    --
+    ctx.update_session();
     COMMIT;
 EXCEPTION
 WHEN OTHERS THEN

@@ -11,7 +11,7 @@ body: [`ctx.get_client_id`](../blob/master/packages/ctx.sql#get_client_id)
 
 ```sql
 FUNCTION get_client_id (
-    in_user_id          contexts.user_id%TYPE := NULL
+    in_user_id          sessions.user_id%TYPE := NULL
 )
 RETURN VARCHAR2;
 ```
@@ -22,7 +22,7 @@ RETURN VARCHAR2;
 
 ```sql
 FUNCTION get_client_id (
-    in_user_id          contexts.user_id%TYPE := NULL
+    in_user_id          sessions.user_id%TYPE := NULL
 )
 RETURN VARCHAR2 AS      -- mimic APEX client_id
 BEGIN

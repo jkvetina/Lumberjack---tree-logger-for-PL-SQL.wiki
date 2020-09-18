@@ -19,7 +19,7 @@ ACCESSIBLE BY (
 <!-- END -->
 
 <!-- SOURCE_CODE -->
-<details><summary>Show code (14 lines)</summary><p>
+<details><summary>Show code (16 lines)</summary><p>
 
 ```sql
 PROCEDURE init__
@@ -35,6 +35,8 @@ BEGIN
         module_name => NULL,
         action_name => NULL
     );
+    --
+    recent_session_id := NULL;
 END;
 ```
 </p></details>

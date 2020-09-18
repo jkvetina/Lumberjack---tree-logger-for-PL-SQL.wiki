@@ -12,55 +12,45 @@ This procedure stores current contexts into [`contexts`](./tables-contexts) tabl
 #### Signature (1) <!-- desc_spec($this, 1) -->
 
 ```sql
-PROCEDURE save_contexts;
+PROCEDURE update_session;
 ```
 <!-- END -->
 
 <!-- desc_body($this, 1) -->
-<details><summary>Show code (42 lines)</summary><p>
+<details><summary>Show code (32 lines)</summary><p>
 
 ```sql
-PROCEDURE save_contexts
+PROCEDURE update_session
 AS
     PRAGMA AUTONOMOUS_TRANSACTION;
     --
-    rec                 contexts%ROWTYPE;
+    rec                 sessions%ROWTYPE;
+    --
+    -- dont call BUG package from this module
+    --
 BEGIN
-    rec.app_id          := NVL(ctx.get_app_id(), 0);
+    rec.session_id      := session_id.NEXTVAL;
+    recent_session_id   := rec.session_id;
+    --
     rec.user_id         := ctx.get_user_id();
-
-    -- dont store contexts for generic user
-    IF rec.user_id = ctx.app_user THEN
-        bug.log_module(rec.app_id, rec.user_id);
-        --
-        RAISE NO_DATA_FOUND;
-    END IF;
-
+    rec.app_id          := NVL(ctx.get_app_id(),    0);
+    rec.page_id         := NVL(ctx.get_page_id(),   0);
     rec.session_db      := NVL(ctx.get_session_db(),    0);
     rec.session_apex    := NVL(ctx.get_session_apex(),  0);
-    rec.payload         := ctx.get_payload();
-    rec.updated_at      := SYSDATE;
+    rec.contexts        := ctx.get_contexts();
+    rec.apex_globals    := ctx.get_apex_globals();
+    rec.apex_locals     := ctx.get_apex_locals();
+    rec.created_at      := SYSTIMESTAMP;
     --
-    bug.log_module(rec.app_id, rec.user_id, rec.session_db, rec.session_apex);
+    --bug.log_module(rec.session_id, rec.user_id, rec.app_id, rec.page_id, rec.session_db, rec.session_apex);
 
     -- store new values
-    UPDATE contexts x
-    SET x.payload           = rec.payload,
-        x.updated_at        = rec.updated_at
-    WHERE x.app_id          = rec.app_id
-        AND x.user_id       = rec.user_id
-        AND x.session_db    = rec.session_db
-        AND x.session_apex  = rec.session_apex;
-    --
-    IF SQL%ROWCOUNT = 0 THEN
-        RAISE NO_DATA_FOUND;
-    END IF;
-    --
+    INSERT INTO sessions VALUES rec;
     COMMIT;
 EXCEPTION
 WHEN OTHERS THEN
     ROLLBACK;
-    RAISE_APPLICATION_ERROR(bug.app_exception_code, 'SAVE_CONTEXTS_FAILED', TRUE);
+    RAISE_APPLICATION_ERROR(bug.app_exception_code, 'SAVE_SESSION_FAILED', TRUE);
 END;
 ```
 </p></details>
@@ -72,38 +62,32 @@ END;
 #### Signature (2) <!-- desc_spec($this, 2) -->
 
 ```sql
-PROCEDURE save_contexts (
+PROCEDURE update_session (
     in_log_id           logs.log_id%TYPE
 );
 ```
 <!-- END -->
 
 <!-- desc_body($this, 2) -->
-<details><summary>Show code (23 lines)</summary><p>
+<details><summary>Show code (17 lines)</summary><p>
 
 ```sql
-PROCEDURE save_contexts (
+PROCEDURE update_session (
     in_log_id           logs.log_id%TYPE
 ) AS
     PRAGMA AUTONOMOUS_TRANSACTION;
 BEGIN
-    bug.log_module(in_log_id);
-
-    -- store new values
-    UPDATE logs e
-    SET e.contexts  = ctx.get_payload(),
-        e.user_id   = ctx.get_user_id()
-    WHERE e.log_id  = in_log_id;
+    ctx.update_session();
     --
-    IF SQL%ROWCOUNT = 0 THEN
-        RAISE NO_DATA_FOUND;
-    END IF;
+    UPDATE logs e
+    SET e.session_id    = recent_session_id
+    WHERE e.log_id      = in_log_id;
     --
     COMMIT;
 EXCEPTION
 WHEN OTHERS THEN
     ROLLBACK;
-    RAISE_APPLICATION_ERROR(bug.app_exception_code, 'SAVE_CONTEXTS_FAILED', TRUE);
+    RAISE_APPLICATION_ERROR(bug.app_exception_code, 'SAVE_SESSION_FAILED', TRUE);
 END;
 ```
 </p></details>
