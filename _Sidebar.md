@@ -6,7 +6,7 @@
 - [`logs`](./tables-logs)
 - [`logs_lobs`](./tables-logs_lobs)
 - [`logs_setup`](./tables-logs_setup)
-- [`contexts`](./tables-contexts)
+- [`sessions`](./tables-sessions)
 
 #### Views
 - [`logs_tree`](./views-logs_tree)
