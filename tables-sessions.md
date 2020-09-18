@@ -1,6 +1,6 @@
-# `contexts` table
+# `sessions` table
 
-Source code: [`contexts`](../blob/master/tables/contexts.sql)
+Source code: [`contexts`](../blob/master/tables/sessions.sql)
 
 Description of table for application contexts storage.
 
@@ -19,7 +19,7 @@ Description of table for application contexts storage.
 
 
 
-#### `contexts.app_id`
+#### `sessions.app_id`
 
 `contexts.app_id` is your APEX application id, if available, retrieved by [`ctx.get_app_id`](./packages-ctx.get_app_id).
 
@@ -27,7 +27,7 @@ Description of table for application contexts storage.
 
 
 
-#### `contexts.user_id`
+#### `sessions.user_id`
 
 `contexts.user_id` is your APEX user id or `SYS_CONTEXT` or database user retrieved by [`ctx.get_user_id`](./packages-ctx.get_user_id).
 
@@ -35,7 +35,7 @@ Description of table for application contexts storage.
 
 
 
-#### `contexts.session_apex`, `contexts.session_db`
+#### `sessions.session_apex`, `sessions.session_db`
 
 Session identifier for both APEX and DB (if available).
 
@@ -43,9 +43,9 @@ Session identifier for both APEX and DB (if available).
 
 
 
-#### `contexts.payload`
+#### `sessions.contexts`
 
-Current application context (`ctx.app_namespace`) names and values stored as a string by [`ctx.get_payload`](./packages-ctx.get_payload).
+Current application context (`ctx.app_namespace`) names and values stored as a string by [`ctx.get_contexts`](./packages-ctx.get_contexts).
 
 <br />
 
@@ -53,8 +53,8 @@ Current application context (`ctx.app_namespace`) names and values stored as a s
 
 ### Retrieving and storing data
 
-To get all data from `contexts` table for current app/user/session use [`ctx.load_contexts`](./packages-ctx.load_contexts).\
-To save/store all current contexts back to the table use [`ctx.save_contexts`](./packages-ctx.save_contexts).
+To get all data from `contexts` table for current app/user/session use [`ctx.load_session`](./packages-ctx.load_session).\
+To save/store all current contexts back to the table use [`ctx.update_session`](./packages-ctx.update_session).
 
 You may want to check [`ctx`](./packages-ctx) package for more functions.
 
