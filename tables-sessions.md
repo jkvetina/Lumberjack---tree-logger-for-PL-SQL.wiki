@@ -1,6 +1,6 @@
 # `sessions` table
 
-Source code: [`contexts`](../blob/master/tables/sessions.sql)
+Source code: [`sessions`](../blob/master/tables/sessions.sql)
 
 Description of table for application contexts storage.
 
