@@ -34,6 +34,7 @@ BEGIN
     -- purge all
     IF in_age < 0 THEN
         EXECUTE IMMEDIATE 'ALTER TABLE logs_lobs DISABLE CONSTRAINT fk_logs_lobs_logs';
+        EXECUTE IMMEDIATE 'TRUNCATE TABLE sessions';
         EXECUTE IMMEDIATE 'TRUNCATE TABLE logs_lobs';
         EXECUTE IMMEDIATE 'TRUNCATE TABLE ' || bug.table_name || ' CASCADE';
         EXECUTE IMMEDIATE 'ALTER TABLE logs_lobs ENABLE CONSTRAINT fk_logs_lobs_logs';

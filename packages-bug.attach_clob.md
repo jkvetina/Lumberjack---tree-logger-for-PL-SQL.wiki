@@ -53,7 +53,7 @@ END;
 
 ```sql
 PROCEDURE attach_clob (
-    in_payload          XMLTYPE,
+    in_payload          CLOB,
     in_lob_name         logs_lobs.lob_name%TYPE     := NULL,
     in_log_id           logs_lobs.log_id%TYPE       := NULL
 );
@@ -65,7 +65,7 @@ PROCEDURE attach_clob (
 
 ```sql
 PROCEDURE attach_clob (
-    in_payload          XMLTYPE,
+    in_payload          CLOB,
     in_lob_name         logs_lobs.lob_name%TYPE     := NULL,
     in_log_id           logs_lobs.log_id%TYPE       := NULL
 ) AS
@@ -75,7 +75,7 @@ BEGIN
     --
     rec.log_id          := log_id.NEXTVAL;
     rec.log_parent      := NVL(in_log_id, recent_log_id);
-    rec.payload_clob    := in_payload.GETCLOBVAL();
+    rec.payload_clob    := in_payload;
     rec.lob_name        := in_lob_name;
     rec.lob_length      := DBMS_LOB.GETLENGTH(rec.payload_clob);
     --

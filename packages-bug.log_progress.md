@@ -45,7 +45,7 @@ BEGIN
         FROM logs e
         WHERE e.log_id = rec.log_parent;
         --
-        rec.scn             := DBMS_APPLICATION_INFO.SET_SESSION_LONGOPS_NOHINT;    -- rindex
+        rec.message         := DBMS_APPLICATION_INFO.SET_SESSION_LONGOPS_NOHINT;    -- rindex
         rec.log_parent      := rec.log_id;  -- create fresh child
         rec.log_id          := log_id.NEXTVAL;
         rec.flag            := bug.flag_longops;
@@ -61,7 +61,7 @@ BEGIN
 
     -- update progress for system views
     DBMS_APPLICATION_INFO.SET_SESSION_LONGOPS (
-        rindex          => rec.scn,
+        rindex          => rec.message,
         slno            => slno,
         op_name         => rec.module_name,     -- 64 chars
         target_desc     => rec.action_name,     -- 32 chars
@@ -82,7 +82,7 @@ BEGIN
 
     -- update progress in log
     UPDATE logs e
-    SET e.scn           = rec.scn,
+    SET e.message       = rec.message,
         e.arguments     = ROUND(in_progress * 100, 2) || '%',
         e.timer         = rec.timer
     WHERE e.log_id      = rec.log_id;
