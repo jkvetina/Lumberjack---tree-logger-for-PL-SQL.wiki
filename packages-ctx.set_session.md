@@ -1,7 +1,7 @@
-# `ctx.set_user_id`
+# `ctx.set_session`
 
-Repository spec: [`ctx.set_user_id`](../blob/master/packages/ctx.spec.sql#set_user_id),
-body: [`ctx.set_user_id`](../blob/master/packages/ctx.sql#set_user_id)
+Repository spec: [`ctx.set_session`](../blob/master/packages/ctx.spec.sql#set_session),
+body: [`ctx.set_session`](../blob/master/packages/ctx.sql#set_session)
 
 This is a trusted procedure. There is no user verification. If you set a user_id, it is set.
 
@@ -122,14 +122,14 @@ BEGIN
     bug.log_module();
 
     -- option a) clear all contexts
-    -- you cant use ctx.save_contexts without proper user_id
-    ctx.set_user_id();
+    -- you cant use ctx.update_session without proper user_id
+    ctx.clear_session();
 
     -- option b) set user_id and clear all contexts
-    ctx.set_user_id('JKVETINA', '');
+    ctx.set_session('JKVETINA', in_contexts => NULL);
 
     -- option c) set user_id and load contexts from previous session
-    ctx.set_user_id('JKVETINA');
+    ctx.set_session('JKVETINA');
 
     -- your code
     NULL;
