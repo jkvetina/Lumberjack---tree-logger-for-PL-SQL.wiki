@@ -23,6 +23,14 @@ Description of table for application contexts storage.
 
 
 
+#### `sessions.session_id`
+
+`sessions.session_id` is generated via [`session_id`](../blob/master/sequences/session_id.sql) sequence.
+
+<br />
+
+
+
 #### `sessions.app_id`
 
 `contexts.app_id` is your APEX application id, if available, retrieved by [`ctx.get_app_id`](./packages-ctx.get_app_id).
