@@ -7,9 +7,11 @@
 @./tables/logs.sql.sql
 @./tables/logs_lobs.sql
 @./tables/logs_setup.sql
-@./tables/contexts.sql
+@./tables/users.sql
+@./tables/sessions.sql
 --
 @./sequences/log_id.sql
+@./sequences/session_id.sql
 
 --
 -- 2. create packages and procedures
