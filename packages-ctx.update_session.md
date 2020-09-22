@@ -1,7 +1,7 @@
-# `ctx.save_contexts`
+# `ctx.update_session`
 
-Repository spec: [`ctx.save_contexts`](../blob/master/packages/ctx.spec.sql#save_contexts),
-body: [`ctx.save_contexts`](../blob/master/packages/ctx.sql#save_contexts)
+Repository spec: [`ctx.update_session`](../blob/master/packages/ctx.spec.sql#update_session),
+body: [`ctx.update_session`](../blob/master/packages/ctx.sql#update_session)
 
 This procedure stores current contexts into [`contexts`](./tables-contexts) table.
 
