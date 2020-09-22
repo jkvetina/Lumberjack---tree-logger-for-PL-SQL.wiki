@@ -17,7 +17,7 @@ PROCEDURE update_session;
 <!-- END -->
 
 <!-- desc_body($this, 1) -->
-<details><summary>Show code (32 lines)</summary><p>
+<details><summary>Show code (33 lines)</summary><p>
 
 ```sql
 PROCEDURE update_session
@@ -26,23 +26,24 @@ AS
     --
     rec                 sessions%ROWTYPE;
     --
-    -- dont call BUG package from this module
+    -- DONT CALL BUG PACKAGE FROM THIS MODULE
     --
 BEGIN
     rec.session_id      := session_id.NEXTVAL;
     recent_session_id   := rec.session_id;
     --
     rec.user_id         := ctx.get_user_id();
-    rec.app_id          := NVL(ctx.get_app_id(),    0);
-    rec.page_id         := NVL(ctx.get_page_id(),   0);
+    rec.app_id          := NVL(ctx.get_app_id(),        0);
+    rec.page_id         := NVL(ctx.get_page_id(),       0);
     rec.session_db      := NVL(ctx.get_session_db(),    0);
     rec.session_apex    := NVL(ctx.get_session_apex(),  0);
     rec.contexts        := ctx.get_contexts();
-    rec.apex_globals    := ctx.get_apex_globals();
-    rec.apex_locals     := ctx.get_apex_locals();
     rec.created_at      := SYSTIMESTAMP;
     --
-    --bug.log_module(rec.session_id, rec.user_id, rec.app_id, rec.page_id, rec.session_db, rec.session_apex);
+    IF rec.page_id > 0 THEN
+        rec.apex_globals    := ctx.get_apex_globals();
+        rec.apex_locals     := ctx.get_apex_locals();
+    END IF;
 
     -- store new values
     INSERT INTO sessions VALUES rec;

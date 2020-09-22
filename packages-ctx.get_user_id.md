@@ -23,8 +23,8 @@ FUNCTION get_user_id
 RETURN sessions.user_id%TYPE AS
 BEGIN
     RETURN NVL(NULLIF(
-        COALESCE (
-            SYS_CONTEXT('APEX$SESSION', 'APP_USER'),            -- APEX first, because it is more reliable
+        COALESCE (                                              -- APEX first, because it is more reliable
+            SYS_CONTEXT('APEX$SESSION', 'APP_USER'),            -- APEX_APPLICATION.G_USER
             SYS_CONTEXT(ctx.app_namespace, ctx.app_user_attr),
             ctx.app_user
         ),

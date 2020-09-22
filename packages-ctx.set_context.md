@@ -20,7 +20,7 @@ PROCEDURE set_context (
 <!-- END -->
 
 <!-- desc_body($this, 1) -->
-<details><summary>Show code (29 lines)</summary><p>
+<details><summary>Show code (33 lines)</summary><p>
 
 ```sql
 PROCEDURE set_context (
@@ -28,6 +28,10 @@ PROCEDURE set_context (
     in_value    VARCHAR2        := NULL
 ) AS
 BEGIN
+    IF SYS_CONTEXT(ctx.app_namespace, ctx.app_user_attr) IS NULL THEN
+        RAISE_APPLICATION_ERROR(bug.app_exception_code, 'SET_CTX_USER_ID', TRUE);
+    END IF;
+    --
     IF in_name LIKE '%\_\_' ESCAPE '\' OR in_name IS NULL THEN
         RAISE_APPLICATION_ERROR(bug.app_exception_code, 'SET_CTX_FORBIDDEN', TRUE);
     END IF;
@@ -70,7 +74,7 @@ PROCEDURE set_context (
 <!-- END -->
 
 <!-- desc_body($this, 2) -->
-<details><summary>Show code (16 lines)</summary><p>
+<details><summary>Show code (20 lines)</summary><p>
 
 ```sql
 PROCEDURE set_context (
@@ -79,6 +83,10 @@ PROCEDURE set_context (
 ) AS
     str_value   VARCHAR2(30);
 BEGIN
+    IF SYS_CONTEXT(ctx.app_namespace, ctx.app_user_attr) IS NULL THEN
+        RAISE_APPLICATION_ERROR(bug.app_exception_code, 'SET_CTX_DATE_USER_ID', TRUE);
+    END IF;
+    --
     str_value := TO_CHAR(in_value, ctx.format_date_time);
     --
     ctx.set_context (

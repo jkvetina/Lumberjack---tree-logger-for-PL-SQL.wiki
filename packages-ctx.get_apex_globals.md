@@ -30,7 +30,7 @@ BEGIN
                 WITHIN GROUP (ORDER BY s.attribute)
         INTO out_items
         FROM apex_application_items t
-        WHERE t.application_id = NV('APP_ID');
+        WHERE t.application_id = ctx.get_app_id();
     $END    
     --
     RETURN out_items;

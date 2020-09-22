@@ -23,7 +23,7 @@ FUNCTION get_page_id
 RETURN sessions.page_id%TYPE AS
 BEGIN
     $IF $$APEX_INSTALLED $THEN
-        RETURN NV('APP_PAGE_ID');
+        RETURN APEX_APPLICATION.G_FLOW_STEP_ID;
     $ELSE
         RETURN NULL;
     $END    

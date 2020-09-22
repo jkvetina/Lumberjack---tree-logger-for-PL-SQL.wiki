@@ -30,8 +30,8 @@ BEGIN
                 WITHIN GROUP (ORDER BY s.attribute)
         INTO out_items
         FROM apex_application_page_items t
-        WHERE t.application_id  = NV('APP_ID')
-            AND t.page_id       = NV('APP_PAGE_ID');
+        WHERE t.application_id  = ctx.get_app_id()
+            AND t.page_id       = ctx.get_page_id();
     $END    
     --
     RETURN out_items;

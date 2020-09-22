@@ -10,23 +10,15 @@ body: [`ctx.clear_session`](../blob/master/packages/ctx.sql#clear_session)
 #### Signature <!-- SIGNATURE -->
 
 ```sql
-PROCEDURE init__
-ACCESSIBLE BY (
-    PACKAGE ctx,
-    PACKAGE ctx_ut
-);
+PROCEDURE clear_session;
 ```
 <!-- END -->
 
 <!-- SOURCE_CODE -->
-<details><summary>Show code (16 lines)</summary><p>
+<details><summary>Show code (12 lines)</summary><p>
 
 ```sql
-PROCEDURE init__
-ACCESSIBLE BY (
-    PACKAGE ctx,
-    PACKAGE ctx_ut
-) AS
+PROCEDURE clear_session AS
 BEGIN
     DBMS_SESSION.CLEAR_ALL_CONTEXT(ctx.app_namespace);
     DBMS_SESSION.CLEAR_IDENTIFIER();
