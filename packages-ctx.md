@@ -32,7 +32,23 @@ Best way to start is with [`sessions`](./tables-sessions) table.
 
 
 
-### Basic functionality
+### Getters for `bug` package
+
+| Module name | Type | IN | Lines | Description |
+| :---------- | :--: | -: | ----: | :---------- |
+| [`get_user_id`](./packages-ctx.get_user_id)&nbsp;<sup title="Overload"></sup> | F |  | 11 | Returns current user id (APEX, SYS_CONTEXT, DB...) |
+| [`get_app_id`](./packages-ctx.get_app_id)&nbsp;<sup title="Overload"></sup> | F |  | 9 | Returns APEX application id |
+| [`get_page_id`](./packages-ctx.get_page_id)&nbsp;<sup title="Overload"></sup> | F |  | 9 | Returns APEX page id |
+| [`get_session_db`](./packages-ctx.get_session_db)&nbsp;<sup title="Overload"></sup> | F |  | 17 | Returns database session id |
+| [`get_session_apex`](./packages-ctx.get_session_apex)&nbsp;<sup title="Overload"></sup> | F |  | 5 | Returns APEX session id |
+| [`get_session_id`](./packages-ctx.get_session_id)&nbsp;<sup title="Overload"></sup> | F |  | 5 | Returns recent `session_id` from `sessions` table |
+| [`get_client_id`](./packages-ctx.get_client_id)&nbsp;<sup title="Overload"></sup> | F | 1 | 9 | Returns client_id for `DBMS_SESSION` |
+
+<br />
+
+
+
+### Context functionality
 
 | Module name | Type | IN | Lines | Description |
 | :---------- | :--: | -: | ----: | :---------- |
@@ -41,22 +57,6 @@ Best way to start is with [`sessions`](./tables-sessions) table.
 | [`get_context_date`](./packages-ctx.get_context_date)&nbsp;<sup title="Overload"></sup> | F | 2 | 15 | Returns desired app context as `DATE` |
 | [`set_context`](./packages-ctx.set_context)&nbsp;<sup title="Overload">1</sup> | P | 2 | 33 | Set application context value |
 | [`set_context`](./packages-ctx.set_context)&nbsp;<sup title="Overload">2</sup> | P | 2 | 20 | Set application context value (date) |
-
-<br />
-
-
-
-### Getters for `bug` package
-
-| Module name | Type | IN | Lines | Description |
-| :---------- | :--: | -: | ----: | :---------- |
-| [`get_user_id`](./packages-ctx.get_user_id)&nbsp;<sup title="Overload"></sup> | F |  | 11 | Returns current user id (APEX user, CONTEXT user, DB user..., whatever fits your needs) |
-| [`get_app_id`](./packages-ctx.get_app_id)&nbsp;<sup title="Overload"></sup> | F |  | 9 | Returns APEX application id |
-| [`get_page_id`](./packages-ctx.get_page_id)&nbsp;<sup title="Overload"></sup> | F |  | 9 | Returns APEX page id |
-| [`get_session_db`](./packages-ctx.get_session_db)&nbsp;<sup title="Overload"></sup> | F |  | 17 | Returns database session id |
-| [`get_session_apex`](./packages-ctx.get_session_apex)&nbsp;<sup title="Overload"></sup> | F |  | 5 | Returns APEX session id |
-| [`get_session_id`](./packages-ctx.get_session_id)&nbsp;<sup title="Overload"></sup> | F |  | 5 | Returns recent session_id |
-| [`get_client_id`](./packages-ctx.get_client_id)&nbsp;<sup title="Overload"></sup> | F | 1 | 9 | Returns client_id for `DBMS_SESSION` |
 
 <br />
 
