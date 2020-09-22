@@ -25,7 +25,15 @@ Description of table for application contexts storage.
 
 #### `sessions.session_id`
 
-`sessions.session_id` is generated via [`session_id`](../blob/master/sequences/session_id.sql) sequence.
+`sessions.session_id` is generated via [`session_id`](../blob/master/sequences/session_id.sql) sequence, retrieved by [`ctx.get_session_id`](./packages-ctx.get_session_id).
+
+<br />
+
+
+
+#### `sessions.user_id`
+
+`contexts.user_id` is your APEX user id or `SYS_CONTEXT` or database user retrieved by [`ctx.get_user_id`](./packages-ctx.get_user_id).
 
 <br />
 
@@ -39,9 +47,9 @@ Description of table for application contexts storage.
 
 
 
-#### `sessions.user_id`
+#### `sessions.page_id`
 
-`contexts.user_id` is your APEX user id or `SYS_CONTEXT` or database user retrieved by [`ctx.get_user_id`](./packages-ctx.get_user_id).
+`contexts.page_id` is your APEX application page id, if available, retrieved by [`ctx.get_page_id`](./packages-ctx.get_page_id).
 
 <br />
 
