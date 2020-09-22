@@ -1,4 +1,4 @@
-# Install guide draft
+# Install guide
 
 ```
 --
