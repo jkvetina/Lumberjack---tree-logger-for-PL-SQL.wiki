@@ -1,7 +1,7 @@
-# `ctx.init__`
+# `ctx.clear_session`
 
-Repository spec: [`ctx.init__`](../blob/master/packages/ctx.spec.sql#init__),
-body: [`ctx.init__`](../blob/master/packages/ctx.sql#init__)
+Repository spec: [`ctx.clear_session`](../blob/master/packages/ctx.spec.sql#clear_session),
+body: [`ctx.clear_session`](../blob/master/packages/ctx.sql#clear_session)
 
 <br />
 
