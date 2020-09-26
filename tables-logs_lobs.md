@@ -7,12 +7,12 @@ Description of table which holds large objects related to existing `logs` record
 <!-- TABLE -->
 | ID | Column name                    | Data type        | NN  | PK  | Comment |
 | -: | :----------------------------- | :--------------- | :-: | :-: | :------ |
-|  1 | LOG_ID                         | NUMBER           | Y | Y | ID to have multiple LOBs attached to single row in LOGS |
-|  2 | LOG_PARENT                     | NUMBER           | Y | N | Referenced log_id in LOBS table |
-|  3 | LOB_NAME                       | VARCHAR2(255)    | N | N | Optional name of the object/file |
-|  4 | LOB_LENGTH                     | NUMBER           | N | N | Length in bytes |
-|  5 | PAYLOAD_BLOB                   | BLOB             | N | N | BLOB payload |
-|  6 | PAYLOAD_CLOB                   | CLOB             | N | N | CLOB payload |
+|  1 | `log_id`                         | NUMBER           | Y | Y | ID to have multiple LOBs attached to single row in LOGS |
+|  2 | `log_parent`                     | NUMBER           | Y | N | Referenced log_id in LOBS table |
+|  3 | `lob_name`                       | VARCHAR2(255)    | N | N | Optional name of the object/file |
+|  4 | `lob_length`                     | NUMBER           | N | N | Length in bytes |
+|  5 | `payload_blob`                   | BLOB             | N | N | BLOB payload |
+|  6 | `payload_clob`                   | CLOB             | N | N | CLOB payload |
 <!-- END -->
 
 <br />

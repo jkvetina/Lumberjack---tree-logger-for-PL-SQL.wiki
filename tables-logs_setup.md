@@ -7,13 +7,13 @@ Description of table which is used to adjust what is logged and what not.
 <!-- TABLE -->
 | ID | Column name                    | Data type        | NN  | PK  | Comment |
 | -: | :----------------------------- | :--------------- | :-: | :-: | :------ |
-|  1 | USER_ID                        | VARCHAR2(30)     | N | N | User ID; `NULL` or `%` for any user |
-|  2 | APP_ID                         | NUMBER(4)        | N | N | App ID; `0` for no APEX, `NULL` for any app |
-|  3 | PAGE_ID                        | NUMBER(6)        | N | N | APEX page ID; `NULL` for any page |
-|  4 | FLAG                           | CHAR(1)          | N | N | Flag to differentiate logs; `NULL` for any flag |
-|  5 | MODULE_NAME                    | VARCHAR2(30)     | N | N | Module name; `NULL` for any module |
-|  6 | TRACK                          | CHAR(1)          | Y | N | `Y` = track; `N` = dont track; `Y` > `N` |
-|  7 | PROFILER                       | CHAR(1)          | Y | N | `Y` = start DBMS_PROFILER |
+|  1 | `user_id`                        | VARCHAR2(30)     | N | N | User ID; `NULL` or `%` for any user |
+|  2 | `app_id`                         | NUMBER(4)        | N | N | App ID; `0` for no APEX, `NULL` for any app |
+|  3 | `page_id`                        | NUMBER(6)        | N | N | APEX page ID; `NULL` for any page |
+|  4 | `flag`                           | CHAR(1)          | N | N | Flag to differentiate logs; `NULL` for any flag |
+|  5 | `module_name`                    | VARCHAR2(30)     | N | N | Module name; `NULL` for any module |
+|  6 | `track`                          | CHAR(1)          | Y | N | `Y` = track; `N` = dont track; `Y` > `N` |
+|  7 | `profiler`                       | CHAR(1)          | Y | N | `Y` = start DBMS_PROFILER |
 <!-- END -->
 
 You can adjust tracking for specific users, flags and/or modules by using blacklisted or whitelisted records.\
