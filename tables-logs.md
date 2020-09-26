@@ -8,19 +8,19 @@ Description of main table with daily partitions based on `create_at` column.
 | ID | Column name                    | Data type        | NN  | PK  | Comment |
 | -: | :----------------------------- | :--------------- | :-: | :-: | :------ |
 |  1 | `log_id`                         | NUMBER           | Y | Y | Log ID generated from `LOG_ID` sequence |
-|  2 | `log_parent`                     | NUMBER           | N | N | Parent log record; dont use FK to avoid deadlocks |
-|  3 | `user_id`                        | VARCHAR2(30)     | Y | N | User ID |
-|  4 | `app_id`                         | NUMBER(4)        | Y | N | APEX Application ID |
-|  5 | `page_id`                        | NUMBER(6)        | Y | N | APEX Application PAGE ID |
-|  6 | `flag`                           | CHAR(1)          | Y | N | Type of error listed in `bug` package specification; FK missing for performance reasons |
-|  7 | `action_name`                    | VARCHAR2(32)     | Y | N | Action name to distinguish position in module or use it as warning/error names |
-|  8 | `module_name`                    | VARCHAR2(64)     | Y | N | Module name (procedure or function name) |
-|  9 | `module_line`                    | NUMBER(8)        | Y | N | Line in the module |
-| 10 | `arguments`                      | VARCHAR2(1000)   | N | N | Arguments passed to module |
-| 11 | `message`                        | VARCHAR2(4000)   | N | N | Formatted call stack, error stack or query with DML error |
-| 12 | `session_id`                     | NUMBER           | N | N |  |
-| 13 | `timer`                          | VARCHAR2(15)     | N | N | Timer for current row in seconds |
-| 14 | `created_at`                     | TIMESTAMP        | Y | N | Timestamp of creation |
+|  2 | `log_parent`                     | NUMBER           | Y |  | Parent log record; dont use FK to avoid deadlocks |
+|  3 | `user_id`                        | VARCHAR2(30)     | Y |  | User ID |
+|  4 | `app_id`                         | NUMBER(4)        | Y |  | APEX Application ID |
+|  5 | `page_id`                        | NUMBER(6)        | Y |  | APEX Application PAGE ID |
+|  6 | `flag`                           | CHAR(1)          | Y |  | Type of error listed in `bug` package specification; FK missing for performance reasons |
+|  7 | `action_name`                    | VARCHAR2(32)     | Y |  | Action name to distinguish position in module or use it as warning/error names |
+|  8 | `module_name`                    | VARCHAR2(64)     | Y |  | Module name (procedure or function name) |
+|  9 | `module_line`                    | NUMBER(8)        | Y |  | Line in the module |
+| 10 | `arguments`                      | VARCHAR2(1000)   | Y |  | Arguments passed to module |
+| 11 | `message`                        | VARCHAR2(4000)   | Y |  | Formatted call stack, error stack or query with DML error |
+| 12 | `session_id`                     | NUMBER           | Y |  |  |
+| 13 | `timer`                          | VARCHAR2(15)     | Y |  | Timer for current row in seconds |
+| 14 | `created_at`                     | TIMESTAMP        | Y |  | Timestamp of creation |
 <!-- END -->
 
 <br />

@@ -5,14 +5,14 @@ Source code: [`logs_lobs`](../blob/master/tables/logs_lobs.sql)
 Description of table which holds large objects related to existing `logs` record (via `parent_log` column).
 
 <!-- TABLE -->
-| ID | Column name                    | Data type        | NN  | PK  | Comment |
-| -: | :----------------------------- | :--------------- | :-: | :-: | :------ |
-|  1 | `log_id`                         | NUMBER           | Y | Y | ID to have multiple LOBs attached to single row in LOGS |
-|  2 | `log_parent`                     | NUMBER           | Y | N | Referenced log_id in LOBS table |
-|  3 | `lob_name`                       | VARCHAR2(255)    | N | N | Optional name of the object/file |
-|  4 | `lob_length`                     | NUMBER           | N | N | Length in bytes |
-|  5 | `payload_blob`                   | BLOB             | N | N | BLOB payload |
-|  6 | `payload_clob`                   | CLOB             | N | N | CLOB payload |
+| ID | Column name                    | Data type        | NN  | PK  | FK  | Comment |
+| -: | :----------------------------- | :--------------- | :-: | :-: | :-: | :------ |
+|  1 | `log_id`                         | NUMBER           | Y | Y |  | ID to have multiple LOBs attached to single row in LOGS |
+|  2 | `log_parent`                     | NUMBER           | Y |  | Y | Referenced log_id in LOBS table |
+|  3 | `lob_name`                       | VARCHAR2(255)    | Y |  |  | Optional name of the object/file |
+|  4 | `lob_length`                     | NUMBER           | Y |  |  | Length in bytes |
+|  5 | `payload_blob`                   | BLOB             | Y |  |  | BLOB payload |
+|  6 | `payload_clob`                   | CLOB             | Y |  |  | CLOB payload |
 <!-- END -->
 
 <br />

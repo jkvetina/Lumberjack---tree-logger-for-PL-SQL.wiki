@@ -5,15 +5,15 @@ Source code: [`logs_setup`](../blob/master/tables/logs_setup.sql)
 Description of table which is used to adjust what is logged and what not.
 
 <!-- TABLE -->
-| ID | Column name                    | Data type        | NN  | PK  | Comment |
+| ID | Column name                    | Data type        | NN  | UQ  | Comment |
 | -: | :----------------------------- | :--------------- | :-: | :-: | :------ |
-|  1 | `user_id`                        | VARCHAR2(30)     | N | N | User ID; `NULL` or `%` for any user |
-|  2 | `app_id`                         | NUMBER(4)        | N | N | App ID; `0` for no APEX, `NULL` for any app |
-|  3 | `page_id`                        | NUMBER(6)        | N | N | APEX page ID; `NULL` for any page |
-|  4 | `flag`                           | CHAR(1)          | N | N | Flag to differentiate logs; `NULL` for any flag |
-|  5 | `module_name`                    | VARCHAR2(30)     | N | N | Module name; `NULL` for any module |
-|  6 | `track`                          | CHAR(1)          | Y | N | `Y` = track; `N` = dont track; `Y` > `N` |
-|  7 | `profiler`                       | CHAR(1)          | Y | N | `Y` = start DBMS_PROFILER |
+|  1 | `user_id`                        | VARCHAR2(30)     | Y | Y | User ID; `NULL` or `%` for any user |
+|  2 | `app_id`                         | NUMBER(4)        | Y | Y | App ID; `0` for no APEX, `NULL` for any app |
+|  3 | `page_id`                        | NUMBER(6)        | Y | Y | APEX page ID; `NULL` for any page |
+|  4 | `flag`                           | CHAR(1)          | Y | Y | Flag to differentiate logs; `NULL` for any flag |
+|  5 | `module_name`                    | VARCHAR2(30)     | Y | Y | Module name; `NULL` for any module |
+|  6 | `track`                          | CHAR(1)          | Y |  | `Y` = track; `N` = dont track; `Y` > `N` |
+|  7 | `profiler`                       | CHAR(1)          | Y |  | `Y` = start DBMS_PROFILER |
 <!-- END -->
 
 You can adjust tracking for specific users, flags and/or modules by using blacklisted or whitelisted records.\
