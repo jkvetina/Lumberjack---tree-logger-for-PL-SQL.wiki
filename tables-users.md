@@ -15,7 +15,7 @@ Description of table for list of users.
 
 
 
-#### sessions.user_id
+### sessions.user_id
 
 `users.user_id` is user id retrieved by `ctx.get_user_id` and used in `sessions.user_id` and `log.user_id` columns.
 
