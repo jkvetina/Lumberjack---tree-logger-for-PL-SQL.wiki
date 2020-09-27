@@ -25,14 +25,14 @@ WHERE ROWNUM = 0;
 #### View description
 
 <!-- TABLE -->
-| ID | Column name                    | Data type        | NN  | Comment |
-| -: | :----------------------------- | :--------------- | :-: | :------ |
-|  1 | `log_id`                         | NUMBER           | Y | Related log_id from logs table |
-|  2 | `action`                         | CHAR(1)          | Y | I, U, D as DML action/operation |
-|  3 | `table_name`                     | CHAR(1)          | Y | Table name where error occured |
-|  4 | `table_rowid`                    | CHAR(6)          | Y | ROWID from target table |
-|  5 | `dml_rowid`                      | ROWID            | Y | ROWID from DML ERR table |
-|  6 | `err_message`                    | CHAR(1)          | Y | Error message |
+| ID | Column name                    | Data type        | Comment |
+| -: | :----------------------------- | :--------------- | :------ |
+|  1 | `log_id`                         | NUMBER           | Related log_id from logs table |
+|  2 | `action`                         | CHAR(1)          | I, U, D as DML action/operation |
+|  3 | `table_name`                     | CHAR(1)          | Table name where error occured |
+|  4 | `table_rowid`                    | CHAR(6)          | ROWID from target table |
+|  5 | `dml_rowid`                      | ROWID            | ROWID from DML ERR table |
+|  6 | `err_message`                    | CHAR(1)          | Error message |
 <!-- END -->
 <br />
 

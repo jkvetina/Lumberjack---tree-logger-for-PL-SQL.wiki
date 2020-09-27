@@ -44,15 +44,15 @@ Check [`logs_profiler`](./views-logs_profiler) for examples.
 #### View description
 
 <!-- TABLE -->
-| ID | Column name                    | Data type        | NN  | Comment |
-| -: | :----------------------------- | :--------------- | :-: | :------ |
-|  1 | `package_name`                   | VARCHAR2(128)    | Y | Package name |
-|  2 | `module_name`                    | VARCHAR2(128)    | Y | Module name |
-|  3 | `module_type`                    | VARCHAR2(18)     | Y | Module type (function/procedure) |
-|  4 | `overload`                       | NUMBER           | Y | Overload ID |
-|  5 | `total_calls`                    | NUMBER           | Y | Number of occurences/calls |
-|  6 | `total_time`                     | NUMBER           | Y | Time spent on module |
-|  7 | `module_perc`                    | NUMBER           | Y | Percentage of total time spent on module |
+| ID | Column name                    | Data type        | Comment |
+| -: | :----------------------------- | :--------------- | :------ |
+|  1 | `package_name`                   | VARCHAR2(128)    | Package name |
+|  2 | `module_name`                    | VARCHAR2(128)    | Module name |
+|  3 | `module_type`                    | VARCHAR2(18)     | Module type (function/procedure) |
+|  4 | `overload`                       | NUMBER           | Overload ID |
+|  5 | `total_calls`                    | NUMBER           | Number of occurences/calls |
+|  6 | `total_time`                     | NUMBER           | Time spent on module |
+|  7 | `module_perc`                    | NUMBER           | Percentage of total time spent on module |
 <!-- END -->
 <br />
 

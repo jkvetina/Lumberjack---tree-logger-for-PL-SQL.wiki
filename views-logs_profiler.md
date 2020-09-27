@@ -67,23 +67,23 @@ WHERE p.runid           = x.profiler_id
 #### View description
 
 <!-- TABLE -->
-| ID | Column name                    | Data type        | NN  | Comment |
-| -: | :----------------------------- | :--------------- | :-: | :------ |
-|  1 | `name`                           | VARCHAR2(128)    | Y | Object name |
-|  2 | `type`                           | VARCHAR2(12)     | Y | Object type |
-|  3 | `line`                           | NUMBER           | Y | Line in source code |
-|  4 | `module_name`                    | VARCHAR2(128)    | Y |  |
-|  5 | `module_type`                    | VARCHAR2(18)     | Y |  |
-|  6 | `overload`                       | NUMBER           | Y |  |
-|  7 | `total_calls`                    | NUMBER           | Y | Number of occurences/calls |
-|  8 | `total_time`                     | NUMBER           | Y | Time spent on module |
-|  9 | `max_time`                       | NUMBER           | Y | Time spent on one iteration |
-| 10 | `block`                          | NUMBER           | Y | Block from coverage |
-| 11 | `col`                            | NUMBER           | Y | Column from source line |
-| 12 | `covered`                        | NUMBER(1)        | Y | Covered flag |
-| 13 | `source_line`                    | VARCHAR2(4000)   | Y | Source line |
-| 14 | `profiler_id`                    | NUMBER           | Y | Profiler ID |
-| 15 | `coverage_id`                    | NUMBER           | Y | Coverage ID |
+| ID | Column name                    | Data type        | Comment |
+| -: | :----------------------------- | :--------------- | :------ |
+|  1 | `name`                           | VARCHAR2(128)    | Object name |
+|  2 | `type`                           | VARCHAR2(12)     | Object type |
+|  3 | `line`                           | NUMBER           | Line in source code |
+|  4 | `module_name`                    | VARCHAR2(128)    |  |
+|  5 | `module_type`                    | VARCHAR2(18)     |  |
+|  6 | `overload`                       | NUMBER           |  |
+|  7 | `total_calls`                    | NUMBER           | Number of occurences/calls |
+|  8 | `total_time`                     | NUMBER           | Time spent on module |
+|  9 | `max_time`                       | NUMBER           | Time spent on one iteration |
+| 10 | `block`                          | NUMBER           | Block from coverage |
+| 11 | `col`                            | NUMBER           | Column from source line |
+| 12 | `covered`                        | NUMBER(1)        | Covered flag |
+| 13 | `source_line`                    | VARCHAR2(4000)   | Source line |
+| 14 | `profiler_id`                    | NUMBER           | Profiler ID |
+| 15 | `coverage_id`                    | NUMBER           | Coverage ID |
 <!-- END -->
 <br />
 
