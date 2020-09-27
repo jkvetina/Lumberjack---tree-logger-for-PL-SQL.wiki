@@ -118,7 +118,7 @@ END;
 ```
 
 
-#### 2) check `contexts` table
+#### 2) check `sessions` table
 
 ```sql
 SELECT s.*
