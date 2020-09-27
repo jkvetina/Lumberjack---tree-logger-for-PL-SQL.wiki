@@ -83,9 +83,7 @@ BEGIN
     --sess.clear_session('JKVETINA');  -- to retain or set user_id
 END;
 /
-```
-
-```sql
+--
 SELECT * FROM session_context ORDER BY 1, 2;
 ```
 
