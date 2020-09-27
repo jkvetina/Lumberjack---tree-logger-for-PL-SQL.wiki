@@ -1,4 +1,4 @@
-# BUG - PL/SQL logger & debugger
+# Lumberjack - tree logger for PL/SQL
 
 ## Simple to use yet powerful
 
@@ -8,17 +8,17 @@ simple arguments passing and many interesting features.
 
 ### Some features
 
-- automatic scope recognition and tree building; see demo below and [`bug.log_module`](./packages-bug.log_module)
-- simple arguments passing; see demo below and [`bug.log_module`](./packages-bug.log_module)
+- automatic scope recognition and tree building; see demo below and [`tree.log_module`](./packages-tree.log_module)
+- simple arguments passing; see demo below and [`tree.log_module`](./packages-tree.log_module)
 - tracking setup in a table (what, where, who); see [`logs_setup`](./tables-logs_setup) table
 - DML errors linked to proper log record with passed args; see [`logs_dml_errors`](./views-logs_dml_errors) view
-- LOBs linked to proper log record; see [`bug.attach_clob`](./packages-bug.attach_clob) and [`bug.attach_blob`](./packages-bug.attach_blob)
-- support scheduler and context passing; see [`bug.log_scheduler`](./packages-bug.log_scheduler) and [`bug.start_scheduler`](./packages-bug.start_scheduler)
+- LOBs linked to proper log record; see [`tree.attach_clob`](./packages-tree.attach_clob) and [`tree.attach_blob`](./packages-tree.attach_blob)
+- support scheduler and context passing; see [`tree.log_scheduler`](./packages-tree.log_scheduler) and [`tree.start_scheduler`](./packages-tree.start_scheduler)
 - include profiling; see [`logs_profiler`](./views-logs_profiler) and [`logs_profiler_sum`](./views-logs_profiler_sum) views
 - automatic error backtrace on errors
 - environmental and application contexts logging
 - APEX support (apps, pages, items...)
-- automatic purging of old records; see [`bug.purge_old`](./packages-bug.purge_old)
+- automatic purging of old records; see [`tree.purge_old`](./packages-tree.purge_old)
 
 <br />
 
@@ -26,7 +26,7 @@ simple arguments passing and many interesting features.
 
 ### Minimal example
 
-#### 1) mark all your procedures/functions with `bug.log_module`
+#### 1) mark all your procedures/functions with `tree.log_module`
 
 ```sql
 CREATE OR REPLACE PACKAGE BODY demo AS
@@ -37,40 +37,40 @@ CREATE OR REPLACE PACKAGE BODY demo AS
         in_third    NUMBER      := NULL
     ) AS
     BEGIN
-        bug.log_module(in_first, in_second, in_third);  -- MANDATORY call with passed arguments
+        tree.log_module(in_first, in_second, in_third);  -- MANDATORY call with passed arguments
 
         -- your code
-        bug.log_debug('ANY MESSAGE');   -- optional
+        tree.log_debug('ANY MESSAGE');   -- optional
         NULL;
 
         -- wrap up
-        bug.log_result('OK');           -- optional
-        bug.update_timer();             -- optional to track time spend on module
+        tree.log_result('OK');           -- optional
+        tree.update_timer();             -- optional to track time spend on module
     END;
 
 
     PROCEDURE b AS
     BEGIN
-        bug.log_module();               -- MANDATORY
+        tree.log_module();               -- MANDATORY
 
-        bug.log_debug('ANY MESSAGE');   -- optional
+        tree.log_debug('ANY MESSAGE');   -- optional
         NULL;
         --
-        bug.update_timer();             -- optional to track time spend on module
+        tree.update_timer();             -- optional to track time spend on module
     END;
 
 
     PROCEDURE run_both AS
     BEGIN
-        bug.log_module();
+        tree.log_module();
         --
-        bug.log_action('CALLING_A');    -- optional to split long procedures
+        tree.log_action('CALLING_A');    -- optional to split long procedures
         demo.a(1, 2, 3);
         --
-        bug.log_action('CALLING_B');    -- optional
+        tree.log_action('CALLING_B');    -- optional
         demo.b();
         --
-        bug.update_timer();             -- optional to track time spend on module
+        tree.update_timer();             -- optional to track time spend on module
     END;
 
 END;
@@ -82,12 +82,12 @@ END;
 
 ```sql
 BEGIN
-    bug.log_module('ANONYM');               -- MANDATORY
+    tree.log_module('ANONYM');               -- MANDATORY
     --
     demo.run_both();
     --
-    bug.update_timer();                     -- optional
-    bug.set_tree_id(bug.get_root_id());     -- optional to prepare logs_tree view
+    tree.update_timer();                     -- optional
+    tree.set_tree_id(tree.get_root_id());     -- optional to prepare logs_tree view
 END;
 /
 ```
@@ -118,6 +118,6 @@ FROM logs_tree t;
 
 If you like my work, please consider small donation.
 
-[![Paypal](https://www.paypalobjects.com/en_US/i/btn/btn_donate_LG.gif)](https://www.paypal.com/cgi-bin/webscr?cmd=_donations&business=EX68GXSFFWV2S&item_name=BUG+-+PL/SQL+debugger&currency_code=EUR&source=url)
+[![Paypal](https://www.paypalobjects.com/en_US/i/btn/btn_donate_LG.gif)](https://www.paypal.com/cgi-bin/webscr?cmd=_donations&business=EX68GXSFFWV2S&item_name=Lumberjack&currency_code=EUR&source=url)
 
 <br />
