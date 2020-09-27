@@ -192,24 +192,64 @@ END;
 
 ### Minimal example
 
+#### 1) set user_id and some contexts
+
 ```sql
 BEGIN
-    tree.log_module();
+    -- set user_id
+    sess.set_session('JKVETINA', in_contexts => NULL);  -- ignore current contexts
+    --sess.set_session('JKVETINA');                     -- use recent contexts
 
-    -- option a) clear all contexts
-    -- you cant use sess.update_session without proper user_id
-    sess.clear_session();
+    -- set contexts
+    sess.set_context('STRING',   'Hello World');
+    sess.set_context('NUMBER',   3.1415);
+    sess.set_context('DATE',     SYSDATE);
 
-    -- option b) set user_id and clear all contexts
-    sess.set_session('JKVETINA', in_contexts => NULL);
-
-    -- option c) set user_id and load contexts from previous session
-    sess.set_session('JKVETINA');
-
-    -- your code
-    NULL;
+    -- store contexts for another sessions
+    sess.update_session();
 END;
 /
+--
+SELECT * FROM session_context ORDER BY 1, 2;
+--
+SELECT s.session_id, s.contexts, s.created_at
+FROM sessions s
+WHERE s.user_id = 'JKVETINA'
+ORDER BY s.created_at DESC;
+```
+
+
+#### 2) start new session and load recent contexts
+
+```sql
+BEGIN
+    sess.set_session('JKVETINA');
+END;
+/
+--
+SELECT * FROM session_context ORDER BY 1, 2;
+--
+SELECT s.session_id, s.contexts, s.created_at
+FROM sessions s
+WHERE s.user_id = 'JKVETINA'
+ORDER BY s.created_at DESC;
+```
+
+
+#### 3) start new session without recent contexts
+
+```sql
+BEGIN
+    sess.set_session('JKVETINA', in_contexts => NULL);
+END;
+/
+--
+SELECT * FROM session_context ORDER BY 1, 2;
+--
+SELECT s.session_id, s.contexts, s.created_at
+FROM sessions s
+WHERE s.user_id = 'JKVETINA'
+ORDER BY s.created_at DESC;
 ```
 
 <br />
