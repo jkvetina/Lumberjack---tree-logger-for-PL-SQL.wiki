@@ -1,7 +1,7 @@
-# `sess.load_contexts`
+# `sess.load_session`
 
-Repository spec: [`sess.load_contexts`](../blob/master/packages/sess.spec.sql#load_contexts),
-body: [`sess.load_contexts`](../blob/master/packages/sess.sql#load_contexts)
+Repository spec: [`sess.load_session`](../blob/master/packages/sess.spec.sql#load_session),
+body: [`sess.load_session`](../blob/master/packages/sess.sql#load_session)
 
 This procedure retrieves latest payload for requested app/user/session and set it as current.
 
