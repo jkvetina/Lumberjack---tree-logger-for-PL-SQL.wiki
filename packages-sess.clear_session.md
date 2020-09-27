@@ -7,31 +7,35 @@ body: [`sess.clear_session`](../blob/master/packages/sess.sql#clear_session)
 
 
 
-#### Signature <!-- SIGNATURE -->
-
-```sql
-PROCEDURE clear_session;
-```
+#### Signature (1) <!-- desc_spec($this, 1) -->
 <!-- END -->
 
-<!-- SOURCE_CODE -->
-<details><summary>Show code (12 lines)</summary><p>
-
-```sql
-PROCEDURE clear_session AS
-BEGIN
-    DBMS_SESSION.CLEAR_ALL_CONTEXT(sess.app_namespace);
-    DBMS_SESSION.CLEAR_IDENTIFIER();
-    --
-    DBMS_APPLICATION_INFO.SET_MODULE (
-        module_name => NULL,
-        action_name => NULL
-    );
-    --
-    recent_session_id := NULL;
-END;
-```
-</p></details>
+<!-- desc_body($this, 2) -->
 <!-- END -->
 <br />
 
+
+
+#### Signature (2) <!-- desc_spec($this, 2) -->
+<!-- END -->
+
+<!-- desc_body($this, 2) -->
+<!-- END -->
+<br />
+
+
+
+### Minimal example
+
+```sql
+BEGIN
+    sess.clear_session();
+END;
+/
+```
+
+```sql
+SELECT * FROM session_context ORDER BY 1, 2;
+```
+
+<br />
