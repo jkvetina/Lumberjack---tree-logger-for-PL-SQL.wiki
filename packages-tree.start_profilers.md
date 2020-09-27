@@ -17,7 +17,7 @@ PROCEDURE start_profilers (
 <!-- END -->
 
 <!-- SOURCE_CODE -->
-<details><summary>Show code (39 lines)</summary><p>
+<details><summary>Show code (38 lines)</summary><p>
 
 ```sql
 PROCEDURE start_profilers (

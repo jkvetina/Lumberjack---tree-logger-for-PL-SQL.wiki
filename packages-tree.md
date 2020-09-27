@@ -112,7 +112,7 @@ Best way to start is with [`logs`](./tables-logs) table.
 
 | Module name | Type | IN | Lines | Description |
 | :---------- | :--: | -: | ----: | :---------- |
-| [`start_profilers`](./packages-tree.start_profilers)&nbsp;<sup title="Overload"></sup> | P | 1 | 39 | Start profilers |
+| [`start_profilers`](./packages-tree.start_profilers)&nbsp;<sup title="Overload"></sup> | P | 1 | 38 | Start profilers |
 | [`stop_profilers`](./packages-tree.stop_profilers)&nbsp;<sup title="Overload"></sup> | P | 1 | 21 | Stop running profilers |
 
 <br />

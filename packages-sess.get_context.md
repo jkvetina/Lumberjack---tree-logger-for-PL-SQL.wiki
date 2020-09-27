@@ -26,9 +26,9 @@ RETURN VARCHAR2;
 
 ```sql
 FUNCTION get_context (
---
--- @TODO: get_item, _number, _date
---
+    --
+    -- @TODO: get_item, _number, _date
+    --
     in_name     VARCHAR2,
     in_format   VARCHAR2    := NULL,
     in_raise    VARCHAR2    := 'Y'  -- boolean for SQL
