@@ -32,6 +32,14 @@ ORDER SIBLINGS BY e.log_id;
 
 
 
+#### View description
+
+<!-- TABLE -->
+<!-- END -->
+<br />
+
+
+
 ### Minimal example
 
 #### 1) run your code or get `log_id` from `logs` table
