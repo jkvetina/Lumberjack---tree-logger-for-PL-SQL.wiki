@@ -1,7 +1,7 @@
-# `sess.set_session`
+# `sess.create_session`
 
-Repository spec: [`sess.set_session`](../blob/master/packages/sess.spec.sql#set_session),
-body: [`sess.set_session`](../blob/master/packages/sess.sql#set_session)
+Repository spec: [`sess.create_session`](../blob/master/packages/sess.spec.sql#create_session),
+body: [`sess.create_session`](../blob/master/packages/sess.sql#create_session)
 
 This is a trusted procedure. There is no user verification. If you set a user_id, it is set.
 
