@@ -1,7 +1,7 @@
-# `sess.clear_session`
+# `sess.init_session`
 
-Repository spec: [`sess.clear_session`](../blob/master/packages/sess.spec.sql#clear_session),
-body: [`sess.clear_session`](../blob/master/packages/sess.sql#clear_session)
+Repository spec: [`sess.init_session`](../blob/master/packages/sess.spec.sql#init_session),
+body: [`sess.init_session`](../blob/master/packages/sess.sql#init_session)
 
 <br />
 
