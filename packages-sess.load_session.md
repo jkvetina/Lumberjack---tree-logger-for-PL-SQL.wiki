@@ -24,7 +24,7 @@ PROCEDURE load_session (
 <!-- END -->
 
 <!-- SOURCE_CODE -->
-<details><summary>Show code (51 lines)</summary><p>
+<details><summary>Show code (52 lines)</summary><p>
 
 ```sql
 PROCEDURE load_session (
@@ -76,7 +76,8 @@ BEGIN
     $END
 EXCEPTION
 WHEN NO_DATA_FOUND THEN
-    RAISE_APPLICATION_ERROR(tree.app_exception_code, 'LOAD_SESSION_NOT_FOUND', TRUE);
+    tree.log_error('NO_DATA_FOUND');
+    --RAISE_APPLICATION_ERROR(tree.app_exception_code, 'LOAD_SESSION_NOT_FOUND', TRUE);
 END;
 ```
 </p></details>

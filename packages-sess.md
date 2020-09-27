@@ -24,9 +24,8 @@ Best way to start is with [`sessions`](./tables-sessions) table.
 | [`create_session`](./packages-sess.create_session)&nbsp;<sup title="Overload">1</sup> | P | 2 | 29 | Set user_id and contexts from previous session |
 | [`create_session`](./packages-sess.create_session)&nbsp;<sup title="Overload">2</sup> | P | 3 | 25 | Set user_id and apply contexts from `session` table |
 | [`create_session`](./packages-sess.create_session)&nbsp;<sup title="Overload">3</sup> | P | 4 | 59 | Set user_id and mimic requested APEX page with items |
-| [`load_session`](./packages-sess.load_session)&nbsp;<sup title="Overload"></sup> | P | 6 | 51 | Load/get contexts from `sessions` table and set them as current |
-| [`update_session`](./packages-sess.update_session)&nbsp;<sup title="Overload">1</sup> | P |  | 33 | Store current contexts and items to `sessions` table |
-| [`update_session`](./packages-sess.update_session)&nbsp;<sup title="Overload">2</sup> | P | 1 | 17 | Store current contexts and update logs table |
+| [`load_session`](./packages-sess.load_session)&nbsp;<sup title="Overload"></sup> | P | 6 | 52 | Load/get contexts from `sessions` table and set them as current |
+| [`update_session`](./packages-sess.update_session)&nbsp;<sup title="Overload"></sup> | P | 2 | 44 | Store current contexts and items to `sessions` and update `logs` table |
 
 <br />
 

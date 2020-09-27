@@ -26,7 +26,7 @@ ACCESSIBLE BY (
 <!-- END -->
 
 <!-- SOURCE_CODE -->
-<details><summary>Show code (172 lines)</summary><p>
+<details><summary>Show code (166 lines)</summary><p>
 
 ```sql
 FUNCTION log__ (
@@ -146,12 +146,6 @@ BEGIN
     rec.message         := SUBSTR(in_message,   1, tree.length_message);  -- may be overwritten later
     rec.session_id      := sess.get_session_id();
     rec.created_at      := LOCALTIMESTAMP;
-
-    -- fill missing session_id --> this also screws SESS.set_session
-    --IF rec.session_id IS NULL THEN
-    --    sess.update_session();
-    --    rec.session_id  := sess.get_session_id();
-    --END IF;
 
     -- add call stack
     IF SQLCODE != 0 OR INSTR(tree.track_callstack, rec.flag) > 0 OR tree.track_callstack = '%' OR in_parent_id IS NOT NULL THEN

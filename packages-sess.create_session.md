@@ -44,7 +44,7 @@ BEGIN
     );
 
     -- store new values
-    sess.update_session();
+    sess.update_session(in_src => 'C1');
     --
     tree.log_module(in_user_id, in_message);
     --
@@ -91,7 +91,7 @@ BEGIN
     END IF;
 
     -- store new values
-    sess.update_session();
+    sess.update_session(in_src => 'C2');
     --
     tree.log_module(in_user_id, LENGTH(in_contexts), in_message);
     --
@@ -173,7 +173,7 @@ BEGIN
     );
 
     -- store new values
-    sess.update_session();
+    sess.update_session(in_src => 'C3');
     --
     tree.log_module(in_user_id, in_app_id, in_page_id, in_message);
     --

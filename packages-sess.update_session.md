@@ -12,15 +12,21 @@ This procedure stores current contexts into [`contexts`](./tables-contexts) tabl
 #### Signature (1) <!-- desc_spec($this, 1) -->
 
 ```sql
-PROCEDURE update_session;
+PROCEDURE update_session (
+    in_log_id           logs.log_id%TYPE        := NULL,
+    in_src              sessions.src%TYPE       := NULL
+);
 ```
 <!-- END -->
 
 <!-- desc_body($this, 1) -->
-<details><summary>Show code (33 lines)</summary><p>
+<details><summary>Show code (44 lines)</summary><p>
 
 ```sql
-PROCEDURE update_session
+PROCEDURE update_session (
+    in_log_id           logs.log_id%TYPE        := NULL,
+    in_src              sessions.src%TYPE       := NULL
+)
 AS
     PRAGMA AUTONOMOUS_TRANSACTION;
     --
@@ -38,6 +44,7 @@ BEGIN
     rec.session_db      := NVL(sess.get_session_db(),    0);
     rec.session_apex    := NVL(sess.get_session_apex(),  0);
     rec.contexts        := sess.get_contexts();
+    rec.src             := in_src;
     rec.created_at      := SYSTIMESTAMP;
     --
     IF rec.page_id > 0 THEN
@@ -47,6 +54,13 @@ BEGIN
 
     -- store new values
     INSERT INTO sessions VALUES rec;
+    --
+    IF in_log_id IS NOT NULL THEN
+        UPDATE logs e
+        SET e.session_id    = recent_session_id
+        WHERE e.log_id      = in_log_id;
+    END IF;
+    --
     COMMIT;
 EXCEPTION
 WHEN OTHERS THEN
@@ -61,37 +75,9 @@ END;
 
 
 #### Signature (2) <!-- desc_spec($this, 2) -->
-
-```sql
-PROCEDURE update_session (
-    in_log_id           logs.log_id%TYPE
-);
-```
 <!-- END -->
 
 <!-- desc_body($this, 2) -->
-<details><summary>Show code (17 lines)</summary><p>
-
-```sql
-PROCEDURE update_session (
-    in_log_id           logs.log_id%TYPE
-) AS
-    PRAGMA AUTONOMOUS_TRANSACTION;
-BEGIN
-    sess.update_session();
-    --
-    UPDATE logs e
-    SET e.session_id    = recent_session_id
-    WHERE e.log_id      = in_log_id;
-    --
-    COMMIT;
-EXCEPTION
-WHEN OTHERS THEN
-    ROLLBACK;
-    RAISE_APPLICATION_ERROR(tree.app_exception_code, 'SAVE_SESSION_FAILED', TRUE);
-END;
-```
-</p></details>
 <!-- END -->
 <br />
 

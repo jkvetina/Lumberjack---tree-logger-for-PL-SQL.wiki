@@ -16,7 +16,8 @@ Description of table for application contexts storage.
 |  7 | `apex_locals`                    | VARCHAR2(1000)   | Y |  |  |  | APEX local items |
 |  8 | `session_db`                     | NUMBER           | Y |  | Y |  | Database session ID |
 |  9 | `session_apex`                   | NUMBER           | Y |  | Y |  | APEX session ID |
-| 10 | `created_at`                     | TIMESTAMP        | Y |  | Y |  | Timestamp of creation |
+| 10 | `src`                            | VARCHAR2(2)      | Y |  |  |  | Caller to identify source of creation |
+| 11 | `created_at`                     | TIMESTAMP        | Y |  | Y |  | Timestamp of creation |
 <!-- END -->
 
 <br />

@@ -41,7 +41,7 @@ BEGIN
         in_parent_id    => tree.recent_log_id
     );
     --
-    sess.update_session(log_id);                 -- store current contexts and user_id for job
+    sess.update_session(in_log_id => log_id);               -- store current contexts and user_id for job
     --
     DBMS_SCHEDULER.CREATE_JOB (
         in_job_name,

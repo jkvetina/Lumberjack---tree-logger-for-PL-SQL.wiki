@@ -138,7 +138,7 @@ Best way to start is with [`logs`](./tables-logs) table.
 | :---------- | :--: | :-----: | -: | ----: | :---------- |
 | [`get_arguments`](./packages-tree.get_arguments)&nbsp;<sup title="Overload"></sup> | F |  | 8 | 22 | Returns arguments merged into one string |
 | [`set_session`](./packages-tree.set_session)&nbsp;<sup title="Overload"></sup> | P |  | 2 | 13 | Update `DBMS_SESSION` and `DBMS_APPLICATION_INFO` with current module and action |
-| [`log__`](./packages-tree.log__)&nbsp;<sup title="Overload"></sup> | F | Y | 5 | 172 | Internal function which creates records in logs table; returns assigned `log_id` |
+| [`log__`](./packages-tree.log__)&nbsp;<sup title="Overload"></sup> | F | Y | 5 | 166 | Internal function which creates records in logs table; returns assigned `log_id` |
 
 <br />
 
