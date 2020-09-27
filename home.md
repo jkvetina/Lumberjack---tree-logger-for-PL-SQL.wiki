@@ -40,23 +40,23 @@ CREATE OR REPLACE PACKAGE BODY demo AS
         tree.log_module(in_first, in_second, in_third);  -- MANDATORY call with passed arguments
 
         -- your code
-        tree.log_debug('ANY MESSAGE');   -- optional
+        tree.log_debug('FIRST MESSAGE');    -- optional
         NULL;
 
         -- wrap up
-        tree.log_result('OK');           -- optional
-        tree.update_timer();             -- optional to track time spend on module
+        tree.log_result('OK');              -- optional
+        tree.update_timer();                -- optional to track time spend on module
     END;
 
 
     PROCEDURE b AS
     BEGIN
-        tree.log_module();               -- MANDATORY
+        tree.log_module();                  -- MANDATORY
 
-        tree.log_debug('ANY MESSAGE');   -- optional
+        tree.log_debug('SECOND MESSAGE');   -- optional
         NULL;
         --
-        tree.update_timer();             -- optional to track time spend on module
+        tree.update_timer();                -- optional to track time spend on module
     END;
 
 
@@ -64,13 +64,13 @@ CREATE OR REPLACE PACKAGE BODY demo AS
     BEGIN
         tree.log_module();
         --
-        tree.log_action('CALLING_A');    -- optional to split long procedures
+        tree.log_action('CALLING_A');       -- optional to split long procedures
         demo.a(1, 2, 3);
         --
-        tree.log_action('CALLING_B');    -- optional
+        tree.log_action('CALLING_B');       -- optional
         demo.b();
         --
-        tree.update_timer();             -- optional to track time spend on module
+        tree.update_timer();                -- optional to track time spend on module
     END;
 
 END;
@@ -82,12 +82,12 @@ END;
 
 ```sql
 BEGIN
-    tree.log_module('ANONYM');               -- MANDATORY
+    tree.log_module('ANONYM');              -- MANDATORY
     --
     demo.run_both();
     --
-    tree.update_timer();                     -- optional
-    tree.set_tree_id(tree.get_root_id());     -- optional to prepare logs_tree view
+    tree.update_timer();                    -- optional
+    tree.set_tree_id(tree.get_root_id());   -- optional to prepare logs_tree view
 END;
 /
 ```
@@ -102,15 +102,15 @@ FROM logs_tree t;
 
 | LOG_ID | FLAG | ACTION_NAME | MODULE_NAME | LINE | ARGUMENTS | TIMER |
 | -----: | :--: | :---------- | :---------- | ---: | :-------- | :---- |
-| 601 | `M` |           | `__anonymous_block`                     | 2  | ANONYM           | 00:00:00,021129 |
-| 602 | `M` |           | &emsp; `DEMO.RUN_BOTH`                  | 34 |                  | 00:00:00,000951 |
-| 603 | `A` | CALLING_A | &emsp; &emsp; `DEMO.RUN_BOTH`           | 36 |                  |  |
-| 604 | `M` |           | &emsp; &emsp; &emsp; `DEMO.A`           | 9  | 1&vert;2&vert;3  | 00:00:00,003663 |
-| 605 | `D` |           | &emsp; &emsp; &emsp; &emsp; `DEMO.A`    | 12 | ANY MESSAGE      |  |
-| 606 | `R` |           | &emsp; &emsp; &emsp; &emsp; `DEMO.A`    | 16 | OK               |  |
-| 607 | `A` | CALLING_B | &emsp; &emsp; `DEMO.RUN_BOTH`           | 39 |                  |  |
-| 608 | `M` |           | &emsp; &emsp; &emsp; `DEMO.B`           | 23 |                  | 00:00:00,000579 |
-| 609 | `D` |           | &emsp; &emsp; &emsp; &emsp; `DEMO.B`    | 25 | ANY MESSAGE      |  |
+| 312929 | `M` |           | __anonymous_block                  |  2 | ANONYM          | 00:00:00,003299 |
+| 312930 | `M` |           | &emsp; DEMO.RUN_BOTH               | 34 |                 | 00:00:00,002643 |
+| 312931 | `A` | CALLING_A | &emsp; &emsp; DEMO.RUN_BOTH        | 36 |                 |                 |
+| 312932 | `M` |           | &emsp; &emsp; &emsp; DEMO.A        |  9 | 1&vert;2&vert;3 | 00:00:00,000732 |
+| 312933 | `D` |           | &emsp; &emsp; &emsp; &emsp; DEMO.A | 12 | FIRST MESSAGE   |                 |
+| 312934 | `R` |           | &emsp; &emsp; &emsp; &emsp; DEMO.A | 16 | OK              |                 |
+| 312935 | `A` | CALLING_B | &emsp; &emsp; DEMO.RUN_BOTH        | 39 |                 |                 |
+| 312936 | `M` |           | &emsp; &emsp; &emsp; DEMO.B        | 23 |                 | 00:00:00,000731 |
+| 312937 | `D` |           | &emsp; &emsp; &emsp; &emsp; DEMO.B | 25 | SECOND MESSAGE  |                 |
 
 <br />
 
