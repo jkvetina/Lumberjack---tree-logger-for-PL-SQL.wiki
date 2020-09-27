@@ -17,12 +17,12 @@
 -- 2. create packages and procedures
 --
 @./procedures/recompile.sql
-@./procedures/bug_process_dml_errors.sql
+@./procedures/process_dml_errors.sql
 --
-@./packages/bug.spec.sql
-@./packages/ctx.spec.sql
-@./packages/ctx.sql
-@./packages/bug.sql
+@./packages/tree.spec.sql
+@./packages/sess.spec.sql
+@./packages/sess.sql
+@./packages/tree.sql
 
 --
 -- 3. create views
@@ -36,6 +36,11 @@
 --
 -- 4. create jobs
 --
-@./jobs/bug_process_dml.sql
-@./jobs/bug_purge_old.sql
+@./jobs/process_dml_errors_.sql
+@./jobs/purge_old_logs.sql
 ```
+
+--
+-- 5. create context
+--
+CREATE CONTEXT APP USING &USER.sess;
