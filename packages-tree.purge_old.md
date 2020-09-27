@@ -3,7 +3,7 @@
 Repository spec: [`tree.purge_old`](../blob/master/packages/tree.spec.sql#purge_old),
 body: [`tree.purge_old`](../blob/master/packages/tree.sql#purge_old)
 
-Used to purge old records from `logs` table. Called by [`bug_purge_old`](../wiki/jobs-bug_purge_old) job.
+Used to purge old records from `logs` table. Called by [`purge_old_logs`](../wiki/jobs-purge_old_logs) job.
 
 <br />
 
