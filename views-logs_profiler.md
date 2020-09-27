@@ -72,9 +72,9 @@ WHERE p.runid           = x.profiler_id
 |  1 | `name`                           | VARCHAR2(128)    | Object name |
 |  2 | `type`                           | VARCHAR2(12)     | Object type |
 |  3 | `line`                           | NUMBER           | Line in source code |
-|  4 | `module_name`                    | VARCHAR2(128)    |  |
-|  5 | `module_type`                    | VARCHAR2(18)     |  |
-|  6 | `overload`                       | NUMBER           |  |
+|  4 | `module_name`                    | VARCHAR2(128)    | Module name |
+|  5 | `module_type`                    | VARCHAR2(18)     | Module type (function/procedure) |
+|  6 | `overload`                       | NUMBER           | Overload ID |
 |  7 | `total_calls`                    | NUMBER           | Number of occurences/calls |
 |  8 | `total_time`                     | NUMBER           | Time spent on module |
 |  9 | `max_time`                       | NUMBER           | Time spent on one iteration |
