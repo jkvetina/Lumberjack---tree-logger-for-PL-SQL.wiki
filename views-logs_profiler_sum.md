@@ -56,7 +56,7 @@ ORDER BY total_time DESC, p.package_name, p.module_name, p.overload;
 
 ### Minimal example
 
-Check [`logs_profiler`](./views-logs_profiler) for examples.
+Check [`logs_profiler`](./views-logs_profiler) view for examples.
 
 <br  />
 
