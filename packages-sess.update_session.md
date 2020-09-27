@@ -103,18 +103,16 @@ END;
 
 ```sql
 BEGIN
-    tree.log_module();
-
-    -- login user for anonymous blocks, otherwise user should be set by app
-    sess.set_session('JKVETINA');
+    --sess.create_session('JKVETINA');
+    sess.create_session('JKVETINA', in_contexts => NULL);
 
     -- set some contexts
     sess.set_context('STRING',   'Hello World');
     sess.set_context('NUMBER',   3.1415);
     sess.set_context('DATE',     SYSDATE);
 
-    -- store current contexts into contexts table
-    sess.save_contexts();
+    -- store current contexts
+    sess.update_session();
 END;
 /
 ```
@@ -123,13 +121,14 @@ END;
 #### 2) check `contexts` table
 
 ```sql
-SELECT c.*
-FROM contexts c
-ORDER BY c.updated_at DESC;
+SELECT s.*
+FROM sessions s
+ORDER BY s.created_at DESC;
 ```
 
-| App ID | User ID | Session APEX | Session DB | Payload | Updated At |
-| -----: | :------ | -----------: | ---------: | :------ | :--------: |
-| 0 | `JKVETINA` | 0 | 263.56192 | DATE=2020-07-06 09:01&vert;NUMBER=3.1415&vert;STRING=Hello World | `SYSTIMESTAMP` |
+| SESSION_ID | USER_ID | CONTEXTS |
+| ---------: | :------ | :------- |
+| 17703 | JKVETINA | DATE=2020-09-27 19:42:31&vert;NUMBER=3.1415&vert;STRING=Hello World |
+| 17702 | JKVETINA |                                                                     |
 
 <br />
