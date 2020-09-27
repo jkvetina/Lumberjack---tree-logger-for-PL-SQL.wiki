@@ -79,8 +79,8 @@ END;
 
 ```sql
 BEGIN
-    sess.clear_session();
-    --sess.clear_session('JKVETINA');  -- to retain or set user_id
+    sess.init_session();
+    --sess.init_session('JKVETINA');  -- to retain or set user_id
 END;
 /
 --
