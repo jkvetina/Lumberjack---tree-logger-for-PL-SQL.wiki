@@ -35,10 +35,6 @@ ORDER BY total_time DESC, p.package_name, p.module_name, p.overload;
 </p></details>
 <br />
 
-Check [`logs_profiler`](./views-logs_profiler) for examples.
-
-<br  />
-
 
 
 #### View description
@@ -55,4 +51,12 @@ Check [`logs_profiler`](./views-logs_profiler) for examples.
 |  7 | `module_perc`                    | NUMBER           | Percentage of total time spent on module |
 <!-- END -->
 <br />
+
+
+
+### Minimal example
+
+Check [`logs_profiler`](./views-logs_profiler) for examples.
+
+<br  />
 
