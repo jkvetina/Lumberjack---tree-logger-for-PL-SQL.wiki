@@ -17,12 +17,12 @@
 - [`logs_modules`](./views-logs_modules)
 
 #### Packages
-- [`bug`](./packages-bug)
-- [`ctx`](./packages-ctx)
+- [`sess`](./packages-sess)
+- [`tree`](./packages-tree)
 
 #### Jobs
-- [`bug_purge_old`](./jobs-bug_purge_old)
-- [`bug_process_dml`](./jobs-bug_process_dml)
+- [`process_dml_errors_`](./jobs-process_dml_errors_)
+- [`purge_old_logs`](./jobs-purge_old_logs)
 
 #### Guides
 - [Install guide](./guides-install)
