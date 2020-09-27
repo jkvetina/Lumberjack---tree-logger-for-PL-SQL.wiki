@@ -197,8 +197,8 @@ END;
 ```sql
 BEGIN
     -- set user_id
-    sess.set_session('JKVETINA', in_contexts => NULL);  -- ignore current contexts
-    --sess.set_session('JKVETINA');                     -- use recent contexts
+    sess.create_session('JKVETINA', in_contexts => NULL);  -- ignore current contexts
+    --sess.create_session('JKVETINA');                     -- use recent contexts
 
     -- set contexts
     sess.set_context('STRING',   'Hello World');
@@ -223,7 +223,7 @@ ORDER BY s.created_at DESC;
 
 ```sql
 BEGIN
-    sess.set_session('JKVETINA');
+    sess.create_session('JKVETINA');
 END;
 /
 --
@@ -240,7 +240,7 @@ ORDER BY s.created_at DESC;
 
 ```sql
 BEGIN
-    sess.set_session('JKVETINA', in_contexts => NULL);
+    sess.create_session('JKVETINA', in_contexts => NULL);
 END;
 /
 --
