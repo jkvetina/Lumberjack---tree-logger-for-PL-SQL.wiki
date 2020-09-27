@@ -26,7 +26,7 @@ BEGIN
         RETURN APEX_APPLICATION.G_FLOW_STEP_ID;
     $ELSE
         RETURN NULL;
-    $END
+    $END    
 END;
 ```
 </p></details>

@@ -26,7 +26,7 @@ BEGIN
         RETURN NVL(APEX_APPLICATION.G_FLOW_ID, 0);
     $ELSE
         RETURN 0;
-    $END
+    $END    
 END;
 ```
 </p></details>

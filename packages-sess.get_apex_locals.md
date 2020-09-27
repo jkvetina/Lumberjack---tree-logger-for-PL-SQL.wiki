@@ -32,7 +32,7 @@ BEGIN
         FROM apex_application_page_items t
         WHERE t.application_id  = sess.get_app_id()
             AND t.page_id       = sess.get_page_id();
-    $END
+    $END    
     --
     RETURN out_items;
 END;

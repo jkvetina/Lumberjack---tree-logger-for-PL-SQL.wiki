@@ -12,7 +12,7 @@ Description of main table with daily partitions based on `create_at` column.
 |  3 | `user_id`                        | VARCHAR2(30)     | Y |  | User ID |
 |  4 | `app_id`                         | NUMBER(4)        | Y |  | APEX Application ID |
 |  5 | `page_id`                        | NUMBER(6)        | Y |  | APEX Application PAGE ID |
-|  6 | `flag`                           | CHAR(1)          | Y |  | Type of error listed in `tree` package specification; FK missing for performance reasons |
+|  6 | `flag`                           | CHAR(1)          | Y |  | Type of error listed in `bug` package specification; FK missing for performance reasons |
 |  7 | `action_name`                    | VARCHAR2(32)     | Y |  | Action name to distinguish position in module or use it as warning/error names |
 |  8 | `module_name`                    | VARCHAR2(64)     | Y |  | Module name (procedure or function name) |
 |  9 | `module_line`                    | NUMBER(8)        | Y |  | Line in the module |

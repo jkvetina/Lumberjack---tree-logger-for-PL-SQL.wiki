@@ -19,8 +19,8 @@ PROCEDURE get_caller__ (
     out_parent_id       OUT logs.log_parent%TYPE
 )
 ACCESSIBLE BY (
-    PACKAGE bug,
-    PACKAGE bug_ut
+    PACKAGE tree,
+    PACKAGE tree_ut
 );
 ```
 <!-- END -->
@@ -38,8 +38,8 @@ PROCEDURE get_caller__ (
     out_parent_id       OUT logs.log_parent%TYPE
 )
 ACCESSIBLE BY (
-    PACKAGE bug,
-    PACKAGE bug_ut
+    PACKAGE tree,
+    PACKAGE tree_ut
 ) AS
     curr_module     logs.module_name%TYPE;
     curr_index      logs.module_name%TYPE;
@@ -69,9 +69,9 @@ BEGIN
             NULL;
         END;
 
-        -- map CTX called thru schedulers
+        -- map SESS called thru schedulers
         IF UTL_CALL_STACK.DYNAMIC_DEPTH >= i + 1 AND in_parent_id IS NULL THEN
-            IF (out_module_name LIKE trigger_ctx AND next_module = internal_log_fn) THEN
+            IF (out_module_name LIKE trigger_sess AND next_module = internal_log_fn) THEN
                 out_module_line := 0;
                 out_parent_id   := NVL(recent_log_id, in_log_id);
                 --
@@ -91,7 +91,7 @@ BEGIN
         END IF;
 
         -- fix tree.update_timer, it must updates M flags and not A flags
-        IF in_log_id IS NULL AND prev_module = 'TREE.UPDATE_TIMER' THEN
+        IF in_log_id IS NULL AND prev_module = tree.internal_update_timer THEN
             -- recover log_id only from map_modules
             IF out_parent_id IS NULL AND map_modules.EXISTS(parent_index) THEN
                 out_parent_id := NULLIF(map_modules(parent_index), in_log_id);

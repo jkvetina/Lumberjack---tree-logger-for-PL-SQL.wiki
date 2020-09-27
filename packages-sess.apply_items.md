@@ -41,7 +41,7 @@ BEGIN
                 APEX_UTIL.SET_SESSION_STATE(payload_name, payload_value);
             END IF;
         END LOOP;
-    $END
+    $END    
 END;
 ```
 </p></details>

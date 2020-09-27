@@ -27,11 +27,7 @@ FROM (
         ON m.package_name   = p.name
         AND p.line          BETWEEN m.body_start AND m.body_end
     WHERE p.total_time      > 0
-    GROUP BY --GROUPING SETS (
-        (p.name, m.module_name, m.module_type, m.overload)
-        --(p.name),
-        --()
-    --)
+    GROUP BY p.name, m.module_name, m.module_type, m.overload
 ) p
 ORDER BY total_time DESC, p.package_name, p.module_name, p.overload;
 ```
@@ -48,15 +44,15 @@ Check [`logs_profiler`](./views-logs_profiler) for examples.
 #### View description
 
 <!-- TABLE -->
-| ID | Column name                    | Data type        | NN  | PK  | Comment |
-| -: | :----------------------------- | :--------------- | :-: | :-: | :------ |
-|  1 | PACKAGE_NAME                   | VARCHAR2(128)    | N | N | Package name |
-|  2 | MODULE_NAME                    | VARCHAR2(128)    | N | N | Module name |
-|  3 | MODULE_TYPE                    | VARCHAR2(18)     | N | N | Module type (function/procedure) |
-|  4 | OVERLOAD                       | NUMBER           | N | N | Overload ID |
-|  5 | TOTAL_CALLS                    | NUMBER           | N | N | Number of occurences/calls |
-|  6 | TOTAL_TIME                     | NUMBER           | N | N | Time spent on module |
-|  7 | MODULE_PERC                    | NUMBER           | N | N | Percentage of total time spent on module |
+| ID | Column name                    | Data type        | NN  | Comment |
+| -: | :----------------------------- | :--------------- | :-: | :------ |
+|  1 | `package_name`                   | VARCHAR2(128)    | Y | Package name |
+|  2 | `module_name`                    | VARCHAR2(128)    | Y | Module name |
+|  3 | `module_type`                    | VARCHAR2(18)     | Y | Module type (function/procedure) |
+|  4 | `overload`                       | NUMBER           | Y | Overload ID |
+|  5 | `total_calls`                    | NUMBER           | Y | Number of occurences/calls |
+|  6 | `total_time`                     | NUMBER           | Y | Time spent on module |
+|  7 | `module_perc`                    | NUMBER           | Y | Percentage of total time spent on module |
 <!-- END -->
 <br />
 

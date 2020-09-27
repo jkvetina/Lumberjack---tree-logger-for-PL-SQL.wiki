@@ -26,7 +26,7 @@ PROCEDURE create_dml_tables (
 BEGIN
     tree.log_module(in_table_like);
     -- process existing data first
-    bug_process_dml_errors(in_table_like);  -- it calls tree.process_dml_error
+    process_dml_errors(in_table_like);  -- it calls tree.process_dml_error
 
     -- drop existing tables
     tree.drop_dml_tables(in_table_like);

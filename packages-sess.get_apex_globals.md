@@ -31,7 +31,7 @@ BEGIN
         INTO out_items
         FROM apex_application_items t
         WHERE t.application_id = sess.get_app_id();
-    $END
+    $END    
     --
     RETURN out_items;
 END;
