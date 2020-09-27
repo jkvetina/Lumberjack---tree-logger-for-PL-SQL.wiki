@@ -37,7 +37,8 @@ CREATE OR REPLACE PACKAGE BODY demo AS
         in_third    NUMBER      := NULL
     ) AS
     BEGIN
-        tree.log_module(in_first, in_second, in_third);  -- MANDATORY call with passed arguments
+        -- MANDATORY call with passed arguments
+        tree.log_module(in_first, in_second, in_third);
 
         -- your code
         tree.log_debug('FIRST MESSAGE');    -- optional
@@ -49,9 +50,13 @@ CREATE OR REPLACE PACKAGE BODY demo AS
     END;
 
 
-    PROCEDURE b AS
+    PROCEDURE b (
+        in_first    NUMBER      := NULL,
+        in_second   NUMBER      := NULL
+    ) AS
     BEGIN
-        tree.log_module();                  -- MANDATORY
+        -- MANDATORY call with passed arguments
+        tree.log_module(in_first, in_second);
 
         tree.log_debug('SECOND MESSAGE');   -- optional
         NULL;
@@ -62,13 +67,13 @@ CREATE OR REPLACE PACKAGE BODY demo AS
 
     PROCEDURE run_both AS
     BEGIN
-        tree.log_module();
+        tree.log_module();                  -- MANDATORY
         --
         tree.log_action('CALLING_A');       -- optional to split long procedures
         demo.a(1, 2, 3);
         --
         tree.log_action('CALLING_B');       -- optional
-        demo.b();
+        demo.b(4, 5);
         --
         tree.update_timer();                -- optional to track time spend on module
     END;
@@ -102,15 +107,15 @@ FROM logs_tree t;
 
 | LOG_ID | FLAG | ACTION_NAME | MODULE_NAME | LINE | ARGUMENTS | TIMER |
 | -----: | :--: | :---------- | :---------- | ---: | :-------- | :---- |
-| 312929 | `M` |           | __anonymous_block                  |  2 | ANONYM          | 00:00:00,003299 |
-| 312930 | `M` |           | &emsp; DEMO.RUN_BOTH               | 34 |                 | 00:00:00,002643 |
-| 312931 | `A` | CALLING_A | &emsp; &emsp; DEMO.RUN_BOTH        | 36 |                 |                 |
-| 312932 | `M` |           | &emsp; &emsp; &emsp; DEMO.A        |  9 | 1&vert;2&vert;3 | 00:00:00,000732 |
-| 312933 | `D` |           | &emsp; &emsp; &emsp; &emsp; DEMO.A | 12 | FIRST MESSAGE   |                 |
-| 312934 | `R` |           | &emsp; &emsp; &emsp; &emsp; DEMO.A | 16 | OK              |                 |
-| 312935 | `A` | CALLING_B | &emsp; &emsp; DEMO.RUN_BOTH        | 39 |                 |                 |
-| 312936 | `M` |           | &emsp; &emsp; &emsp; DEMO.B        | 23 |                 | 00:00:00,000731 |
-| 312937 | `D` |           | &emsp; &emsp; &emsp; &emsp; DEMO.B | 25 | SECOND MESSAGE  |                 |
+| 313928 | `M` |           | __anonymous_block                  |  2 | ANONYM          | 00:00:00,005588 |
+| 313929 | `M` |           | &emsp; DEMO.RUN_BOTH               | 39 |                 | 00:00:00,004213 |
+| 313930 | `A` | CALLING_A | &emsp; &emsp; DEMO.RUN_BOTH        | 41 |                 |                 |
+| 313931 | `M` |           | &emsp; &emsp; &emsp; DEMO.A        | 10 | 1&vert;2&vert;3 | 00:00:00,002609 |
+| 313932 | `D` |           | &emsp; &emsp; &emsp; &emsp; DEMO.A | 13 | FIRST MESSAGE   |                 |
+| 313933 | `R` |           | &emsp; &emsp; &emsp; &emsp; DEMO.A | 17 | OK              |                 |
+| 313934 | `A` | CALLING_B | &emsp; &emsp; DEMO.RUN_BOTH        | 44 |                 |                 |
+| 313935 | `M` |           | &emsp; &emsp; &emsp; DEMO.B        | 28 | 4&vert;5        | 00:00:00,000401 |
+| 313936 | `D` |           | &emsp; &emsp; &emsp; &emsp; DEMO.B | 30 | SECOND MESSAGE  |                 |
 
 <br />
 
