@@ -1,7 +1,7 @@
-# `bug.drop_dml_tables`
+# `tree.drop_dml_tables`
 
-Repository spec: [`bug.purge_old`](../blob/master/packages/bug.spec.sql#drop_dml_tables),
-body: [`bug.purge_old`](../blob/master/packages/bug.sql#drop_dml_tables)
+Repository spec: [`tree.purge_old`](../blob/master/packages/tree.spec.sql#drop_dml_tables),
+body: [`tree.purge_old`](../blob/master/packages/tree.sql#drop_dml_tables)
 
 <br />
 
@@ -24,22 +24,22 @@ PROCEDURE drop_dml_tables (
     in_table_like       logs.module_name%TYPE
 ) AS
 BEGIN
-    bug.log_module(in_table_like);
+    tree.log_module(in_table_like);
     --
     FOR c IN (
         SELECT t.owner, t.table_name
         FROM all_tables t
-        WHERE t.owner           = bug.dml_tables_owner
-            AND t.table_name    LIKE UPPER(in_table_like) || bug.dml_tables_postfix
+        WHERE t.owner           = tree.dml_tables_owner
+            AND t.table_name    LIKE UPPER(in_table_like) || tree.dml_tables_postfix
     ) LOOP
-        bug.log_debug(c.table_name, c.owner);
+        tree.log_debug(c.table_name, c.owner);
         --
         EXECUTE IMMEDIATE
             'DROP TABLE ' || c.owner || '.' || c.table_name || ' PURGE';
     END LOOP;
 
     -- refresh view
-    bug.create_dml_errors_view();
+    tree.create_dml_errors_view();
 END;
 ```
 </p></details>

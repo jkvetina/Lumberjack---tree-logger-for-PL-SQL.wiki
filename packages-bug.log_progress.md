@@ -1,9 +1,9 @@
-# `bug.log_progress`
+# `tree.log_progress`
 
-Repository spec: [`bug.log_progress`](../blob/master/packages/bug.spec.sql#log_progress),
-body: [`bug.log_progress`](../blob/master/packages/bug.sql#log_progress)
+Repository spec: [`tree.log_progress`](../blob/master/packages/tree.spec.sql#log_progress),
+body: [`tree.log_progress`](../blob/master/packages/tree.sql#log_progress)
 
-This procedure allow you to easily track long operations thru `logs` records (`bug.flags_longops` flag) and also in system views `v$session` and `v$session_longops` as you would call `DBMS_APPLICATION_INFO.SET_SESSION_LONGOPS` yourself.
+This procedure allow you to easily track long operations thru `logs` records (`tree.flags_longops` flag) and also in system views `v$session` and `v$session_longops` as you would call `DBMS_APPLICATION_INFO.SET_SESSION_LONGOPS` yourself.
 
 If you pass `0` or `NULL` as `in_progress` it starts new tracking. You will see percentage done in `logs.arguments` column and time spent in `logs.timer` column.
 
@@ -32,7 +32,7 @@ PROCEDURE log_progress (
     slno                BINARY_INTEGER;
     rec                 logs%ROWTYPE;
 BEGIN
-    bug.get_caller__ (
+    tree.get_caller__ (
         out_module_name     => rec.module_name,
         out_module_line     => rec.module_line,
         out_parent_id       => rec.log_parent
@@ -48,7 +48,7 @@ BEGIN
         rec.message         := DBMS_APPLICATION_INFO.SET_SESSION_LONGOPS_NOHINT;    -- rindex
         rec.log_parent      := rec.log_id;  -- create fresh child
         rec.log_id          := log_id.NEXTVAL;
-        rec.flag            := bug.flag_longops;
+        rec.flag            := tree.flag_longops;
         --
         INSERT INTO logs
         VALUES rec;
@@ -56,7 +56,7 @@ BEGIN
         SELECT e.* INTO rec
         FROM logs e
         WHERE e.log_parent  = rec.log_parent
-            AND e.flag      = bug.flag_longops;
+            AND e.flag      = tree.flag_longops;
     END IF;
 
     -- update progress for system views
@@ -104,11 +104,11 @@ END;
 
 ```sql
 BEGIN
-    bug.log_module();
+    tree.log_module();
 
     -- create as many steps you need
     FOR i IN 0 .. 100 LOOP
-        bug.log_progress (
+        tree.log_progress (
             in_progress => i / 100  -- track percentage
         );
 

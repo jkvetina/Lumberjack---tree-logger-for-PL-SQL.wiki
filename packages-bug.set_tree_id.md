@@ -1,7 +1,7 @@
-# `bug.set_tree_id`
+# `tree.set_tree_id`
 
-Repository spec: [`bug.set_tree_id`](../blob/master/packages/bug.spec.sql#set_tree_id),
-body: [`bug.set_tree_id`](../blob/master/packages/bug.sql#set_tree_id)
+Repository spec: [`tree.set_tree_id`](../blob/master/packages/tree.spec.sql#set_tree_id),
+body: [`tree.set_tree_id`](../blob/master/packages/tree.sql#set_tree_id)
 
 <br />
 

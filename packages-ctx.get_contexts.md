@@ -1,7 +1,7 @@
-# `ctx.get_payload`
+# `sess.get_payload`
 
-Repository spec: [`ctx.get_payload`](../blob/master/packages/ctx.spec.sql#get_payload),
-body: [`ctx.get_payload`](../blob/master/packages/ctx.sql#get_payload)
+Repository spec: [`sess.get_payload`](../blob/master/packages/sess.spec.sql#get_payload),
+body: [`sess.get_payload`](../blob/master/packages/sess.sql#get_payload)
 
 This function converts current contexts into payload string.
 
@@ -27,12 +27,12 @@ AS
     out_payload     sessions.contexts%TYPE;
 BEGIN
     SELECT
-        LISTAGG(s.attribute || ctx.splitter_values || s.value, ctx.splitter_rows)
+        LISTAGG(s.attribute || sess.splitter_values || s.value, sess.splitter_rows)
             WITHIN GROUP (ORDER BY s.attribute)
     INTO out_payload
     FROM session_context s
-    WHERE s.namespace       = ctx.app_namespace
-        AND s.attribute     != ctx.app_user_attr            -- user_id has dedicated column
+    WHERE s.namespace       = sess.app_namespace
+        AND s.attribute     != sess.app_user_attr            -- user_id has dedicated column
         AND s.attribute     NOT LIKE '%\_\_' ESCAPE '\'     -- ignore private contexts
         AND s.value         IS NOT NULL;
     --
@@ -49,10 +49,10 @@ END;
 
 ```sql
 BEGIN
-    bug.log_module();
+    tree.log_module();
 
     -- print current contexts as string
-    DBMS_OUTPUT.PUT_LINE(ctx.get_payload());
+    DBMS_OUTPUT.PUT_LINE(sess.get_payload());
 END;
 /
 ```

@@ -1,12 +1,12 @@
-# `bug.log_action`
+# `tree.log_action`
 
-Repository spec: [`bug.log_action`](../blob/master/packages/bug.spec.sql#log_action),
-body: [`bug.log_action`](../blob/master/packages/bug.sql#log_action)
+Repository spec: [`tree.log_action`](../blob/master/packages/tree.spec.sql#log_action),
+body: [`tree.log_action`](../blob/master/packages/tree.sql#log_action)
 
-The function/procedure is especially useful in long modules. You can think about it as an inner `bug.log_module`.\
+The function/procedure is especially useful in long modules. You can think about it as an inner `tree.log_module`.\
 It allows you to store passed `in_action` name in `logs.action_name` column with optional 8 arguments.
 
-All following `bug` calls will be linked to this action (`logs.log_parent`) instead of last `bug.log_module` call.
+All following `bug` calls will be linked to this action (`logs.log_parent`) instead of last `tree.log_module` call.
 
 <br />
 
@@ -47,10 +47,10 @@ FUNCTION log_action (
 )
 RETURN logs.log_id%TYPE AS
 BEGIN
-    RETURN bug.log__ (
+    RETURN tree.log__ (
         in_action_name  => in_action,
-        in_flag         => bug.flag_action,
-        in_arguments    => bug.get_arguments(in_arg1, in_arg2, in_arg3, in_arg4, in_arg5, in_arg6, in_arg7, in_arg8)
+        in_flag         => tree.flag_action,
+        in_arguments    => tree.get_arguments(in_arg1, in_arg2, in_arg3, in_arg4, in_arg5, in_arg6, in_arg7, in_arg8)
     );
 END;
 ```
@@ -65,18 +65,18 @@ END;
 ```sql
 PROCEDURE your_procedure AS
 BEGIN
-    bug.log_action();
-    bug.log_action('1ST_PART');  -- split long procedure into several actions
+    tree.log_action();
+    tree.log_action('1ST_PART');  -- split long procedure into several actions
 
     -- your code
     NULL;
 
-    bug.log_action('2ND_PART');
+    tree.log_action('2ND_PART');
 
     -- your code
     NULL;
 
-    bug.log_action('3RD_PART');
+    tree.log_action('3RD_PART');
 
     -- your code
     NULL;

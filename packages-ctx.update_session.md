@@ -1,7 +1,7 @@
-# `ctx.update_session`
+# `sess.update_session`
 
-Repository spec: [`ctx.update_session`](../blob/master/packages/ctx.spec.sql#update_session),
-body: [`ctx.update_session`](../blob/master/packages/ctx.sql#update_session)
+Repository spec: [`sess.update_session`](../blob/master/packages/sess.spec.sql#update_session),
+body: [`sess.update_session`](../blob/master/packages/sess.sql#update_session)
 
 This procedure stores current contexts into [`contexts`](./tables-contexts) table.
 
@@ -32,17 +32,17 @@ BEGIN
     rec.session_id      := session_id.NEXTVAL;
     recent_session_id   := rec.session_id;
     --
-    rec.user_id         := ctx.get_user_id();
-    rec.app_id          := NVL(ctx.get_app_id(),        0);
-    rec.page_id         := NVL(ctx.get_page_id(),       0);
-    rec.session_db      := NVL(ctx.get_session_db(),    0);
-    rec.session_apex    := NVL(ctx.get_session_apex(),  0);
-    rec.contexts        := ctx.get_contexts();
+    rec.user_id         := sess.get_user_id();
+    rec.app_id          := NVL(sess.get_app_id(),        0);
+    rec.page_id         := NVL(sess.get_page_id(),       0);
+    rec.session_db      := NVL(sess.get_session_db(),    0);
+    rec.session_apex    := NVL(sess.get_session_apex(),  0);
+    rec.contexts        := sess.get_contexts();
     rec.created_at      := SYSTIMESTAMP;
     --
     IF rec.page_id > 0 THEN
-        rec.apex_globals    := ctx.get_apex_globals();
-        rec.apex_locals     := ctx.get_apex_locals();
+        rec.apex_globals    := sess.get_apex_globals();
+        rec.apex_locals     := sess.get_apex_locals();
     END IF;
 
     -- store new values
@@ -51,7 +51,7 @@ BEGIN
 EXCEPTION
 WHEN OTHERS THEN
     ROLLBACK;
-    RAISE_APPLICATION_ERROR(bug.app_exception_code, 'SAVE_SESSION_FAILED', TRUE);
+    RAISE_APPLICATION_ERROR(tree.app_exception_code, 'SAVE_SESSION_FAILED', TRUE);
 END;
 ```
 </p></details>
@@ -78,7 +78,7 @@ PROCEDURE update_session (
 ) AS
     PRAGMA AUTONOMOUS_TRANSACTION;
 BEGIN
-    ctx.update_session();
+    sess.update_session();
     --
     UPDATE logs e
     SET e.session_id    = recent_session_id
@@ -88,7 +88,7 @@ BEGIN
 EXCEPTION
 WHEN OTHERS THEN
     ROLLBACK;
-    RAISE_APPLICATION_ERROR(bug.app_exception_code, 'SAVE_SESSION_FAILED', TRUE);
+    RAISE_APPLICATION_ERROR(tree.app_exception_code, 'SAVE_SESSION_FAILED', TRUE);
 END;
 ```
 </p></details>
@@ -103,18 +103,18 @@ END;
 
 ```sql
 BEGIN
-    bug.log_module();
+    tree.log_module();
 
     -- login user for anonymous blocks, otherwise user should be set by app
-    ctx.set_session('JKVETINA');
+    sess.set_session('JKVETINA');
 
     -- set some contexts
-    ctx.set_context('STRING',   'Hello World');
-    ctx.set_context('NUMBER',   3.1415);
-    ctx.set_context('DATE',     SYSDATE);
+    sess.set_context('STRING',   'Hello World');
+    sess.set_context('NUMBER',   3.1415);
+    sess.set_context('DATE',     SYSDATE);
 
     -- store current contexts into contexts table
-    ctx.save_contexts();
+    sess.save_contexts();
 END;
 /
 ```

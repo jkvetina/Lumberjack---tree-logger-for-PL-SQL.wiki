@@ -1,7 +1,7 @@
-# `bug.get_root_id`
+# `tree.get_root_id`
 
-Repository spec: [`bug.get_root_id`](../blob/master/packages/bug.spec.sql#get_root_id),
-body: [`bug.get_root_id`](../blob/master/packages/bug.sql#get_root_id)
+Repository spec: [`tree.get_root_id`](../blob/master/packages/tree.spec.sql#get_root_id),
+body: [`tree.get_root_id`](../blob/master/packages/tree.sql#get_root_id)
 
 <br />
 

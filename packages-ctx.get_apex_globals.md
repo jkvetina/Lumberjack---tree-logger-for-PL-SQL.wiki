@@ -1,7 +1,7 @@
-# `ctx.get_apex_globals`
+# `sess.get_apex_globals`
 
-Repository spec: [`ctx.get_apex_globals`](../blob/master/packages/ctx.spec.sql#get_apex_globals),
-body: [`ctx.get_apex_globals`](../blob/master/packages/ctx.sql#get_apex_globals)
+Repository spec: [`sess.get_apex_globals`](../blob/master/packages/sess.spec.sql#get_apex_globals),
+body: [`sess.get_apex_globals`](../blob/master/packages/sess.sql#get_apex_globals)
 
 <br />
 
@@ -26,12 +26,12 @@ AS
 BEGIN
     $IF $$APEX_INSTALLED $THEN
         SELECT
-            LISTAGG(t.item_name || ctx.splitter_values || APEX_UTIL.GET_SESSION_STATE(t.item_name), ctx.splitter_rows)
+            LISTAGG(t.item_name || sess.splitter_values || APEX_UTIL.GET_SESSION_STATE(t.item_name), sess.splitter_rows)
                 WITHIN GROUP (ORDER BY s.attribute)
         INTO out_items
         FROM apex_application_items t
-        WHERE t.application_id = ctx.get_app_id();
-    $END    
+        WHERE t.application_id = sess.get_app_id();
+    $END
     --
     RETURN out_items;
 END;

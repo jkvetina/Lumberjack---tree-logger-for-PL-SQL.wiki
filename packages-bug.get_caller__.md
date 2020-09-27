@@ -1,7 +1,7 @@
-# `bug.get_caller__`
+# `tree.get_caller__`
 
-Repository spec: [`bug.get_caller__`](../blob/master/packages/bug.spec.sql#get_caller__),
-body: [`bug.get_caller__`](../blob/master/packages/bug.sql#get_caller__)
+Repository spec: [`tree.get_caller__`](../blob/master/packages/tree.spec.sql#get_caller__),
+body: [`tree.get_caller__`](../blob/master/packages/tree.sql#get_caller__)
 
 <br />
 
@@ -80,18 +80,18 @@ BEGIN
         END IF;
 
         -- create child
-        IF in_flag IN (bug.flag_action) THEN
+        IF in_flag IN (tree.flag_action) THEN
             map_actions(curr_index) := in_log_id;
             --
-        ELSIF in_flag IN (bug.flag_module, bug.flag_scheduler) THEN
+        ELSIF in_flag IN (tree.flag_module, tree.flag_scheduler) THEN
             map_modules(curr_index) := in_log_id;
 
             -- find previous module (on another depth)
             parent_index := (UTL_CALL_STACK.DYNAMIC_DEPTH - i - 1) || '|' || next_module;
         END IF;
 
-        -- fix bug.update_timer, it must updates M flags and not A flags
-        IF in_log_id IS NULL AND prev_module = 'BUG.UPDATE_TIMER' THEN
+        -- fix tree.update_timer, it must updates M flags and not A flags
+        IF in_log_id IS NULL AND prev_module = 'TREE.UPDATE_TIMER' THEN
             -- recover log_id only from map_modules
             IF out_parent_id IS NULL AND map_modules.EXISTS(parent_index) THEN
                 out_parent_id := NULLIF(map_modules(parent_index), in_log_id);

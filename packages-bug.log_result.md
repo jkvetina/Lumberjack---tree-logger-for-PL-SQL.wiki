@@ -1,9 +1,9 @@
-# `bug.log_result`
+# `tree.log_result`
 
-Repository spec: [`bug.log_result`](../blob/master/packages/bug.spec.sql#log_result),
-body: [`bug.log_result`](../blob/master/packages/bug.sql#log_result)
+Repository spec: [`tree.log_result`](../blob/master/packages/tree.spec.sql#log_result),
+body: [`tree.log_result`](../blob/master/packages/tree.sql#log_result)
 
-This function/procedure is same as `bug.log_debug` but designed to distinguish more important rows in `logs` by using `bug.flag_result` flag.
+This function/procedure is same as `tree.log_debug` but designed to distinguish more important rows in `logs` by using `tree.flag_result` flag.
 
 <br />
 
@@ -42,10 +42,10 @@ FUNCTION log_result (
 )
 RETURN logs.log_id%TYPE AS
 BEGIN
-    RETURN bug.log__ (
-        in_action_name  => bug.empty_action,
-        in_flag         => bug.flag_result,
-        in_arguments    => bug.get_arguments(in_arg1, in_arg2, in_arg3, in_arg4, in_arg5, in_arg6, in_arg7, in_arg8)
+    RETURN tree.log__ (
+        in_action_name  => tree.empty_action,
+        in_flag         => tree.flag_result,
+        in_arguments    => tree.get_arguments(in_arg1, in_arg2, in_arg3, in_arg4, in_arg5, in_arg6, in_arg7, in_arg8)
     );
 END;
 ```
@@ -60,13 +60,13 @@ END;
 ```sql
 PROCEDURE your_procedure AS
 BEGIN
-    bug.log_module();
+    tree.log_module();
 
     -- your code
     NULL;
 
     -- log up to 8 arguments
-    bug.log_result();
+    tree.log_result();
 END;
 ```
 

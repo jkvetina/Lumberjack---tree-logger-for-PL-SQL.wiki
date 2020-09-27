@@ -1,9 +1,9 @@
-# `bug.log_apex_items`
+# `tree.log_apex_items`
 
-Repository spec: [`bug.log_apex_items`](../blob/master/packages/bug.spec.sql#log_apex_items),
-body: [`bug.log_apex_items`](../blob/master/packages/bug.sql#log_apex_items)
+Repository spec: [`tree.log_apex_items`](../blob/master/packages/tree.spec.sql#log_apex_items),
+body: [`tree.log_apex_items`](../blob/master/packages/tree.sql#log_apex_items)
 
-Store APEX items for selected or current page in `logs.message` with `bug.flag_info` flag.
+Store APEX items for selected or current page in `logs.message` with `tree.flag_info` flag.
 
 <br />
 
@@ -41,13 +41,13 @@ BEGIN
                 AND i.item_name     LIKE in_filter
             ORDER BY i.item_name
         ) LOOP
-            payload := payload || c.name || bug.splitter_values || c.value || bug.splitter_rows;
+            payload := payload || c.name || tree.splitter_values || c.value || tree.splitter_rows;
         END LOOP;
         --
-        out_log_id := bug.log__ (
+        out_log_id := tree.log__ (
             in_action_name  => 'LOG_APEX_ITEMS',
-            in_flag         => bug.flag_info,
-            in_arguments    => bug.get_arguments(in_page_id, in_filter),
+            in_flag         => tree.flag_info,
+            in_arguments    => tree.get_arguments(in_page_id, in_filter),
             in_message      => payload
         );
     $ELSE
@@ -66,13 +66,13 @@ END;
 ```sql
 PROCEDURE your_procedure AS
 BEGIN
-    bug.log_module();
+    tree.log_module();
 
     -- your code
     NULL;
 
     -- store values in log
-    bug.log_apex_items (
+    tree.log_apex_items (
         in_page_id  => NULL,    -- current page
         in_filter   => '%'
     );

@@ -14,9 +14,9 @@ WITH x AS (
         SELECT e.action_name, e.flag, e.arguments
         FROM logs e
         CONNECT BY PRIOR e.log_id   = e.log_parent
-        START WITH e.log_id         = bug.get_tree_id()
+        START WITH e.log_id         = tree.get_tree_id()
     ) e
-    WHERE e.flag = 'P'  -- bug.flag_profiler
+    WHERE e.flag = 'P'  -- tree.flag_profiler
 )
 SELECT
     s.name,
@@ -93,18 +93,18 @@ WHERE p.runid           = x.profiler_id
 
 #### 1) create profiler request
 
-Start `DBMS_PROFILER` and `DBMS_PLSQL_CODE_COVERAGE` for user_id `JKVETINA` when `ctx.init` procedure is called.
+Start `DBMS_PROFILER` and `DBMS_PLSQL_CODE_COVERAGE` for user_id `JKVETINA` when `sess.init` procedure is called.
 
-Profiling starts when `bug.log_module` is called from `ctx.init` and it ends when `bug.update_timer` is called for this event.
+Profiling starts when `tree.log_module` is called from `sess.init` and it ends when `tree.update_timer` is called for this event.
 
 | User_id  | Module_name | Flag | Track | Profiler | Coverage |
 | :------- | :---------- | :--: | :---: | :------: | :------: |
-| `JKVETINA` | `CTX.SET_USER_ID` | `%` | `Y` | `Y` | `Y` |
+| `JKVETINA` | `SESS.SET_USER_ID` | `%` | `Y` | `Y` | `Y` |
 
 ```sql
 INSERT INTO logs_setup (user_id, module_name, flag, track, profiler, hprof, coverage)
 VALUES (
-    'JKVETINA', 'CTX.SET_USER_ID', '%', 'Y', 'Y', 'N', 'Y'
+    'JKVETINA', 'SESS.SET_USER_ID', '%', 'Y', 'Y', 'N', 'Y'
 );
 ```
 
@@ -129,14 +129,14 @@ It can be run manually, or within your app or even via job/scheduler.
 
 ```sql
 BEGIN
-    bug.log_module('PROFILER_DEMO');
+    tree.log_module('PROFILER_DEMO');
     --
-    ctx.set_user_id('JKVETINA');           -- selected trigger for profiler
+    sess.set_user_id('JKVETINA');           -- selected trigger for profiler
     --
     NULL;                                  -- your code
     --
-    bug.update_timer();                    -- this is important, it stops profiler
-    bug.set_tree_id(bug.get_root_id());    -- to prepare logs* views
+    tree.update_timer();                    -- this is important, it stops profiler
+    tree.set_tree_id(tree.get_root_id());    -- to prepare logs* views
 END;
 /
 ```

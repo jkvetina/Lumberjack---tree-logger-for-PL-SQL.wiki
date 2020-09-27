@@ -1,7 +1,7 @@
-# `bug.get_error_id`
+# `tree.get_error_id`
 
-Repository spec: [`bug.get_error_id`](../blob/master/packages/bug.spec.sql#get_error_id),
-body: [`bug.get_error_id`](../blob/master/packages/bug.sql#get_error_id)
+Repository spec: [`tree.get_error_id`](../blob/master/packages/tree.spec.sql#get_error_id),
+body: [`tree.get_error_id`](../blob/master/packages/tree.sql#get_error_id)
 
 <br />
 

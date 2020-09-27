@@ -1,9 +1,9 @@
-# `bug.log_nls`
+# `tree.log_nls`
 
-Repository spec: [`bug.log_nls`](../blob/master/packages/bug.spec.sql#log_nls),
-body: [`bug.log_nls`](../blob/master/packages/bug.sql#log_nls)
+Repository spec: [`tree.log_nls`](../blob/master/packages/tree.spec.sql#log_nls),
+body: [`tree.log_nls`](../blob/master/packages/tree.sql#log_nls)
 
-Store requested NLS values for current session in `logs.message` with `bug.flag_info` flag.
+Store requested NLS values for current session in `logs.message` with `tree.flag_info` flag.
 
 <br />
 
@@ -29,18 +29,18 @@ PROCEDURE log_nls (
     payload             VARCHAR2(32767);
 BEGIN
     FOR c IN (
-        SELECT n.parameter || bug.splitter_values || n.value AS key_value_pair
+        SELECT n.parameter || tree.splitter_values || n.value AS key_value_pair
         FROM nls_session_parameters n
         WHERE n.parameter LIKE in_filter
         ORDER BY n.parameter
     ) LOOP
-        payload := payload || c.key_value_pair || bug.splitter_rows;
+        payload := payload || c.key_value_pair || tree.splitter_rows;
     END LOOP;
     --
-    out_log_id := bug.log__ (
+    out_log_id := tree.log__ (
         in_action_name  => 'LOG_NLS',
-        in_flag         => bug.flag_info,
-        in_arguments    => bug.get_arguments(in_filter),
+        in_flag         => tree.flag_info,
+        in_arguments    => tree.get_arguments(in_filter),
         in_message      => payload
     );
 END;
@@ -56,13 +56,13 @@ END;
 ```sql
 PROCEDURE your_procedure AS
 BEGIN
-    bug.log_module();
+    tree.log_module();
 
     -- your code
     NULL;
 
     -- store values in log
-    bug.log_nls (
+    tree.log_nls (
         in_filter => '%'
     );
 END;

@@ -1,7 +1,7 @@
-# `bug.get_error_stack`
+# `tree.get_error_stack`
 
-Repository spec: [`bug.get_error_stack`](../blob/master/packages/bug.spec.sql#get_error_stack),
-body: [`bug.get_error_stack`](../blob/master/packages/bug.sql#get_error_stack)
+Repository spec: [`tree.get_error_stack`](../blob/master/packages/tree.spec.sql#get_error_stack),
+body: [`tree.get_error_stack`](../blob/master/packages/tree.sql#get_error_stack)
 
 <br />
 
@@ -40,7 +40,7 @@ BEGIN
         END;
     END LOOP;
     --
-    RETURN SUBSTR(out_stack, 1, bug.length_message);
+    RETURN SUBSTR(out_stack, 1, tree.length_message);
 END;
 ```
 </p></details>

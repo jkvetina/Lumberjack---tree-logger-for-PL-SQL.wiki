@@ -1,9 +1,9 @@
-# `bug.log_context`
+# `tree.log_context`
 
-Repository spec: [`bug.log_context`](../blob/master/packages/bug.spec.sql#log_context),
-body: [`bug.log_context`](../blob/master/packages/bug.sql#log_context)
+Repository spec: [`tree.log_context`](../blob/master/packages/tree.spec.sql#log_context),
+body: [`tree.log_context`](../blob/master/packages/tree.sql#log_context)
 
-Store requested context values in `logs.message` with `bug.flag_info` flag.
+Store requested context values in `logs.message` with `tree.flag_info` flag.
 
 <br />
 
@@ -32,20 +32,20 @@ PROCEDURE log_context (
 BEGIN
     FOR c IN (
         SELECT
-            x.namespace || bug.splitter_package ||
-            x.attribute || bug.splitter_values || x.value AS key_value_pair
+            x.namespace || tree.splitter_package ||
+            x.attribute || tree.splitter_values || x.value AS key_value_pair
         FROM session_context x
         WHERE x.namespace   LIKE in_namespace
             AND x.attribute LIKE in_filter
         ORDER BY x.namespace, x.attribute
     ) LOOP
-        payload := payload || c.key_value_pair || bug.splitter_rows;
+        payload := payload || c.key_value_pair || tree.splitter_rows;
     END LOOP;
     --
-    out_log_id := bug.log__ (
+    out_log_id := tree.log__ (
         in_action_name  => 'LOG_CONTEXT',
-        in_flag         => bug.flag_info,
-        in_arguments    => bug.get_arguments(in_namespace, in_filter),
+        in_flag         => tree.flag_info,
+        in_arguments    => tree.get_arguments(in_namespace, in_filter),
         in_message      => payload
     );
 END;
@@ -61,13 +61,13 @@ END;
 ```sql
 PROCEDURE your_procedure AS
 BEGIN
-    bug.log_module();
+    tree.log_module();
 
     -- your code
     NULL;
 
     -- store context values in log
-    bug.log_context (
+    tree.log_context (
         in_namespace    => '%',
         in_filter       => '%'
     );

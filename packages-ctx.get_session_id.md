@@ -1,7 +1,7 @@
-# `ctx.get_session_id`
+# `sess.get_session_id`
 
-Repository spec: [`ctx.get_session_id`](../blob/master/packages/ctx.spec.sql#get_session_id),
-body: [`ctx.get_session_id`](../blob/master/packages/ctx.sql#get_session_id)
+Repository spec: [`sess.get_session_id`](../blob/master/packages/sess.spec.sql#get_session_id),
+body: [`sess.get_session_id`](../blob/master/packages/sess.sql#get_session_id)
 
 <br />
 

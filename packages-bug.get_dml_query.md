@@ -1,7 +1,7 @@
-# `bug.get_dml_query`
+# `tree.get_dml_query`
 
-Repository spec: [`bug.purge_old`](../blob/master/packages/bug.spec.sql#get_dml_query),
-body: [`bug.purge_old`](../blob/master/packages/bug.sql#get_dml_query)
+Repository spec: [`tree.purge_old`](../blob/master/packages/tree.spec.sql#get_dml_query),
+body: [`tree.purge_old`](../blob/master/packages/tree.sql#get_dml_query)
 
 <br />
 
@@ -37,7 +37,7 @@ AS
 BEGIN
     -- prepare cursor for XML conversion and extraction
     OPEN in_cursor FOR
-        'SELECT * FROM ' || bug.dml_tables_owner || '.' || in_table_name || bug.dml_tables_postfix ||
+        'SELECT * FROM ' || tree.dml_tables_owner || '.' || in_table_name || tree.dml_tables_postfix ||
         ' WHERE ora_err_tag$ = ' || in_log_id;
 
     -- build query the way you can run it again manually or run just inner select to view passed values

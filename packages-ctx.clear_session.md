@@ -1,7 +1,7 @@
-# `ctx.clear_session`
+# `sess.clear_session`
 
-Repository spec: [`ctx.clear_session`](../blob/master/packages/ctx.spec.sql#clear_session),
-body: [`ctx.clear_session`](../blob/master/packages/ctx.sql#clear_session)
+Repository spec: [`sess.clear_session`](../blob/master/packages/sess.spec.sql#clear_session),
+body: [`sess.clear_session`](../blob/master/packages/sess.sql#clear_session)
 
 <br />
 
@@ -20,7 +20,7 @@ PROCEDURE clear_session;
 ```sql
 PROCEDURE clear_session AS
 BEGIN
-    DBMS_SESSION.CLEAR_ALL_CONTEXT(ctx.app_namespace);
+    DBMS_SESSION.CLEAR_ALL_CONTEXT(sess.app_namespace);
     DBMS_SESSION.CLEAR_IDENTIFIER();
     --
     DBMS_APPLICATION_INFO.SET_MODULE (

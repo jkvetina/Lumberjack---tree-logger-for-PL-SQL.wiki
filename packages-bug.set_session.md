@@ -1,7 +1,7 @@
-# `bug.set_session`
+# `tree.set_session`
 
-Repository spec: [`bug.set_session`](../blob/master/packages/bug.spec.sql#set_session),
-body: [`bug.set_session`](../blob/master/packages/bug.sql#set_session)
+Repository spec: [`tree.set_session`](../blob/master/packages/tree.spec.sql#set_session),
+body: [`tree.set_session`](../blob/master/packages/tree.sql#set_session)
 
 <br />
 

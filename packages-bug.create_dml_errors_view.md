@@ -1,7 +1,7 @@
-# `bug.create_dml_errors_view`
+# `tree.create_dml_errors_view`
 
-Repository spec: [`bug.purge_old`](../blob/master/packages/bug.spec.sql#create_dml_errors_view),
-body: [`bug.purge_old`](../blob/master/packages/bug.sql#create_dml_errors_view)
+Repository spec: [`tree.purge_old`](../blob/master/packages/tree.spec.sql#create_dml_errors_view),
+body: [`tree.purge_old`](../blob/master/packages/tree.sql#create_dml_errors_view)
 
 <br />
 
@@ -30,7 +30,7 @@ BEGIN
     FOR c IN (
         SELECT table_name, column_name, comments
         FROM user_col_comments
-        WHERE table_name = bug.view_dml_errors
+        WHERE table_name = tree.view_dml_errors
     ) LOOP
         comments(comments.count) :=
             'COMMENT ON COLUMN ' || c.table_name || '.' || c.column_name ||
@@ -39,7 +39,7 @@ BEGIN
 
     -- create header with correct data types
     q_block :=
-        'CREATE OR REPLACE VIEW ' || bug.view_dml_errors || ' (' ||
+        'CREATE OR REPLACE VIEW ' || tree.view_dml_errors || ' (' ||
         '    log_id, action, table_name, table_rowid, dml_rowid, err_message' || CHR(10) ||
         ') AS' || CHR(10) ||
         'SELECT 0, ''-'', ''-'', ''UROWID'', ROWID, ''-''' || CHR(10) ||
@@ -55,10 +55,10 @@ BEGIN
     -- append all existing tables
     FOR c IN (
         SELECT
-            RTRIM(t.table_name, bug.dml_tables_postfix) AS data_table,
+            RTRIM(t.table_name, tree.dml_tables_postfix) AS data_table,
             t.owner || '.' || t.table_name              AS error_table
         FROM all_tables t
-        WHERE t.owner           = bug.dml_tables_owner
+        WHERE t.owner           = tree.dml_tables_owner
             AND t.table_name    LIKE '%' || dml_tables_postfix
         ORDER BY 1
     ) LOOP
@@ -84,7 +84,7 @@ BEGIN
     END LOOP;
 EXCEPTION
 WHEN OTHERS THEN
-    bug.raise_error();
+    tree.raise_error();
 END;
 ```
 </p></details>

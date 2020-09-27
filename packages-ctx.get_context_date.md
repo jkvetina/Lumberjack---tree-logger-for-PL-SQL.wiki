@@ -1,9 +1,9 @@
-# `ctx.get_context_date`
+# `sess.get_context_date`
 
-Repository spec: [`ctx.get_context_date`](../blob/master/packages/ctx.spec.sql#get_context_date),
-body: [`ctx.get_context_date`](../blob/master/packages/ctx.sql#get_context_date)
+Repository spec: [`sess.get_context_date`](../blob/master/packages/sess.spec.sql#get_context_date),
+body: [`sess.get_context_date`](../blob/master/packages/sess.sql#get_context_date)
 
-See [`ctx.set_context`](./packages-ctx.set_context) for examples.
+See [`sess.set_context`](./packages-sess.set_context) for examples.
 
 <br />
 
@@ -30,11 +30,11 @@ FUNCTION get_context_date (
 )
 RETURN DATE AS
 BEGIN
-    RETURN TO_DATE(SYS_CONTEXT(ctx.app_namespace, UPPER(in_name)), ctx.format_date_time);
+    RETURN TO_DATE(SYS_CONTEXT(sess.app_namespace, UPPER(in_name)), sess.format_date_time);
 EXCEPTION
 WHEN OTHERS THEN
     IF in_raise = 'Y' THEN
-        RAISE_APPLICATION_ERROR(bug.app_exception_code, 'GET_CONTEXT_FAILED', TRUE);
+        RAISE_APPLICATION_ERROR(tree.app_exception_code, 'GET_CONTEXT_FAILED', TRUE);
     END IF;
     --
     RETURN NULL;

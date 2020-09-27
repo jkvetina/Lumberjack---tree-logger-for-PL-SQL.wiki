@@ -1,7 +1,7 @@
-# `ctx.get_page_id`
+# `sess.get_page_id`
 
-Repository spec: [`ctx.get_page_id`](../blob/master/packages/ctx.spec.sql#get_page_id),
-body: [`ctx.get_page_id`](../blob/master/packages/ctx.sql#get_page_id)
+Repository spec: [`sess.get_page_id`](../blob/master/packages/sess.spec.sql#get_page_id),
+body: [`sess.get_page_id`](../blob/master/packages/sess.sql#get_page_id)
 
 <br />
 
@@ -26,7 +26,7 @@ BEGIN
         RETURN APEX_APPLICATION.G_FLOW_STEP_ID;
     $ELSE
         RETURN NULL;
-    $END    
+    $END
 END;
 ```
 </p></details>

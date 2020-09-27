@@ -1,11 +1,11 @@
-# `ctx.set_session`
+# `sess.set_session`
 
-Repository spec: [`ctx.set_session`](../blob/master/packages/ctx.spec.sql#set_session),
-body: [`ctx.set_session`](../blob/master/packages/ctx.sql#set_session)
+Repository spec: [`sess.set_session`](../blob/master/packages/sess.spec.sql#set_session),
+body: [`sess.set_session`](../blob/master/packages/sess.sql#set_session)
 
 This is a trusted procedure. There is no user verification. If you set a user_id, it is set.
 
-Current user_id can be retrieved by [`ctx.get_user_id`](./packages-ctx.get_user_id).
+Current user_id can be retrieved by [`sess.get_user_id`](./packages-sess.get_user_id).
 
 <br />
 
@@ -31,28 +31,28 @@ PROCEDURE set_session (
 ) AS
     PRAGMA AUTONOMOUS_TRANSACTION;
 BEGIN
-    ctx.clear_session(in_user_id);
+    sess.clear_session(in_user_id);
 
     -- load previous session
-    ctx.load_session (
+    sess.load_session (
         in_user_id          => in_user_id,
-        in_app_id           => ctx.get_app_id(),
-        in_page_id          => ctx.get_page_id(),
-        in_session_db       => ctx.get_session_db(),
-        in_session_apex     => ctx.get_session_apex(),
+        in_app_id           => sess.get_app_id(),
+        in_page_id          => sess.get_page_id(),
+        in_session_db       => sess.get_session_db(),
+        in_session_apex     => sess.get_session_apex(),
         in_created_at_min   => NULL
     );
 
     -- store new values
-    ctx.update_session();
+    sess.update_session();
     --
-    bug.log_module(in_user_id, in_message);
+    tree.log_module(in_user_id, in_message);
     --
     COMMIT;
 EXCEPTION
 WHEN OTHERS THEN
     ROLLBACK;
-    RAISE_APPLICATION_ERROR(bug.app_exception_code, 'SET_SESSION_FAILED', TRUE);
+    RAISE_APPLICATION_ERROR(tree.app_exception_code, 'SET_SESSION_FAILED', TRUE);
 END;
 ```
 </p></details>
@@ -83,23 +83,23 @@ PROCEDURE set_session (
 ) AS
     PRAGMA AUTONOMOUS_TRANSACTION;
 BEGIN
-    ctx.clear_session(in_user_id);
+    sess.clear_session(in_user_id);
 
     -- load resp. apply passed contexts
     IF in_contexts IS NOT NULL THEN
-        ctx.apply_contexts(in_contexts);
+        sess.apply_contexts(in_contexts);
     END IF;
 
     -- store new values
-    ctx.update_session();
+    sess.update_session();
     --
-    bug.log_module(in_user_id, LENGTH(in_contexts), in_message);
+    tree.log_module(in_user_id, LENGTH(in_contexts), in_message);
     --
     COMMIT;
 EXCEPTION
 WHEN OTHERS THEN
     ROLLBACK;
-    RAISE_APPLICATION_ERROR(bug.app_exception_code, 'SET_SESSION_FAILED', TRUE);
+    RAISE_APPLICATION_ERROR(tree.app_exception_code, 'SET_SESSION_FAILED', TRUE);
 END;
 ```
 </p></details>
@@ -112,17 +112,17 @@ END;
 
 ```sql
 BEGIN
-    bug.log_module();
+    tree.log_module();
 
     -- option a) clear all contexts
-    -- you cant use ctx.update_session without proper user_id
-    ctx.clear_session();
+    -- you cant use sess.update_session without proper user_id
+    sess.clear_session();
 
     -- option b) set user_id and clear all contexts
-    ctx.set_session('JKVETINA', in_contexts => NULL);
+    sess.set_session('JKVETINA', in_contexts => NULL);
 
     -- option c) set user_id and load contexts from previous session
-    ctx.set_session('JKVETINA');
+    sess.set_session('JKVETINA');
 
     -- your code
     NULL;

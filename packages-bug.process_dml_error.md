@@ -1,7 +1,7 @@
-# `bug.process_dml_error`
+# `tree.process_dml_error`
 
-Repository spec: [`bug.purge_old`](../blob/master/packages/bug.spec.sql#process_dml_error),
-body: [`bug.purge_old`](../blob/master/packages/bug.sql#process_dml_error)
+Repository spec: [`tree.purge_old`](../blob/master/packages/tree.spec.sql#process_dml_error),
+body: [`tree.purge_old`](../blob/master/packages/tree.sql#process_dml_error)
 
 <br />
 
@@ -34,9 +34,9 @@ PROCEDURE process_dml_error (
     payload             logs_lobs.payload_clob%TYPE;
     error_id            logs_lobs.log_id%TYPE;
 BEGIN
-    bug.log_module(in_log_id, in_error_table, in_table_name, in_table_rowid, in_action);
+    tree.log_module(in_log_id, in_error_table, in_table_name, in_table_rowid, in_action);
     --
-    payload := bug.get_dml_query (
+    payload := tree.get_dml_query (
         in_log_id       => in_log_id,
         in_table_name   => in_table_name,
         in_table_rowid  => in_table_rowid,
@@ -47,9 +47,9 @@ BEGIN
     FROM logs e
     WHERE e.created_at      >= TRUNC(SYSDATE)
         AND e.log_parent    = in_log_id
-        AND e.flag          = bug.flag_error;
+        AND e.flag          = tree.flag_error;
     --
-    bug.attach_clob (
+    tree.attach_clob (
         in_payload      => payload,
         in_lob_name     => 'DML_ERROR',
         in_log_id       => NVL(error_id, in_log_id)

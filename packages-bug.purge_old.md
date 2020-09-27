@@ -1,7 +1,7 @@
-# `bug.purge_old`
+# `tree.purge_old`
 
-Repository spec: [`bug.purge_old`](../blob/master/packages/bug.spec.sql#purge_old),
-body: [`bug.purge_old`](../blob/master/packages/bug.sql#purge_old)
+Repository spec: [`tree.purge_old`](../blob/master/packages/tree.spec.sql#purge_old),
+body: [`tree.purge_old`](../blob/master/packages/tree.sql#purge_old)
 
 Used to purge old records from `logs` table. Called by [`bug_purge_old`](../wiki/jobs-bug_purge_old) job.
 
@@ -29,14 +29,14 @@ PROCEDURE purge_old (
     count_before    PLS_INTEGER;
     count_after     PLS_INTEGER;
 BEGIN
-    bug.log_module(in_age);
+    tree.log_module(in_age);
 
     -- purge all
     IF in_age < 0 THEN
         EXECUTE IMMEDIATE 'ALTER TABLE logs_lobs DISABLE CONSTRAINT fk_logs_lobs_logs';
         EXECUTE IMMEDIATE 'TRUNCATE TABLE sessions';
         EXECUTE IMMEDIATE 'TRUNCATE TABLE logs_lobs';
-        EXECUTE IMMEDIATE 'TRUNCATE TABLE ' || bug.table_name || ' CASCADE';
+        EXECUTE IMMEDIATE 'TRUNCATE TABLE ' || tree.table_name || ' CASCADE';
         EXECUTE IMMEDIATE 'ALTER TABLE logs_lobs ENABLE CONSTRAINT fk_logs_lobs_logs';
     END IF;
 
@@ -47,22 +47,22 @@ BEGIN
         FROM logs e
         JOIN logs_lobs l
             ON l.log_parent = e.log_id
-        WHERE e.created_at < TRUNC(SYSDATE) - NVL(in_age, bug.table_rows_max_age)
+        WHERE e.created_at < TRUNC(SYSDATE) - NVL(in_age, tree.table_rows_max_age)
     );
     --
     DELETE FROM logs e
-    WHERE e.created_at < TRUNC(SYSDATE) - NVL(in_age, bug.table_rows_max_age);
+    WHERE e.created_at < TRUNC(SYSDATE) - NVL(in_age, tree.table_rows_max_age);
 
     -- purge whole partitions
     FOR c IN (
         SELECT table_name, partition_name, high_value, partition_position
         FROM user_tab_partitions p
-        WHERE p.table_name = bug.table_name
+        WHERE p.table_name = tree.table_name
             AND p.partition_position > 1
             AND p.partition_position < (
-                SELECT MAX(partition_position) - NVL(in_age, bug.table_rows_max_age)
+                SELECT MAX(partition_position) - NVL(in_age, tree.table_rows_max_age)
                 FROM user_tab_partitions
-                WHERE table_name = bug.table_name
+                WHERE table_name = tree.table_name
             )
     ) LOOP
         partition_date := SUBSTR(REPLACE(SUBSTR(c.high_value, 1, 100), 'TIMESTAMP'' '), 1, 10);
@@ -79,7 +79,7 @@ BEGIN
             'SELECT COUNT(*) FROM ' || c.table_name INTO count_after;
         --
         IF in_age >= 0 THEN
-            bug.log_result(c.partition_name, partition_date, count_before - count_after);
+            tree.log_result(c.partition_name, partition_date, count_before - count_after);
         END IF;
     END LOOP;
 

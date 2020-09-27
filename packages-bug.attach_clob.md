@@ -1,10 +1,10 @@
-# `bug.attach_clob`
+# `tree.attach_clob`
 
-Repository spec: [`bug.attach_clob`](../blob/master/packages/bug.spec.sql#attach_clob),
-body: [`bug.attach_clob`](../blob/master/packages/bug.sql#attach_clob)
+Repository spec: [`tree.attach_clob`](../blob/master/packages/tree.spec.sql#attach_clob),
+body: [`tree.attach_clob`](../blob/master/packages/tree.sql#attach_clob)
 
 If you want to investigate large objects you want be able to do that with 4000 chars limit on `logs.message` nor `logs.arguments`.
-For this purposes you can call `bug.attach_clob` with `CLOB` or `XMLTYPE` payload and optional name and it will be attached to your recent `logs.log_id`.
+For this purposes you can call `tree.attach_clob` with `CLOB` or `XMLTYPE` payload and optional name and it will be attached to your recent `logs.log_id`.
 
 <br />
 
@@ -32,7 +32,7 @@ PROCEDURE attach_clob (
 ) AS
     rec                 logs_lobs%ROWTYPE;
 BEGIN
-    bug.log_module(in_log_id, in_lob_name);
+    tree.log_module(in_log_id, in_lob_name);
     --
     rec.log_id          := log_id.NEXTVAL;
     rec.log_parent      := NVL(in_log_id, recent_log_id);
@@ -71,7 +71,7 @@ PROCEDURE attach_clob (
 ) AS
     rec                 logs_lobs%ROWTYPE;
 BEGIN
-    bug.log_module(in_log_id, in_lob_name);
+    tree.log_module(in_log_id, in_lob_name);
     --
     rec.log_id          := log_id.NEXTVAL;
     rec.log_parent      := NVL(in_log_id, recent_log_id);
@@ -93,13 +93,13 @@ END;
 ```sql
 PROCEDURE your_procedure AS
 BEGIN
-    bug.log_module();
+    tree.log_module();
 
     -- your code
     NULL;
 
     -- attaching file to recent log (in this case log_module call)
-    bug.attach_clob (
+    tree.attach_clob (
         in_payload  => XMLTYPE('<root></root>'),    -- your XML
         in_name     => 'FILE_NAME'                  -- optional name
     );

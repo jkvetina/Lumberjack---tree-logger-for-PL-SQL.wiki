@@ -1,9 +1,9 @@
-# `bug.log_error`
+# `tree.log_error`
 
-Repository spec: [`bug.log_error`](../blob/master/packages/bug.spec.sql#log_error),
-body: [`bug.log_error`](../blob/master/packages/bug.sql#log_error)
+Repository spec: [`tree.log_error`](../blob/master/packages/tree.spec.sql#log_error),
+body: [`tree.log_error`](../blob/master/packages/tree.sql#log_error)
 
-This function/procedure is similar to `bug.log_debug` but it uses `bug.flag_error` flag and takes optional `in_action` argument
+This function/procedure is similar to `tree.log_debug` but it uses `tree.flag_error` flag and takes optional `in_action` argument
 which is stored as `logs.action_name` for easier identification when viewing logs.
 
 <br />
@@ -45,10 +45,10 @@ FUNCTION log_error (
 )
 RETURN logs.log_id%TYPE AS
 BEGIN
-    RETURN bug.log__ (
+    RETURN tree.log__ (
         in_action_name  => in_action,
-        in_flag         => bug.flag_error,
-        in_arguments    => bug.get_arguments(in_arg1, in_arg2, in_arg3, in_arg4, in_arg5, in_arg6, in_arg7, in_arg8)
+        in_flag         => tree.flag_error,
+        in_arguments    => tree.get_arguments(in_arg1, in_arg2, in_arg3, in_arg4, in_arg5, in_arg6, in_arg7, in_arg8)
     );
 END;
 ```
@@ -63,13 +63,13 @@ END;
 ```sql
 PROCEDURE your_procedure AS
 BEGIN
-    bug.log_module();
+    tree.log_module();
 
     -- your code
     NULL;
 
     -- log error name/code and up to 8 arguments
-    bug.log_error('ERROR_CODE');
+    tree.log_error('ERROR_CODE');
 END;
 ```
 

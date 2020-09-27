@@ -1,7 +1,7 @@
-# `bug.get_caller_name`
+# `tree.get_caller_name`
 
-Repository spec: [`bug.get_caller_name`](../blob/master/packages/bug.spec.sql#get_caller_name),
-body: [`bug.get_caller_name`](../blob/master/packages/bug.sql#get_caller_name)
+Repository spec: [`tree.get_caller_name`](../blob/master/packages/tree.spec.sql#get_caller_name),
+body: [`tree.get_caller_name`](../blob/master/packages/tree.sql#get_caller_name)
 
 <br />
 
@@ -47,7 +47,7 @@ BEGIN
         END IF;
         --
         RETURN module_name ||
-            CASE WHEN in_attach_line THEN bug.splitter || UTL_CALL_STACK.UNIT_LINE(i) END;
+            CASE WHEN in_attach_line THEN tree.splitter || UTL_CALL_STACK.UNIT_LINE(i) END;
     END LOOP;
     --
     RETURN NULL;

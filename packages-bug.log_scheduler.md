@@ -1,13 +1,13 @@
-# `bug.log_scheduler`
+# `tree.log_scheduler`
 
-Repository spec: [`bug.log_scheduler`](../blob/master/packages/bug.spec.sql#log_scheduler),
-body: [`bug.log_scheduler`](../blob/master/packages/bug.sql#log_scheduler)
+Repository spec: [`tree.log_scheduler`](../blob/master/packages/tree.spec.sql#log_scheduler),
+body: [`tree.log_scheduler`](../blob/master/packages/tree.sql#log_scheduler)
 
-This function/procedure is designed as a replacement of `bug.log_module` call at the start of the job/scheduler.
-It uses `bug.flag_scheduler` flag and loads contexts and user_id from specified `log_id` record so `DBMS_SCHEDULER`
+This function/procedure is designed as a replacement of `tree.log_module` call at the start of the job/scheduler.
+It uses `tree.flag_scheduler` flag and loads contexts and user_id from specified `log_id` record so `DBMS_SCHEDULER`
 can continue within same boundaries as caller and tree is not broken.
 
-To create one time job you can use [`bug.start_scheduler`](./packages-bug.start_scheduler).
+To create one time job you can use [`tree.start_scheduler`](./packages-tree.start_scheduler).
 
 <br />
 
@@ -32,9 +32,9 @@ FUNCTION log_scheduler (
 )
 RETURN logs.log_id%TYPE AS
 BEGIN
-    RETURN bug.log__ (
+    RETURN tree.log__ (
         in_action_name  => 'LOG_SCHEDULER',
-        in_flag         => bug.flag_scheduler,
+        in_flag         => tree.flag_scheduler,
         in_arguments    => in_log_id,
         in_parent_id    => in_log_id
     );
@@ -64,9 +64,9 @@ PROCEDURE log_scheduler (
 ) AS
     out_log_id          logs.log_id%TYPE;
 BEGIN
-    out_log_id := bug.log__ (
+    out_log_id := tree.log__ (
         in_action_name  => 'LOG_SCHEDULER',
-        in_flag         => bug.flag_scheduler,
+        in_flag         => tree.flag_scheduler,
         in_arguments    => in_log_id,
         in_parent_id    => in_log_id
     );
@@ -87,16 +87,16 @@ CREATE OR REPLACE PROCEDURE run_job_something (
     in_log_id       logs.log_id%TYPE
 ) AS
 BEGIN
-    bug.log_scheduler(in_log_id);       -- in jobs use log_scheduler instead of log_module
+    tree.log_scheduler(in_log_id);       -- in jobs use log_scheduler instead of log_module
 
     -- your code
     DBMS_SESSION.SLEEP(10);
     --
-    bug.log_result('DONE');             -- optional
-    bug.update_timer();                 -- optional
+    tree.log_result('DONE');             -- optional
+    tree.update_timer();                 -- optional
 EXCEPTION
 WHEN OTHERS THEN
-    bug.raise_error();
+    tree.raise_error();
 END;
 ```
 
@@ -109,13 +109,13 @@ DECLARE
     job_name    logs.action_name%TYPE   := 'JOB_NAME';
 BEGIN
     -- create log record, return assigned id and pass this to job to use it as parent
-    log_id      := bug.log_module('DEMO', job_name);
+    log_id      := tree.log_module('DEMO', job_name);
     job_name    := job_name || '_' || log_id;
 
     -- set contexts passed to job anonymously
-    ctx.set_user_id('JKVETINA', '');    -- cleanup users contexts
-    ctx.set_context('NAME', 'VALUE');   -- set what you need in job
-    ctx.save_contexts(log_id);          -- store contexts and user_id for job
+    sess.set_user_id('JKVETINA', '');    -- cleanup users contexts
+    sess.set_context('NAME', 'VALUE');   -- set what you need in job
+    sess.save_contexts(log_id);          -- store contexts and user_id for job
 
     -- you may need to commit before starting job
     COMMIT;
@@ -136,8 +136,8 @@ BEGIN
     DBMS_SCHEDULER.ENABLE(job_name);
     COMMIT;
     --
-    bug.update_timer();                         -- optional
-    bug.set_tree_id(bug.get_root_id(log_id));   -- optional to prepare logs_tree view
+    tree.update_timer();                         -- optional
+    tree.set_tree_id(tree.get_root_id(log_id));   -- optional to prepare logs_tree view
 END;
 /
 ```
@@ -158,19 +158,19 @@ LEFT JOIN sessions s
 | LOG_ID | USER_ID | FLAG | MODULE_NAME | LINE | CONTEXTS | SESSION_DB |
 | :----- | :------ | :--- | :---------- | ---: | :------- | ---------: |
 | 200 | JKVETINA | `M` | `__anonymous_block`                    |   6 | NAME=VALUE | 380.65013 |
-| 201 | -        | `X` | &emsp; `CTX.SET_USER_ID`               |  58 |            | 380.65013 |
-| 202 | JKVETINA | `I` | &emsp; &emsp; `CTX.SET_USER_ID`        | 100 |            | 380.65013 |
-| 203 | JKVETINA | `X` | &emsp; `CTX.SAVE_CONTEXTS`             | 418 | NAME=VALUE | 380.65013 |
+| 201 | -        | `X` | &emsp; `SESS.SET_USER_ID`               |  58 |            | 380.65013 |
+| 202 | JKVETINA | `I` | &emsp; &emsp; `SESS.SET_USER_ID`        | 100 |            | 380.65013 |
+| 203 | JKVETINA | `X` | &emsp; `SESS.SAVE_CONTEXTS`             | 418 | NAME=VALUE | 380.65013 |
 | 204 | JKVETINA | `S` | &emsp; `RUN_JOB_SOMETHING`             |   5 | NAME=VALUE | 256.31134 |
-| 205 | -        | `X` | &emsp; &emsp; `CTX.SET_USER_ID`        |   0 |            | 256.31134 |
-| 206 | JKVETINA | `I` | &emsp; &emsp; &emsp; `CTX.SET_USER_ID` |   0 |            | 256.31134 |
+| 205 | -        | `X` | &emsp; &emsp; `SESS.SET_USER_ID`        |   0 |            | 256.31134 |
+| 206 | JKVETINA | `I` | &emsp; &emsp; &emsp; `SESS.SET_USER_ID` |   0 |            | 256.31134 |
 | 207 | JKVETINA | `R` | &emsp; &emsp; `RUN_JOB_SOMETHING`      |  10 | NAME=VALUE | 256.31134 |
 
 <br />
 
 
 
-### Alternative with `bug.start_scheduler`
+### Alternative with `tree.start_scheduler`
 
 ```sql
 DECLARE
@@ -178,26 +178,26 @@ DECLARE
     job_name    logs.action_name%TYPE   := 'JOB_NAME';
 BEGIN
     -- create log record, return assigned id and pass this to job to use it as parent
-    log_id      := bug.log_module('DEMO', job_name);
+    log_id      := tree.log_module('DEMO', job_name);
     job_name    := job_name || '_' || log_id;
 
     -- set contexts passed to job anonymously
-    ctx.set_user_id('JKVETINA', '');        -- cleanup users contexts
-    ctx.set_context('NAME', 'VALUE');       -- set what you need in job
+    sess.set_user_id('JKVETINA', '');        -- cleanup users contexts
+    sess.set_context('NAME', 'VALUE');       -- set what you need in job
 
     -- you may need to commit before starting job
     COMMIT;
 
     -- create and run job
-    bug.start_scheduler (
+    tree.start_scheduler (
         in_job_name     => job_name,
-        in_statement    => 'DBMS_SESSION.SLEEP(10); bug.log_result(''DONE'');',
+        in_statement    => 'DBMS_SESSION.SLEEP(10); tree.log_result(''DONE'');',
         in_comments     => NULL,
         in_priority     => NULL
     );
     --
-    bug.update_timer(log_id);                   -- optional
-    bug.set_tree_id(bug.get_root_id(log_id));   -- optional to prepare logs_tree view
+    tree.update_timer(log_id);                   -- optional
+    tree.set_tree_id(tree.get_root_id(log_id));   -- optional to prepare logs_tree view
 END;
 /
 ```

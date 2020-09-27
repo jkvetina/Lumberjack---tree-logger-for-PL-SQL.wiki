@@ -1,7 +1,7 @@
-# `ctx.get_client_id`
+# `sess.get_client_id`
 
-Repository spec: [`ctx.get_client_id`](../blob/master/packages/ctx.spec.sql#get_client_id),
-body: [`ctx.get_client_id`](../blob/master/packages/ctx.sql#get_client_id)
+Repository spec: [`sess.get_client_id`](../blob/master/packages/sess.spec.sql#get_client_id),
+body: [`sess.get_client_id`](../blob/master/packages/sess.sql#get_client_id)
 
 <br />
 
@@ -27,8 +27,8 @@ FUNCTION get_client_id (
 RETURN VARCHAR2 AS      -- mimic APEX client_id
 BEGIN
     RETURN
-        NVL(in_user_id, ctx.get_user_id()) || ':' ||
-        NVL(ctx.get_session_apex(), SYS_CONTEXT('USERENV', 'SESSIONID'));
+        NVL(in_user_id, sess.get_user_id()) || ':' ||
+        NVL(sess.get_session_apex(), SYS_CONTEXT('USERENV', 'SESSIONID'));
 END;
 ```
 </p></details>

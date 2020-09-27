@@ -1,11 +1,11 @@
-# `ctx.set_contexts`
+# `sess.set_contexts`
 
-Repository spec: [`ctx.set_contexts`](../blob/master/packages/ctx.spec.sql#set_contexts),
-body: [`ctx.set_contexts`](../blob/master/packages/ctx.sql#set_contexts)
+Repository spec: [`sess.set_contexts`](../blob/master/packages/sess.spec.sql#set_contexts),
+body: [`sess.set_contexts`](../blob/master/packages/sess.sql#set_contexts)
 
 This procedure parse input payload and store it in SYS_CONTEXT.
 
-You might want to check also [`ctx.get_contexts`](./packages-ctx.get_contexts) procedure.
+You might want to check also [`sess.get_contexts`](./packages-sess.get_contexts) procedure.
 
 <br />
 
@@ -38,11 +38,11 @@ BEGIN
         FOR c IN (
             SELECT s.attribute
             FROM session_context s
-            WHERE s.namespace       = ctx.app_namespace
-                AND s.attribute     != ctx.app_user_attr            -- user_id has dedicated column
+            WHERE s.namespace       = sess.app_namespace
+                AND s.attribute     != sess.app_user_attr            -- user_id has dedicated column
                 AND s.value         IS NOT NULL
         ) LOOP
-            ctx.set_context (
+            sess.set_context (
                 in_name     => c.attribute
             );
         END LOOP;
@@ -52,13 +52,13 @@ BEGIN
         RETURN;
     END IF;
     --
-    FOR i IN 1 .. REGEXP_COUNT(in_contexts, '[' || ctx.splitter_rows || ']') + 1 LOOP
-        payload_item    := REGEXP_SUBSTR(in_contexts, '[^' || ctx.splitter_rows || ']+', 1, i);
-        payload_name    := RTRIM(SUBSTR(payload_item, 1, INSTR(payload_item, ctx.splitter_values) - 1));
-        payload_value   := SUBSTR(payload_item, INSTR(payload_item, ctx.splitter_values) + 1);
+    FOR i IN 1 .. REGEXP_COUNT(in_contexts, '[' || sess.splitter_rows || ']') + 1 LOOP
+        payload_item    := REGEXP_SUBSTR(in_contexts, '[^' || sess.splitter_rows || ']+', 1, i);
+        payload_name    := RTRIM(SUBSTR(payload_item, 1, INSTR(payload_item, sess.splitter_values) - 1));
+        payload_value   := SUBSTR(payload_item, INSTR(payload_item, sess.splitter_values) + 1);
         --
         IF payload_name IS NOT NULL THEN
-            ctx.set_context (
+            sess.set_context (
                 in_name     => payload_name,
                 in_value    => payload_value
             );
@@ -78,8 +78,8 @@ END;
 DECLARE
     payload         contexts.payload%TYPE;
 BEGIN
-    bug.log_module();
-    ctx.init();
+    tree.log_module();
+    sess.init();
 
     -- get payload
     SELECT c.payload INTO payload
@@ -88,7 +88,7 @@ BEGIN
         AND ROWNUM      = 1;
 
     -- set as current
-    ctx.set_contexts(payload);
+    sess.set_contexts(payload);
 END;
 /
 ```

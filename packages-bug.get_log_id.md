@@ -1,7 +1,7 @@
-# `bug.get_log_id`
+# `tree.get_log_id`
 
-Repository spec: [`bug.get_log_id`](../blob/master/packages/bug.spec.sql#get_log_id),
-body: [`bug.get_log_id`](../blob/master/packages/bug.sql#get_log_id)
+Repository spec: [`tree.get_log_id`](../blob/master/packages/tree.spec.sql#get_log_id),
+body: [`tree.get_log_id`](../blob/master/packages/tree.sql#get_log_id)
 
 <br />
 

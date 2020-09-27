@@ -1,7 +1,7 @@
-# `ctx.load_contexts`
+# `sess.load_contexts`
 
-Repository spec: [`ctx.load_contexts`](../blob/master/packages/ctx.spec.sql#load_contexts),
-body: [`ctx.load_contexts`](../blob/master/packages/ctx.sql#load_contexts)
+Repository spec: [`sess.load_contexts`](../blob/master/packages/sess.spec.sql#load_contexts),
+body: [`sess.load_contexts`](../blob/master/packages/sess.sql#load_contexts)
 
 This procedure retrieves latest payload for requested app/user/session and set it as current.
 
@@ -37,7 +37,7 @@ PROCEDURE load_session (
 ) AS
     rec                 sessions%ROWTYPE;
 BEGIN
-    bug.log_module(in_user_id, in_app_id, in_page_id, in_session_db, in_session_apex, in_created_at_min);
+    tree.log_module(in_user_id, in_app_id, in_page_id, in_session_db, in_session_apex, in_created_at_min);
 
     -- find best session
     SELECT s.* INTO rec
@@ -61,22 +61,22 @@ BEGIN
 
     -- prepare contexts
     IF rec.contexts IS NOT NULL THEN
-        ctx.apply_contexts(rec.contexts);
+        sess.apply_contexts(rec.contexts);
     END IF;
 
     -- prepare APEX items
     $IF $$APEX_INSTALLED $THEN
         IF COALESCE(in_page_id, rec.apex_globals) IS NOT NULL THEN
-            ctx.apply_items(rec.apex_globals);
+            sess.apply_items(rec.apex_globals);
         END IF;
         --
         IF COALESCE(in_page_id, rec.apex_locals) IS NOT NULL THEN
-            ctx.apply_items(rec.apex_locals);
+            sess.apply_items(rec.apex_locals);
         END IF;
     $END
 EXCEPTION
 WHEN NO_DATA_FOUND THEN
-    RAISE_APPLICATION_ERROR(bug.app_exception_code, 'LOAD_SESSION_NOT_FOUND', TRUE);
+    RAISE_APPLICATION_ERROR(tree.app_exception_code, 'LOAD_SESSION_NOT_FOUND', TRUE);
 END;
 ```
 </p></details>
@@ -89,13 +89,13 @@ END;
 
 ```sql
 BEGIN
-    bug.log_module();
-    ctx.init();
+    tree.log_module();
+    sess.init();
 
     -- get latest payload for current app/user and set it as current
-    ctx.load_contexts (
-        in_app_id           => ctx.get_app_id(),
-        in_user_id          => ctx.get_user_id(),
+    sess.load_contexts (
+        in_app_id           => sess.get_app_id(),
+        in_user_id          => sess.get_user_id(),
         in_session_db       => NULL,
         in_session_apex     => NULL
     );

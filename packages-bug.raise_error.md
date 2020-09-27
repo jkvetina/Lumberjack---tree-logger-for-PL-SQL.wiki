@@ -1,11 +1,11 @@
-# `bug.raise_error`
+# `tree.raise_error`
 
-Repository spec: [`bug.raise_error`](../blob/master/packages/bug.spec.sql#raise_error),
-body: [`bug.raise_error`](../blob/master/packages/bug.sql#raise_error)
+Repository spec: [`tree.raise_error`](../blob/master/packages/tree.spec.sql#raise_error),
+body: [`tree.raise_error`](../blob/master/packages/tree.sql#raise_error)
 
 This function/procedure is used when you need to log error
 and raise application exception with `in_action|log_id` as name.\
-`SQL%CODE` defined in `bug.app_exception_code` is used.
+`SQL%CODE` defined in `tree.app_exception_code` is used.
 
 <br />
 
@@ -46,8 +46,8 @@ PROCEDURE raise_error (
     log_id          logs.log_id%TYPE;
     action_name     logs.action_name%TYPE;
 BEGIN
-    action_name     := COALESCE(in_action, bug.get_caller_name(), 'UNEXPECTED_ERROR');
-    log_id          := bug.log_error (
+    action_name     := COALESCE(in_action, tree.get_caller_name(), 'UNEXPECTED_ERROR');
+    log_id          := tree.log_error (
         in_action   => action_name,
         in_arg1     => in_arg1,
         in_arg2     => in_arg2,
@@ -59,11 +59,11 @@ BEGIN
         in_arg8     => in_arg8
     );
     --
-    --RAISE bug.app_exception;
+    --RAISE tree.app_exception;
     -- we could raise this^, but without custom message
     -- so we append same code but with message to current err_stack
     -- and we can intercept this code in calls above
-    RAISE_APPLICATION_ERROR(bug.app_exception_code, action_name || bug.splitter || log_id, TRUE);
+    RAISE_APPLICATION_ERROR(tree.app_exception_code, action_name || tree.splitter || log_id, TRUE);
 END;
 ```
 </p></details>
@@ -77,13 +77,13 @@ END;
 ```sql
 PROCEDURE your_procedure AS
 BEGIN
-    bug.log_module();
+    tree.log_module();
 
     -- your code
     NULL;
 
     -- log error name/code with up to 8 arguments and raise exception
-    bug.raise_error('ERROR_CODE');
+    tree.raise_error('ERROR_CODE');
 END;
 ```
 
@@ -96,15 +96,15 @@ END;
 ```sql
 PROCEDURE your_procedure AS
 BEGIN
-    bug.log_module();
+    tree.log_module();
 
     -- call code with raise_error inside
     BEGIN
-        bug.log_module();
-        bug.raise_error('ERROR_CODE');
+        tree.log_module();
+        tree.raise_error('ERROR_CODE');
     END;
 EXCEPTION
-WHEN bug.app_exception THEN  -- intercept app exception
+WHEN tree.app_exception THEN  -- intercept app exception
     NULL;
     DBMS_OUTPUT.PUT_LINE('ALREADY STORED IN LOG');
 END;

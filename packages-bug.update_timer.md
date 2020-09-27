@@ -1,12 +1,12 @@
-# `bug.update_timer`
+# `tree.update_timer`
 
-Repository spec: [`bug.update_timer`](../blob/master/packages/bug.spec.sql#update_timer),
-body: [`bug.update_timer`](../blob/master/packages/bug.sql#update_timer)
+Repository spec: [`tree.update_timer`](../blob/master/packages/tree.spec.sql#update_timer),
+body: [`tree.update_timer`](../blob/master/packages/tree.sql#update_timer)
 
 This procedure allow you to easily track time spend on `log_module`/`log_action` or any passed `log_id`.
 
 It also stops profilers (`DBMS_PROFILER`, `DBMS_HPROF`) and code coverage (`DBMS_PLSQL_CODE_COVERAGE`)\
-initiated in [`bug.log_module`](./packages-bug.log_module) based on settings in [`logs_setup`](./tables-logs_setup) table.
+initiated in [`tree.log_module`](./packages-tree.log_module) based on settings in [`logs_setup`](./tables-logs_setup) table.
 
 <br />
 
@@ -33,7 +33,7 @@ PROCEDURE update_timer (
     rec                 logs%ROWTYPE;
 BEGIN
     IF in_log_id IS NULL THEN
-        bug.get_caller__ (
+        tree.get_caller__ (
             in_parent_id        => in_log_id,
             out_module_name     => rec.module_name,
             out_module_line     => rec.module_line,
@@ -43,8 +43,8 @@ BEGIN
 
     -- when updating timer for same module which initiated start_profilers
     $IF $$PROFILER_INSTALLED $THEN
-        IF rec.flag != bug.flag_profiler AND rows_profiler.COUNT > 0 AND curr_profiler_id IS NOT NULL THEN
-            bug.stop_profilers(NVL(in_log_id, rec.log_parent));
+        IF rec.flag != tree.flag_profiler AND rows_profiler.COUNT > 0 AND curr_profiler_id IS NOT NULL THEN
+            tree.stop_profilers(NVL(in_log_id, rec.log_parent));
         END IF;
     $END
 
@@ -77,13 +77,13 @@ END;
 ```sql
 PROCEDURE your_procedure AS
 BEGIN
-    bug.log_module();
+    tree.log_module();
 
     -- your code
     NULL;
 
     -- update logs.timer for this module
-    bug.update_timer();
+    tree.update_timer();
 END;
 ```
 
@@ -97,16 +97,16 @@ END;
 PROCEDURE your_procedure AS
     log_id logs.log_id%TYPE;
 BEGIN
-    bug.log_module();
+    tree.log_module();
 
-    -- get log_id before your code (log_module, log_action, log_debug...)
-    log_id := bug.log_debug('STARTING_SOMETHING_LONG');  -- any log_[flag] function
+    -- get log_id before your code (log_module, log_action, log_detree...)
+    log_id := tree.log_debug('STARTING_SOMETHING_LONG');  -- any log_[flag] function
 
     -- run your code
     NULL;
 
     -- update logs.timer for specific log_id
-    bug.update_timer(log_id);
+    tree.update_timer(log_id);
 END;
 ```
 

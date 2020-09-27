@@ -1,9 +1,9 @@
-# `bug.log_userenv`
+# `tree.log_userenv`
 
-Repository spec: [`bug.log_userenv`](../blob/master/packages/bug.spec.sql#log_userenv),
-body: [`bug.log_userenv`](../blob/master/packages/bug.sql#log_userenv)
+Repository spec: [`tree.log_userenv`](../blob/master/packages/tree.spec.sql#log_userenv),
+body: [`tree.log_userenv`](../blob/master/packages/tree.sql#log_userenv)
 
-Store requested context values in `logs.message` with `bug.flag_info` flag.
+Store requested context values in `logs.message` with `tree.flag_info` flag.
 
 <br />
 
@@ -46,7 +46,7 @@ BEGIN
                 'BG_JOB_ID,FG_JOB_ID' AS attributes
             FROM DUAL
         )
-        SELECT c.name || bug.splitter_values || c.value AS key_value_pair
+        SELECT c.name || tree.splitter_values || c.value AS key_value_pair
         FROM (
             SELECT
                 REGEXP_SUBSTR(t.attributes, '[^,]+', 1, LEVEL)                            AS name,
@@ -57,13 +57,13 @@ BEGIN
         WHERE c.name LIKE in_filter
         ORDER BY c.name
     ) LOOP
-        payload := payload || c.key_value_pair || bug.splitter_rows;
+        payload := payload || c.key_value_pair || tree.splitter_rows;
     END LOOP;
     --
-    out_log_id := bug.log__ (
+    out_log_id := tree.log__ (
         in_action_name  => 'LOG_USERENV',
-        in_flag         => bug.flag_info,
-        in_arguments    => bug.get_arguments(in_filter),
+        in_flag         => tree.flag_info,
+        in_arguments    => tree.get_arguments(in_filter),
         in_message      => payload
     );
 END;
@@ -79,13 +79,13 @@ END;
 ```sql
 PROCEDURE your_procedure AS
 BEGIN
-    bug.log_module();
+    tree.log_module();
 
     -- your code
     NULL;
 
     -- store values in log
-    bug.log_userenv (
+    tree.log_userenv (
         in_filter => '%'
     );
 END;

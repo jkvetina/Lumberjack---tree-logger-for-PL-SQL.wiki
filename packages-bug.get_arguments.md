@@ -1,7 +1,7 @@
-# `bug.get_arguments`
+# `tree.get_arguments`
 
-Repository spec: [`bug.get_arguments`](../blob/master/packages/bug.spec.sql#get_arguments),
-body: [`bug.get_arguments`](../blob/master/packages/bug.sql#get_arguments)
+Repository spec: [`tree.get_arguments`](../blob/master/packages/tree.spec.sql#get_arguments),
+body: [`tree.get_arguments`](../blob/master/packages/tree.sql#get_arguments)
 
 <br />
 
@@ -41,14 +41,14 @@ FUNCTION get_arguments (
 RETURN logs.arguments%TYPE AS
 BEGIN
     RETURN SUBSTR(RTRIM(
-        in_arg1 || bug.splitter ||
-        in_arg2 || bug.splitter ||
-        in_arg3 || bug.splitter ||
-        in_arg4 || bug.splitter ||
-        in_arg5 || bug.splitter ||
-        in_arg6 || bug.splitter ||
-        in_arg7 || bug.splitter ||
-        in_arg8, bug.splitter), 1, bug.length_arguments);
+        in_arg1 || tree.splitter ||
+        in_arg2 || tree.splitter ||
+        in_arg3 || tree.splitter ||
+        in_arg4 || tree.splitter ||
+        in_arg5 || tree.splitter ||
+        in_arg6 || tree.splitter ||
+        in_arg7 || tree.splitter ||
+        in_arg8, tree.splitter), 1, tree.length_arguments);
 END;
 ```
 </p></details>

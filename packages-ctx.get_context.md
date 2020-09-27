@@ -1,9 +1,9 @@
-# `ctx.get_context`
+# `sess.get_context`
 
-Repository spec: [`ctx.get_context`](../blob/master/packages/ctx.spec.sql#get_context),
-body: [`ctx.get_context`](../blob/master/packages/ctx.sql#get_context)
+Repository spec: [`sess.get_context`](../blob/master/packages/sess.spec.sql#get_context),
+body: [`sess.get_context`](../blob/master/packages/sess.sql#get_context)
 
-See [`ctx.set_context`](./packages-ctx.set_context) for examples.
+See [`sess.set_context`](./packages-sess.set_context) for examples.
 
 <br />
 
@@ -33,14 +33,14 @@ FUNCTION get_context (
 RETURN VARCHAR2 AS
 BEGIN
     IF in_format IS NOT NULL THEN
-        RETURN TO_CHAR(ctx.get_context_date(UPPER(in_name)), in_format);
+        RETURN TO_CHAR(sess.get_context_date(UPPER(in_name)), in_format);
     END IF;
     --
-    RETURN SYS_CONTEXT(ctx.app_namespace, UPPER(in_name));
+    RETURN SYS_CONTEXT(sess.app_namespace, UPPER(in_name));
 EXCEPTION
 WHEN OTHERS THEN
     IF in_raise = 'Y' THEN
-        RAISE_APPLICATION_ERROR(bug.app_exception_code, 'GET_CONTEXT_FAILED', TRUE);
+        RAISE_APPLICATION_ERROR(tree.app_exception_code, 'GET_CONTEXT_FAILED', TRUE);
     END IF;
     --
     RETURN NULL;

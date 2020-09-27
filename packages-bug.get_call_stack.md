@@ -1,7 +1,7 @@
-# `bug.get_call_stack`
+# `tree.get_call_stack`
 
-Repository spec: [`bug.get_call_stack`](../blob/master/packages/bug.spec.sql#get_call_stack),
-body: [`bug.get_call_stack`](../blob/master/packages/bug.sql#get_call_stack)
+Repository spec: [`tree.get_call_stack`](../blob/master/packages/tree.spec.sql#get_call_stack),
+body: [`tree.get_call_stack`](../blob/master/packages/tree.sql#get_call_stack)
 
 <br />
 
@@ -40,7 +40,7 @@ BEGIN
     out_stack := REGEXP_REPLACE(out_stack, '\s+DBMS_SYS_SQL.EXECUTE(.*)', '');
     out_stack := REGEXP_REPLACE(out_stack, '\s+UT(\.|_[A-Z0-9_]*\.)[A-Z0-9_]+ [[]\d+[]]', '');   -- ut/plsql
     --
-    RETURN SUBSTR(out_stack, 1, bug.length_message);
+    RETURN SUBSTR(out_stack, 1, tree.length_message);
 END;
 ```
 </p></details>

@@ -25,7 +25,7 @@ Description of table for application contexts storage.
 
 #### `sessions.session_id`
 
-`sessions.session_id` is generated via [`session_id`](../blob/master/sequences/session_id.sql) sequence, retrieved by [`ctx.get_session_id`](./packages-ctx.get_session_id).
+`sessions.session_id` is generated via [`session_id`](../blob/master/sequences/session_id.sql) sequence, retrieved by [`sess.get_session_id`](./packages-sess.get_session_id).
 
 <br />
 
@@ -33,7 +33,7 @@ Description of table for application contexts storage.
 
 #### `sessions.user_id`
 
-`contexts.user_id` is your APEX user id or `SYS_CONTEXT` or database user retrieved by [`ctx.get_user_id`](./packages-ctx.get_user_id).
+`contexts.user_id` is your APEX user id or `SYS_CONTEXT` or database user retrieved by [`sess.get_user_id`](./packages-sess.get_user_id).
 
 <br />
 
@@ -41,7 +41,7 @@ Description of table for application contexts storage.
 
 #### `sessions.app_id`
 
-`contexts.app_id` is your APEX application id, if available, retrieved by [`ctx.get_app_id`](./packages-ctx.get_app_id).
+`contexts.app_id` is your APEX application id, if available, retrieved by [`sess.get_app_id`](./packages-sess.get_app_id).
 
 <br />
 
@@ -49,7 +49,7 @@ Description of table for application contexts storage.
 
 #### `sessions.page_id`
 
-`contexts.page_id` is your APEX application page id, if available, retrieved by [`ctx.get_page_id`](./packages-ctx.get_page_id).
+`contexts.page_id` is your APEX application page id, if available, retrieved by [`sess.get_page_id`](./packages-sess.get_page_id).
 
 <br />
 
@@ -65,7 +65,7 @@ Session identifier for both APEX and DB (if available).
 
 #### `sessions.contexts`
 
-Current application context (`ctx.app_namespace`) names and values stored as a string by [`ctx.get_contexts`](./packages-ctx.get_contexts).
+Current application context (`sess.app_namespace`) names and values stored as a string by [`sess.get_contexts`](./packages-sess.get_contexts).
 
 <br />
 
@@ -73,8 +73,8 @@ Current application context (`ctx.app_namespace`) names and values stored as a s
 
 ### Retrieving and storing data
 
-To get all data from `contexts` table for current app/user/session use [`ctx.load_session`](./packages-ctx.load_session).\
-To save/store all current contexts back to the table use [`ctx.update_session`](./packages-ctx.update_session).
+To get all data from `contexts` table for current app/user/session use [`sess.load_session`](./packages-sess.load_session).\
+To save/store all current contexts back to the table use [`sess.update_session`](./packages-sess.update_session).
 
 You may want to check [`ctx`](./packages-ctx) package for more functions.
 
