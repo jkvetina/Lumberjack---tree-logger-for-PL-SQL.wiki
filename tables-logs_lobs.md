@@ -48,8 +48,8 @@ Description of table which holds large objects related to existing `logs` record
 #### `logs_lobs.clob_content`, `logs_lobs.blob_content`
 
 `logs_lobs.clob_content` can be populated via calls to overloaded
-[`bug.attach_clob`](./packages-bug.attach_clob) procedure with `CLOB` or `XMLTYPE` arguments and optional `logs_lobs.lob_name`.
+[`tree.attach_clob`](./packages-tree.attach_clob) procedure with `CLOB` or `XMLTYPE` arguments and optional `logs_lobs.lob_name`.
 
-For binary LOBs use `logs_lobs.blob_content` resp. [`bug.attach_blob`](./packages-bug.attach_blob) procedure.
+For binary LOBs use `logs_lobs.blob_content` resp. [`tree.attach_blob`](./packages-tree.attach_blob) procedure.
 
 <br />

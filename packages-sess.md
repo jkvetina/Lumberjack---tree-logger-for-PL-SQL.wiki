@@ -31,7 +31,7 @@ Best way to start is with [`sessions`](./tables-sessions) table.
 
 
 
-### Getters for `bug` package
+### Getters for `tree` package
 
 | Module name | Type | IN | Lines | Description |
 | :---------- | :--: | -: | ----: | :---------- |

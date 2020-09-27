@@ -17,7 +17,7 @@ Repository: [`logs_modules`](../blob/master/views/logs_modules.sql)
 
 ```sql
 BEGIN
-    DBMS_SNAPSHOT.REFRESH(bug.view_logs_modules);
+    DBMS_SNAPSHOT.REFRESH(tree.view_logs_modules);
 END;
 /
 ```
@@ -57,7 +57,7 @@ END;
 ```sql
 SELECT m.*
 FROM logs_modules m
-WHERE m.object_name = 'BUG';
+WHERE m.object_name = 'TREE';
 ```
 
 | Module Name | Type | Overload | Spec Start | Spec End | Body Start | Body End |

@@ -41,7 +41,7 @@ Module name (package.procedure/function) with `%` as possible wild flag (`LIKE` 
 
 #### `logs_setup.flag`
 
-Flag from `bug` package specification with `%` as possible wild flag (`LIKE` clause).
+Flag from `tree` package specification with `%` as possible wild flag (`LIKE` clause).
 
 <br />
 

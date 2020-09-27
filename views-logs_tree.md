@@ -68,11 +68,11 @@ END;
 ```
 
 
-#### 2) assign latest (or selected) `log_id` via `bug.set_tree_id`
+#### 2) assign latest (or selected) `log_id` via `tree.set_tree_id`
 
 ```sql
 BEGIN
-    bug.set_tree_id(bug.get_root_id());
+    tree.set_tree_id(tree.get_root_id());
 END;
 /
 ```

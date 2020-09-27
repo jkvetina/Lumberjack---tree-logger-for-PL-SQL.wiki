@@ -6,7 +6,7 @@ body: [`tree.log_action`](../blob/master/packages/tree.sql#log_action)
 The function/procedure is especially useful in long modules. You can think about it as an inner `tree.log_module`.\
 It allows you to store passed `in_action` name in `logs.action_name` column with optional 8 arguments.
 
-All following `bug` calls will be linked to this action (`logs.log_parent`) instead of last `tree.log_module` call.
+All following `tree` calls will be linked to this action (`logs.log_parent`) instead of last `tree.log_module` call.
 
 <br />
 
