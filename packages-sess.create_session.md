@@ -14,7 +14,7 @@ Current user_id can be retrieved by [`sess.get_user_id`](./packages-sess.get_use
 #### Signature (1) <!-- desc_spec($this, 1) -->
 
 ```sql
-PROCEDURE set_session (
+PROCEDURE create_session (
     in_user_id          sessions.user_id%TYPE,
     in_message          logs.message%TYPE           := NULL
 );
@@ -25,13 +25,13 @@ PROCEDURE set_session (
 <details><summary>Show code (29 lines)</summary><p>
 
 ```sql
-PROCEDURE set_session (
+PROCEDURE create_session (
     in_user_id          sessions.user_id%TYPE,
     in_message          logs.message%TYPE           := NULL
 ) AS
     PRAGMA AUTONOMOUS_TRANSACTION;
 BEGIN
-    sess.clear_session(in_user_id);
+    sess.init_session(in_user_id);
 
     -- load previous session
     sess.load_session (
@@ -64,7 +64,7 @@ END;
 #### Signature (2) <!-- desc_spec($this, 2) -->
 
 ```sql
-PROCEDURE set_session (
+PROCEDURE create_session (
     in_user_id          sessions.user_id%TYPE,
     in_contexts         sessions.contexts%TYPE,
     in_message          logs.message%TYPE           := NULL
@@ -76,14 +76,14 @@ PROCEDURE set_session (
 <details><summary>Show code (25 lines)</summary><p>
 
 ```sql
-PROCEDURE set_session (
+PROCEDURE create_session (
     in_user_id          sessions.user_id%TYPE,
     in_contexts         sessions.contexts%TYPE,
     in_message          logs.message%TYPE           := NULL
 ) AS
     PRAGMA AUTONOMOUS_TRANSACTION;
 BEGIN
-    sess.clear_session(in_user_id);
+    sess.init_session(in_user_id);
 
     -- load resp. apply passed contexts
     IF in_contexts IS NOT NULL THEN
@@ -111,7 +111,7 @@ END;
 #### Signature (3) <!-- desc_spec($this, 3) -->
 
 ```sql
-PROCEDURE set_session (
+PROCEDURE create_session (
     in_user_id          sessions.user_id%TYPE,
     in_app_id           sessions.app_id%TYPE,
     in_page_id          sessions.user_id%TYPE,
@@ -124,7 +124,7 @@ PROCEDURE set_session (
 <details><summary>Show code (59 lines)</summary><p>
 
 ```sql
-PROCEDURE set_session (
+PROCEDURE create_session (
     in_user_id          sessions.user_id%TYPE,
     in_app_id           sessions.app_id%TYPE,
     in_page_id          sessions.user_id%TYPE,
@@ -132,7 +132,7 @@ PROCEDURE set_session (
 ) AS
     PRAGMA AUTONOMOUS_TRANSACTION;
 BEGIN
-    sess.clear_session(in_user_id);
+    sess.init_session(in_user_id);
 
     $IF $$APEX_INSTALLED $THEN
         -- find and setup workspace

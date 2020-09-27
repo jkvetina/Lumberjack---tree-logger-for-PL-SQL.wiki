@@ -10,7 +10,7 @@ body: [`sess.init_session`](../blob/master/packages/sess.sql#init_session)
 #### Signature (1) <!-- desc_spec($this, 1) -->
 
 ```sql
-PROCEDURE clear_session;
+PROCEDURE init_session;
 ```
 <!-- END -->
 
@@ -18,7 +18,7 @@ PROCEDURE clear_session;
 <details><summary>Show code (12 lines)</summary><p>
 
 ```sql
-PROCEDURE clear_session AS
+PROCEDURE init_session AS
 BEGIN
     DBMS_SESSION.CLEAR_ALL_CONTEXT(sess.app_namespace);
     DBMS_SESSION.CLEAR_IDENTIFIER();
@@ -40,7 +40,7 @@ END;
 #### Signature (2) <!-- desc_spec($this, 2) -->
 
 ```sql
-PROCEDURE clear_session (
+PROCEDURE init_session (
     in_user_id          sessions.user_id%TYPE
 );
 ```
@@ -50,11 +50,11 @@ PROCEDURE clear_session (
 <details><summary>Show code (18 lines)</summary><p>
 
 ```sql
-PROCEDURE clear_session (
+PROCEDURE init_session (
     in_user_id          sessions.user_id%TYPE
 ) AS
 BEGIN
-    sess.clear_session();
+    sess.init_session();
 
     -- set session things
     DBMS_SESSION.SET_IDENTIFIER(in_user_id);                -- USERENV.CLIENT_IDENTIFIER
