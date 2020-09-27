@@ -1,6 +1,6 @@
 # `process_dml_errors_` job
 
-Repository: [`jobs/process_dml_errors_ `](../blob/master/jobs/process_dml_errors_.sql),
+Repository: [`jobs/process_dml_errors_ `](../blob/master/jobs/process_dml_errors_.sql)
 
 <br />
 
