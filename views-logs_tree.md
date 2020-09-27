@@ -9,9 +9,9 @@ CREATE OR REPLACE VIEW logs_tree AS
 SELECT
     e.log_id,
     e.log_parent,
+    e.user_id,
     e.app_id,
     e.page_id,
-    e.user_id,
     e.flag,
     NULLIF(e.action_name, '-')                  AS action_name,
     LPAD(' ', (LEVEL - 1) * 4) || e.module_name AS module_name,
