@@ -10,7 +10,7 @@ body: [`sess.clear_session`](../blob/master/packages/sess.sql#clear_session)
 #### Signature (1) <!-- desc_spec($this, 1) -->
 <!-- END -->
 
-<!-- desc_body($this, 2) -->
+<!-- desc_body($this, 1) -->
 <!-- END -->
 <br />
 
