@@ -1,4 +1,4 @@
-# `logs_modules` view
+# `logs_modules` materialized view
 
 Repository: [`logs_modules`](../blob/master/views/logs_modules.sql)
 
@@ -9,6 +9,10 @@ Repository: [`logs_modules`](../blob/master/views/logs_modules.sql)
 ```
 <!-- END -->
 </p></details>
+<br />
+
+Find package modules (procedures and functions) and their boundaries (start-end lines).
+
 <br />
 
 
