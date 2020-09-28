@@ -77,6 +77,6 @@ Current application context (`sess.app_namespace`) names and values stored as a 
 To get all data from `contexts` table for current app/user/session use [`sess.load_session`](./packages-sess.load_session).\
 To save/store all current contexts back to the table use [`sess.update_session`](./packages-sess.update_session).
 
-You may want to check [`ctx`](./packages-ctx) package for more functions.
+You may want to check [`sess`](./packages-sess) package for more functions.
 
 <br />
