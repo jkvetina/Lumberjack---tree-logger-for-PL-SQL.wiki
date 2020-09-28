@@ -24,8 +24,4 @@
 - [`process_dml_errors_`](./jobs-process_dml_errors_)
 - [`purge_old_logs`](./jobs-purge_old_logs)
 
-#### Guides
-- [Install guide](./guides-install)
-- [Uninstall guide](./guides-uninstall)
-
 <br />
