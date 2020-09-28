@@ -38,9 +38,9 @@
 --
 @./jobs/process_dml_errors_.sql
 @./jobs/purge_old_logs.sql
-```
 
 --
 -- 5. create context
 --
 CREATE CONTEXT APP USING &USER.sess;
+```
