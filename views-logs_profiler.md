@@ -6,18 +6,6 @@ Repository: [`logs_profiler`](../blob/master/views/logs_profiler.sql)
 
 ```sql
 CREATE OR REPLACE VIEW logs_profiler AS
-WITH x AS (
-    SELECT
-        MAX(CASE e.action_name WHEN 'START_PROFILER' THEN TO_NUMBER(e.arguments) END) AS profiler_id,
-        MAX(CASE e.action_name WHEN 'START_COVERAGE' THEN TO_NUMBER(e.arguments) END) AS coverage_id
-    FROM (
-        SELECT e.action_name, e.flag, e.arguments
-        FROM logs e
-        CONNECT BY PRIOR e.log_id   = e.log_parent
-        START WITH e.log_id         = tree.get_tree_id()
-    ) e
-    WHERE e.flag = 'P'  -- tree.flag_profiler
-)
 SELECT
     s.name,
     s.type,
@@ -25,24 +13,21 @@ SELECT
     m.module_name,
     m.module_type,
     m.overload,
-    d.total_occur       AS total_calls,
+    d.total_occur,
     d.total_time,
     d.max_time,
     b.block,
     b.col,
     b.covered,
-    s.text              AS source_line,
-    x.profiler_id,
-    x.coverage_id
-FROM plsql_profiler_units p
-JOIN plsql_profiler_data d
-    ON p.runid          = d.runid
-    AND p.unit_number   = d.unit_number
+    s.text              AS source_line
+FROM plsql_profiler_data d
+JOIN plsql_profiler_units u
+    ON u.runid          = d.runid
+    AND u.unit_number   = d.unit_number
 JOIN user_source s
-    ON s.name           = p.unit_name
-    AND s.type          = p.unit_type
+    ON s.name           = u.unit_name
+    AND s.type          = u.unit_type
     AND s.line          = d.line#
-CROSS JOIN x
 LEFT JOIN logs_modules m
     ON m.package_name   = s.name
     AND s.type          = 'PACKAGE BODY'
@@ -50,13 +35,13 @@ LEFT JOIN logs_modules m
 LEFT JOIN dbmspcc_units c
     ON  c.name          = s.name
     AND c.type          = s.type
-    AND c.run_id        = x.coverage_id
+    AND c.run_id        = tree.get_coverage_id()
 LEFT JOIN dbmspcc_blocks b
     ON  b.run_id        = c.run_id
     AND b.object_id     = c.object_id
     AND b.line          = s.line
-WHERE p.runid           = x.profiler_id
-    AND p.unit_owner    = USER;
+WHERE u.runid           = tree.get_profiler_id()
+    AND u.unit_owner    = USER;
 ```
 <!-- END -->
 </p></details>
@@ -75,15 +60,13 @@ WHERE p.runid           = x.profiler_id
 |  4 | `module_name`                    | VARCHAR2(128)    | Module name |
 |  5 | `module_type`                    | VARCHAR2(18)     | Module type (function/procedure) |
 |  6 | `overload`                       | NUMBER           | Overload ID |
-|  7 | `total_calls`                    | NUMBER           | Number of occurences/calls |
-|  8 | `total_time`                     | NUMBER           | Time spent on module |
+|  7 | `total_occur`                    | NUMBER           | Number of occurences (called lines) |
+|  8 | `total_time`                     | NUMBER           | CPU time spent on module |
 |  9 | `max_time`                       | NUMBER           | Time spent on one iteration |
 | 10 | `block`                          | NUMBER           | Block from coverage |
 | 11 | `col`                            | NUMBER           | Column from source line |
 | 12 | `covered`                        | NUMBER(1)        | Covered flag |
 | 13 | `source_line`                    | VARCHAR2(4000)   | Source line |
-| 14 | `profiler_id`                    | NUMBER           | Profiler ID |
-| 15 | `coverage_id`                    | NUMBER           | Coverage ID |
 <!-- END -->
 <br />
 

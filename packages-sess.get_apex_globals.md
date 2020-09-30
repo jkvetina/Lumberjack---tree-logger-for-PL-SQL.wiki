@@ -16,7 +16,7 @@ RETURN sessions.apex_globals%TYPE;
 <!-- END -->
 
 <!-- SOURCE_CODE -->
-<details><summary>Show code (16 lines)</summary><p>
+<details><summary>Show code (17 lines)</summary><p>
 
 ```sql
 FUNCTION get_apex_globals
@@ -27,10 +27,11 @@ BEGIN
     $IF $$APEX_INSTALLED $THEN
         SELECT
             LISTAGG(t.item_name || sess.splitter_values || APEX_UTIL.GET_SESSION_STATE(t.item_name), sess.splitter_rows)
-                WITHIN GROUP (ORDER BY s.attribute)
+                WITHIN GROUP (ORDER BY t.item_name)
         INTO out_items
         FROM apex_application_items t
-        WHERE t.application_id = sess.get_app_id();
+        WHERE t.application_id = sess.get_app_id()
+            AND APEX_UTIL.GET_SESSION_STATE(t.item_name) IS NOT NULL;
     $END    
     --
     RETURN out_items;

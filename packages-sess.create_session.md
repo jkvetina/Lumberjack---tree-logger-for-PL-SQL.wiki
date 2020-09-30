@@ -22,7 +22,7 @@ PROCEDURE create_session (
 <!-- END -->
 
 <!-- desc_body($this, 1) -->
-<details><summary>Show code (29 lines)</summary><p>
+<details><summary>Show code (36 lines)</summary><p>
 
 ```sql
 PROCEDURE create_session (
@@ -30,23 +30,30 @@ PROCEDURE create_session (
     in_message          logs.message%TYPE           := NULL
 ) AS
     PRAGMA AUTONOMOUS_TRANSACTION;
+    --
+    rec sessions%ROWTYPE;
 BEGIN
     sess.init_session(in_user_id);
 
     -- load previous session
+    rec.app_id          := sess.get_app_id();
+    rec.page_id         := sess.get_page_id();
+    rec.session_db      := sess.get_session_db();
+    rec.session_apex    := sess.get_session_apex();
+    --
     sess.load_session (
         in_user_id          => in_user_id,
-        in_app_id           => sess.get_app_id(),
-        in_page_id          => sess.get_page_id(),
-        in_session_db       => sess.get_session_db(),
-        in_session_apex     => sess.get_session_apex(),
+        in_app_id           => rec.app_id,
+        in_page_id          => rec.page_id,
+        in_session_db       => rec.session_db,
+        in_session_apex     => rec.session_apex,
         in_created_at_min   => NULL
     );
 
     -- store new values
     sess.update_session(in_src => 'C1');
     --
-    tree.log_module(in_user_id, in_message);
+    tree.log_module(in_user_id, in_message, rec.app_id, rec.page_id, rec.session_db, rec.session_apex);
     --
     COMMIT;
 EXCEPTION
@@ -93,7 +100,7 @@ BEGIN
     -- store new values
     sess.update_session(in_src => 'C2');
     --
-    tree.log_module(in_user_id, LENGTH(in_contexts), in_message);
+    tree.log_module(in_user_id, in_message, LENGTH(in_contexts));
     --
     COMMIT;
 EXCEPTION
@@ -175,7 +182,7 @@ BEGIN
     -- store new values
     sess.update_session(in_src => 'C3');
     --
-    tree.log_module(in_user_id, in_app_id, in_page_id, in_message);
+    tree.log_module(in_user_id, in_message, in_app_id, in_page_id);
     --
     COMMIT;
 EXCEPTION

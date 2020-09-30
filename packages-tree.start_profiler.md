@@ -96,7 +96,7 @@ BEGIN
             in_parent_id    => in_log_id
         );
         --
-        curr_profiler_id    := out_log_parent;      -- store current and parent log_id so we can stop profiler later
+        curr_profiler_id    := out_log_id;          -- store current and parent log_id so we can stop profiler later
         parent_profiler_id  := in_log_id;
     $ELSE
         NULL;

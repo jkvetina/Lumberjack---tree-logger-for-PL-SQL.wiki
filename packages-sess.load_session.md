@@ -24,7 +24,7 @@ PROCEDURE load_session (
 <!-- END -->
 
 <!-- SOURCE_CODE -->
-<details><summary>Show code (52 lines)</summary><p>
+<details><summary>Show code (51 lines)</summary><p>
 
 ```sql
 PROCEDURE load_session (
@@ -37,8 +37,6 @@ PROCEDURE load_session (
 ) AS
     rec                 sessions%ROWTYPE;
 BEGIN
-    tree.log_module(in_user_id, in_app_id, in_page_id, in_session_db, in_session_apex, in_created_at_min);
-
     -- find best session
     SELECT s.* INTO rec
     FROM sessions s
@@ -76,7 +74,8 @@ BEGIN
     $END
 EXCEPTION
 WHEN NO_DATA_FOUND THEN
-    tree.log_error('NO_DATA_FOUND');
+    NULL;
+    --tree.log_error('NO_DATA_FOUND');
     --RAISE_APPLICATION_ERROR(tree.app_exception_code, 'LOAD_SESSION_NOT_FOUND', TRUE);
 END;
 ```
