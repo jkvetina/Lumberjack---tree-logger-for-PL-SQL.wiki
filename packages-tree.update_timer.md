@@ -22,7 +22,7 @@ PROCEDURE update_timer (
 <!-- END -->
 
 <!-- SOURCE_CODE -->
-<details><summary>Show code (40 lines)</summary><p>
+<details><summary>Show code (47 lines)</summary><p>
 
 ```sql
 PROCEDURE update_timer (
@@ -41,10 +41,17 @@ BEGIN
         );
     END IF;
 
-    -- when updating timer for same module which initiated start_profilers
+    -- when updating timer for same module which initiated start_profiler
     $IF $$PROFILER_INSTALLED $THEN
-        IF rec.flag != tree.flag_profiler AND rows_profiler.COUNT > 0 AND curr_profiler_id IS NOT NULL THEN
-            tree.stop_profilers(NVL(in_log_id, rec.log_parent));
+        IF rec.flag != tree.flag_profiler
+            AND rows_profiler.COUNT > 0
+            AND curr_profiler_id IS NOT NULL
+            AND (
+                in_log_id           IN (curr_profiler_id, parent_profiler_id)
+                OR rec.log_parent   IN (curr_profiler_id, parent_profiler_id)
+            )
+        THEN
+            tree.stop_profiler(NVL(in_log_id, rec.log_parent));
         END IF;
     $END
 

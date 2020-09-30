@@ -179,7 +179,7 @@ BEGIN
 
     $IF $$PROFILER_INSTALLED $THEN
         IF rec.flag != tree.flag_profiler AND rows_profiler.COUNT > 0 AND curr_profiler_id IS NULL THEN
-            tree.start_profilers(rec);
+            tree.start_profiler(rec);
         END IF;
     $END
     --

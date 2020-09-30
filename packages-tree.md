@@ -25,7 +25,7 @@ Best way to start is with [`logs`](./tables-logs) table.
 | [`log_result`](./packages-tree.log_result)&nbsp;<sup title="Overload"></sup> | F + P | 8 | 18 | Store record in log with `R` flag |
 | [`log_warning`](./packages-tree.log_warning)&nbsp;<sup title="Overload"></sup> | F + P | 9 | 19 | Store record in log with `W` flag; pass `action_name` |
 | [`log_error`](./packages-tree.log_error)&nbsp;<sup title="Overload"></sup> | F + P | 9 | 19 | Store record in log with `E` flag; pass `action_name` |
-| [`raise_error`](./packages-tree.raise_error)&nbsp;<sup title="Overload"></sup> | P | 9 | 33 | Log error and `RAISE` app exception `action_name|log_id`; pass `error_name` for user in action |
+| [`raise_error`](./packages-tree.raise_error)&nbsp;<sup title="Overload"></sup> | P | 9 | 40 | Log error and `RAISE` app exception `action_name|log_id`; pass `error_name` for user in action |
 
 <br />
 
@@ -35,7 +35,7 @@ Best way to start is with [`logs`](./tables-logs) table.
 
 | Module name | Type | IN | Lines | Description |
 | :---------- | :--: | -: | ----: | :---------- |
-| [`update_timer`](./packages-tree.update_timer)&nbsp;<sup title="Overload"></sup> | P | 1 | 40 | Update `logs.timer` for current/requested record |
+| [`update_timer`](./packages-tree.update_timer)&nbsp;<sup title="Overload"></sup> | P | 1 | 47 | Update `logs.timer` for current/requested record |
 | [`log_progress`](./packages-tree.log_progress)&nbsp;<sup title="Overload"></sup> | P | 1 | 69 | Update/track progress for LONGOPS |
 
 <br />
@@ -57,9 +57,9 @@ Best way to start is with [`logs`](./tables-logs) table.
 
 | Module name | Type | IN | Lines | Description |
 | :---------- | :--: | -: | ----: | :---------- |
-| [`attach_clob`](./packages-tree.attach_clob)&nbsp;<sup title="Overload">1</sup> | P | 3 | 17 | Attach `CLOB` to current/requested `log_id` |
-| [`attach_clob`](./packages-tree.attach_clob)&nbsp;<sup title="Overload">2</sup> | P | 3 | 17 | Attach `XML` to current/requested `log_id` |
-| [`attach_blob`](./packages-tree.attach_blob)&nbsp;<sup title="Overload"></sup> | P | 3 | 17 | Attach `BLOB` to current/requested `log_id` |
+| [`attach_clob`](./packages-tree.attach_clob)&nbsp;<sup title="Overload">1</sup> | P | 3 | 19 | Attach `CLOB` to current/requested `log_id` |
+| [`attach_clob`](./packages-tree.attach_clob)&nbsp;<sup title="Overload">2</sup> | P | 3 | 19 | Attach `XML` to current/requested `log_id` |
+| [`attach_blob`](./packages-tree.attach_blob)&nbsp;<sup title="Overload"></sup> | P | 3 | 19 | Attach `BLOB` to current/requested `log_id` |
 
 <br />
 
@@ -112,8 +112,9 @@ Best way to start is with [`logs`](./tables-logs) table.
 
 | Module name | Type | IN | Lines | Description |
 | :---------- | :--: | -: | ----: | :---------- |
-| [`start_profilers`](./packages-tree.start_profilers)&nbsp;<sup title="Overload"></sup> | P | 1 | 38 | Start profilers |
-| [`stop_profilers`](./packages-tree.stop_profilers)&nbsp;<sup title="Overload"></sup> | P | 1 | 21 | Stop running profilers |
+| [`start_profiler`](./packages-tree.start_profiler)&nbsp;<sup title="Overload">1</sup> | P | 1 | 38 | Start profiler (based on trigger in `logs_setup` table) |
+| [`start_profiler`](./packages-tree.start_profiler)&nbsp;<sup title="Overload">2</sup> | P | 1 | 24 | Start profiler manually |
+| [`stop_profiler`](./packages-tree.stop_profiler)&nbsp;<sup title="Overload"></sup> | P | 1 | 27 | Stop running profiler |
 
 <br />
 
