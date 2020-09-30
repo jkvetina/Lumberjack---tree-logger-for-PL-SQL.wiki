@@ -5,7 +5,7 @@ body: [`tree.update_timer`](../blob/master/packages/tree.sql#update_timer)
 
 This procedure allow you to easily track time spend on `log_module`/`log_action` or any passed `log_id`.
 
-It also stops profilers (`DBMS_PROFILER`, `DBMS_HPROF`) and code coverage (`DBMS_PLSQL_CODE_COVERAGE`)\
+It also stops profiler (`DBMS_PROFILER`, `DBMS_HPROF`) and code coverage (`DBMS_PLSQL_CODE_COVERAGE`)\
 initiated in [`tree.log_module`](./packages-tree.log_module) based on settings in [`logs_setup`](./tables-logs_setup) table.
 
 <br />
