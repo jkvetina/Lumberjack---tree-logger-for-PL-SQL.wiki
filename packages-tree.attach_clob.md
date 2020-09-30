@@ -11,9 +11,38 @@ For this purposes you can call `tree.attach_clob` with `CLOB` or `XMLTYPE` paylo
 
 
 #### Signature (1) <!-- desc_spec($this, 1) -->
+
+```sql
+PROCEDURE attach_clob (
+    in_payload          CLOB,
+    in_lob_name         logs_lobs.lob_name%TYPE     := NULL,
+    in_log_id           logs_lobs.log_id%TYPE       := NULL
+);
+```
 <!-- END -->
 
 <!-- desc_body($this, 1) -->
+<details><summary>Show code (17 lines)</summary><p>
+
+```sql
+PROCEDURE attach_clob (
+    in_payload          CLOB,
+    in_lob_name         logs_lobs.lob_name%TYPE     := NULL,
+    in_log_id           logs_lobs.log_id%TYPE       := NULL
+) AS
+    rec                 logs_lobs%ROWTYPE;
+BEGIN
+    tree.log_module(in_log_id, in_lob_name);
+    --
+    rec.log_id          := log_id.NEXTVAL;
+    rec.log_parent      := NVL(in_log_id, recent_log_id);
+    rec.payload_clob    := in_payload;
+    rec.lob_name        := in_lob_name;
+    rec.lob_length      := DBMS_LOB.GETLENGTH(rec.payload_clob);
+    --
+    INSERT INTO logs_lobs VALUES rec;
+END;
+```
 </p></details>
 <!-- END -->
 <br />
@@ -21,9 +50,38 @@ For this purposes you can call `tree.attach_clob` with `CLOB` or `XMLTYPE` paylo
 
 
 #### Signature (2) <!-- desc_spec($this, 2) -->
+
+```sql
+PROCEDURE attach_clob (
+    in_payload          XMLTYPE,
+    in_lob_name         logs_lobs.lob_name%TYPE     := NULL,
+    in_log_id           logs_lobs.log_id%TYPE       := NULL
+);
+```
 <!-- END -->
 
 <!-- desc_body($this, 2) -->
+<details><summary>Show code (17 lines)</summary><p>
+
+```sql
+PROCEDURE attach_clob (
+    in_payload          XMLTYPE,
+    in_lob_name         logs_lobs.lob_name%TYPE     := NULL,
+    in_log_id           logs_lobs.log_id%TYPE       := NULL
+) AS
+    rec                 logs_lobs%ROWTYPE;
+BEGIN
+    tree.log_module(in_log_id, in_lob_name);
+    --
+    rec.log_id          := log_id.NEXTVAL;
+    rec.log_parent      := NVL(in_log_id, recent_log_id);
+    rec.payload_clob    := in_payload.GETCLOBVAL();
+    rec.lob_name        := in_lob_name;
+    rec.lob_length      := DBMS_LOB.GETLENGTH(rec.payload_clob);
+    --
+    INSERT INTO logs_lobs VALUES rec;
+END;
+```
 </p></details>
 <!-- END -->
 <br />
