@@ -1,7 +1,7 @@
-# `tree.start_profilers`
+# `tree.start_profiler`
 
-Repository spec: [`tree.start_profilers`](../blob/master/packages/tree.spec.sql#start_profilers),
-body: [`tree.start_profilers`](../blob/master/packages/tree.sql#start_profilers)
+Repository spec: [`tree.start_profiler`](../blob/master/packages/tree.spec.sql#start_profiler),
+body: [`tree.start_profiler`](../blob/master/packages/tree.sql#start_profiler)
 
 <br />
 
