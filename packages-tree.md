@@ -103,10 +103,6 @@ Best way to start is with [`logs`](./tables-logs) table.
 | [`get_root_id`](./packages-tree.get_root_id)&nbsp;<sup title="Overload"></sup> | F | 1 | 14 | Finds and returns root `log_id` for passed `log_id` |
 | [`get_tree_id`](./packages-tree.get_tree_id)&nbsp;<sup title="Overload"></sup> | F |  | 5 | Returns `log_id` used by `LOGS_TREE` view |
 | [`set_tree_id`](./packages-tree.set_tree_id)&nbsp;<sup title="Overload"></sup> | P | 1 | 6 | Set `log_id` for `LOGS_TREE` view |
-| [`get_profiler_id`](./packages-tree.get_profiler_id)&nbsp;<sup title="Overload"></sup> | F |  | 5 | Returns `log_id` used by `LOGS_PROFILER` view |
-| [`set_profiler_id`](./packages-tree.set_profiler_id)&nbsp;<sup title="Overload"></sup> | P | 1 | 19 | Set `log_id` for `LOGS_PROFILER` view |
-| [`get_coverage_id`](./packages-tree.get_coverage_id)&nbsp;<sup title="Overload"></sup> | F |  | 5 | Returns `log_id` used by `LOGS_PROFILER` view |
-| [`set_coverage_id`](./packages-tree.set_coverage_id)&nbsp;<sup title="Overload"></sup> | P | 1 | 19 | Set `log_id` for `LOGS_PROFILER` view |
 
 <br />
 
@@ -119,6 +115,10 @@ Best way to start is with [`logs`](./tables-logs) table.
 | [`start_profiler`](./packages-tree.start_profiler)&nbsp;<sup title="Overload">1</sup> | P | 1 | 38 | Start profiler (based on trigger in `logs_setup` table) |
 | [`start_profiler`](./packages-tree.start_profiler)&nbsp;<sup title="Overload">2</sup> | P | 1 | 24 | Start profiler manually |
 | [`stop_profiler`](./packages-tree.stop_profiler)&nbsp;<sup title="Overload"></sup> | P | 1 | 27 | Stop running profiler |
+| [`get_profiler_id`](./packages-tree.get_profiler_id)&nbsp;<sup title="Overload"></sup> | F |  | 5 | Returns `log_id` used by `LOGS_PROFILER` view |
+| [`set_profiler_id`](./packages-tree.set_profiler_id)&nbsp;<sup title="Overload"></sup> | P | 1 | 19 | Set `log_id` for `LOGS_PROFILER` view |
+| [`get_coverage_id`](./packages-tree.get_coverage_id)&nbsp;<sup title="Overload"></sup> | F |  | 5 | Returns `log_id` used by `LOGS_PROFILER` view |
+| [`set_coverage_id`](./packages-tree.set_coverage_id)&nbsp;<sup title="Overload"></sup> | P | 1 | 19 | Set `log_id` for `LOGS_PROFILER` view |
 
 <br />
 
