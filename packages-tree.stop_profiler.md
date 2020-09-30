@@ -1,7 +1,7 @@
-# `tree.stop_profilers`
+# `tree.stop_profiler`
 
-Repository spec: [`tree.stop_profilers`](../blob/master/packages/tree.spec.sql#stop_profilers),
-body: [`tree.stop_profilers`](../blob/master/packages/tree.sql#stop_profilers)
+Repository spec: [`tree.stop_profiler`](../blob/master/packages/tree.spec.sql#stop_profiler),
+body: [`tree.stop_profiler`](../blob/master/packages/tree.sql#stop_profiler)
 
 <br />
 
