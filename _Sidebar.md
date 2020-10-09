@@ -7,7 +7,9 @@
 - [`logs_lobs`](./tables-logs_lobs)
 - [`logs_setup`](./tables-logs_setup)
 - [`sessions`](./tables-sessions)
+- [`roles`](./tables-roles)
 - [`users`](./tables-users)
+- [`user_roles`](./tables-user_roles)
 
 #### Views
 - [`logs_tree`](./views-logs_tree)
