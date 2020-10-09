@@ -8,7 +8,7 @@ Description of table for list of users.
 | ID | Column name                    | Data type        | NN  | PK  | FK  | Comment |
 | -: | :----------------------------- | :--------------- | :-: | :-: | :-: | :------ |
 |  1 | `user_id`                        | VARCHAR2(30)     | Y | Y |  | User ID |
-|  2 | `updated_by`                     | VARCHAR2(30)     | Y |  | Y |  |
+|  2 | `updated_by`                     | VARCHAR2(30)     | Y |  | Y | Recent user who updated row |
 |  3 | `updated_at`                     | DATE             | Y |  |  | Timestamp of last update |
 <!-- END -->
 
