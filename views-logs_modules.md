@@ -33,24 +33,24 @@ END;
 #### View description
 
 <!-- TABLE -->
-| ID | Column name                    | Data type        | NN  | Comment |
-| -: | :----------------------------- | :--------------- | :-: | :------ |
-|  1 | `package_name`                   | VARCHAR2(128)    | Y | Package name |
-|  2 | `module_name`                    | VARCHAR2(128)    | Y | Module name |
-|  3 | `module_type`                    | VARCHAR2(18)     | Y | Module type |
-|  4 | `overload`                       | NUMBER           | Y | Overload ID |
-|  5 | `spec_start`                     | NUMBER           | Y | Module start in specification |
-|  6 | `spec_end`                       | NUMBER           | Y | Module end in specification |
-|  7 | `spec_lines`                     | NUMBER           | Y | Lines in specification |
-|  8 | `body_start`                     | NUMBER           | Y | Module start in body |
-|  9 | `body_end`                       | NUMBER           | Y | Module end in body |
-| 10 | `body_lines`                     | NUMBER           | Y | Lines in body |
-| 11 | `private`                        | CHAR(1)          | Y | Flag for private procedures |
-| 12 | `args_in`                        | NUMBER           | Y | Number of IN arguments |
-| 13 | `args_out`                       | NUMBER           | Y | Number of OUT arguments |
-| 14 | `comment_`                       | VARCHAR2(4000)   | Y | Description for package spec |
-| 15 | `group_line`                     | NUMBER           | Y | Group ID for blocks in Wiki |
-| 16 | `f_id`                           | NUMBER           | Y | Overload ID for F/P clone |
+| ID | Column name                    | Data type        | Comment |
+| -: | :----------------------------- | :--------------- | :------ |
+|  1 | `package_name`                   | VARCHAR2(128)    | Package name |
+|  2 | `module_name`                    | VARCHAR2(128)    | Module name |
+|  3 | `module_type`                    | VARCHAR2(18)     | Module type |
+|  4 | `overload`                       | NUMBER           | Overload ID |
+|  5 | `spec_start`                     | NUMBER           | Module start in specification |
+|  6 | `spec_end`                       | NUMBER           | Module end in specification |
+|  7 | `spec_lines`                     | NUMBER           | Lines in specification |
+|  8 | `body_start`                     | NUMBER           | Module start in body |
+|  9 | `body_end`                       | NUMBER           | Module end in body |
+| 10 | `body_lines`                     | NUMBER           | Lines in body |
+| 11 | `private`                        | CHAR(1)          | Flag for private procedures |
+| 12 | `args_in`                        | NUMBER           | Number of IN arguments |
+| 13 | `args_out`                       | NUMBER           | Number of OUT arguments |
+| 14 | `comment_`                       | VARCHAR2(4000)   | Description for package spec |
+| 15 | `group_line`                     | NUMBER           | Group ID for blocks in Wiki |
+| 16 | `f_id`                           | NUMBER           | Overload ID for F/P clone |
 <!-- END -->
 <br />
 
