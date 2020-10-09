@@ -23,7 +23,7 @@ Best way to start is with [`sessions`](./tables-sessions) table.
 | [`init_session`](./packages-sess.init_session)&nbsp;<sup title="Overload">2</sup> | P | 1 | 18 | Initialize session and keep resp. set user_id |
 | [`create_session`](./packages-sess.create_session)&nbsp;<sup title="Overload">1</sup> | P | 2 | 36 | Set user_id and contexts from previous session |
 | [`create_session`](./packages-sess.create_session)&nbsp;<sup title="Overload">2</sup> | P | 3 | 25 | Set user_id and apply contexts from `session` table |
-| [`create_session`](./packages-sess.create_session)&nbsp;<sup title="Overload">3</sup> | P | 4 | 59 | Set user_id and mimic requested APEX page with items |
+| [`create_session`](./packages-sess.create_session)&nbsp;<sup title="Overload">3</sup> | P | 4 | 75 | Set user_id and mimic requested APEX page with items |
 | [`load_session`](./packages-sess.load_session)&nbsp;<sup title="Overload"></sup> | P | 6 | 51 | Load/get contexts from `sessions` table and set them as current |
 | [`update_session`](./packages-sess.update_session)&nbsp;<sup title="Overload"></sup> | P | 2 | 44 | Store current contexts and items to `sessions` and update `logs` table |
 
@@ -36,6 +36,7 @@ Best way to start is with [`sessions`](./tables-sessions) table.
 | Module name | Type | IN | Lines | Description |
 | :---------- | :--: | -: | ----: | :---------- |
 | [`get_user_id`](./packages-sess.get_user_id)&nbsp;<sup title="Overload"></sup> | F |  | 11 | Returns current user id (APEX, SYS_CONTEXT, DB...) |
+| [`get_role_id_status`](./packages-sess.get_role_id_status)&nbsp;<sup title="Overload"></sup> | F | 3 | 19 | Returns `TRUE` if user has passed role |
 | [`get_app_id`](./packages-sess.get_app_id)&nbsp;<sup title="Overload"></sup> | F |  | 9 | Returns APEX application id |
 | [`get_page_id`](./packages-sess.get_page_id)&nbsp;<sup title="Overload"></sup> | F |  | 9 | Returns APEX page id |
 | [`get_session_db`](./packages-sess.get_session_db)&nbsp;<sup title="Overload"></sup> | F |  | 17 | Returns database session id |

@@ -34,7 +34,7 @@ PROCEDURE attach_clob (
     --
     rec                 logs_lobs%ROWTYPE;
 BEGIN
-    rec.log_parent      := NVL(in_log_id, tree.log_module(in_log_id, in_lob_name));
+    rec.log_parent      := COALESCE(in_log_id, tree.log_module(in_log_id, in_lob_name));
     --
     rec.log_id          := log_id.NEXTVAL;
     rec.payload_clob    := in_payload;
@@ -75,7 +75,7 @@ PROCEDURE attach_clob (
     --
     rec                 logs_lobs%ROWTYPE;
 BEGIN
-    rec.log_parent      := NVL(in_log_id, tree.log_module(in_log_id, in_lob_name));
+    rec.log_parent      := COALESCE(in_log_id, tree.log_module(in_log_id, in_lob_name));
     --
     rec.log_id          := log_id.NEXTVAL;
     rec.payload_clob    := in_payload.GETCLOBVAL();

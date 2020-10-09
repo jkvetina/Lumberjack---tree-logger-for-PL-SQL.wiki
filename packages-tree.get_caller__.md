@@ -73,7 +73,7 @@ BEGIN
         IF UTL_CALL_STACK.DYNAMIC_DEPTH >= i + 1 AND in_parent_id IS NULL THEN
             IF (out_module_name LIKE trigger_sess AND next_module = internal_log_fn) THEN
                 out_module_line := 0;
-                out_parent_id   := NVL(recent_log_id, in_log_id);
+                out_parent_id   := COALESCE(recent_log_id, in_log_id);
                 --
                 RETURN;  -- exit procedure
             END IF;
@@ -112,7 +112,7 @@ BEGIN
         EXIT;  -- break, we need just first one
     END LOOP;
     --
-    out_module_line := NVL(out_module_line, 0);
+    out_module_line := COALESCE(out_module_line, 0);
 END;
 ```
 </p></details>

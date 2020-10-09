@@ -13,8 +13,8 @@ This procedure stores current contexts into [`contexts`](./tables-contexts) tabl
 
 ```sql
 PROCEDURE update_session (
-    in_log_id           logs.log_id%TYPE        := NULL,
-    in_src              sessions.src%TYPE       := NULL
+    in_log_id           logs.log_id%TYPE            := NULL,
+    in_src              sessions.src%TYPE           := NULL
 );
 ```
 <!-- END -->
@@ -24,8 +24,8 @@ PROCEDURE update_session (
 
 ```sql
 PROCEDURE update_session (
-    in_log_id           logs.log_id%TYPE        := NULL,
-    in_src              sessions.src%TYPE       := NULL
+    in_log_id           logs.log_id%TYPE            := NULL,
+    in_src              sessions.src%TYPE           := NULL
 )
 AS
     PRAGMA AUTONOMOUS_TRANSACTION;
@@ -39,15 +39,15 @@ BEGIN
     recent_session_id   := rec.session_id;
     --
     rec.user_id         := sess.get_user_id();
-    rec.app_id          := NVL(sess.get_app_id(),        0);
-    rec.page_id         := NVL(sess.get_page_id(),       0);
-    rec.session_db      := NVL(sess.get_session_db(),    0);
-    rec.session_apex    := NVL(sess.get_session_apex(),  0);
+    rec.app_id          := COALESCE(sess.get_app_id(),        0);
+    rec.page_id         := COALESCE(sess.get_page_id(),       0);
+    rec.session_db      := COALESCE(sess.get_session_db(),    0);
+    rec.session_apex    := COALESCE(sess.get_session_apex(),  0);
     rec.contexts        := sess.get_contexts();
     rec.src             := in_src;
     rec.created_at      := SYSTIMESTAMP;
     --
-    IF rec.page_id > 0 THEN
+    IF rec.page_id BETWEEN 1 AND 999 THEN
         rec.apex_globals    := sess.get_apex_globals();
         rec.apex_locals     := sess.get_apex_locals();
     END IF;

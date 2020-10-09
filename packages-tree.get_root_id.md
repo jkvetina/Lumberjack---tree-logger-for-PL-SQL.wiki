@@ -28,10 +28,10 @@ RETURN logs.log_id%TYPE
 AS
     out_log_id      logs.log_id%TYPE;
 BEGIN
-    SELECT MIN(NVL(e.log_parent, e.log_id)) INTO out_log_id
+    SELECT MIN(COALESCE(e.log_parent, e.log_id)) INTO out_log_id
     FROM logs e
     CONNECT BY PRIOR e.log_parent = e.log_id
-    START WITH e.log_id = NVL(in_log_id, recent_log_id);
+    START WITH e.log_id = COALESCE(in_log_id, recent_log_id);
     --
     RETURN out_log_id;
 END;

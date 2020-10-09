@@ -121,25 +121,41 @@ END;
 PROCEDURE create_session (
     in_user_id          sessions.user_id%TYPE,
     in_app_id           sessions.app_id%TYPE,
-    in_page_id          sessions.user_id%TYPE,
+    in_page_id          sessions.page_id%TYPE       := NULL,
     in_message          logs.message%TYPE           := NULL
 );
 ```
 <!-- END -->
 
 <!-- desc_body($this, 3) -->
-<details><summary>Show code (59 lines)</summary><p>
+<details><summary>Show code (75 lines)</summary><p>
 
 ```sql
 PROCEDURE create_session (
     in_user_id          sessions.user_id%TYPE,
     in_app_id           sessions.app_id%TYPE,
-    in_page_id          sessions.user_id%TYPE,
+    in_page_id          sessions.page_id%TYPE       := NULL,
     in_message          logs.message%TYPE           := NULL
 ) AS
     PRAGMA AUTONOMOUS_TRANSACTION;
+    --
+    recent_page_id      sessions.page_id%TYPE := in_page_id;
 BEGIN
     sess.init_session(in_user_id);
+
+    -- find recent page_id
+    IF in_page_id IS NULL THEN
+        BEGIN
+            SELECT MAX(s.page_id) KEEP (DENSE_RANK FIRST ORDER BY s.session_id DESC)
+            INTO recent_page_id
+            FROM sessions s
+            WHERE s.app_id = in_app_id
+                AND s.user_id = in_user_id;
+        EXCEPTION
+        WHEN NO_DATA_FOUND THEN
+            NULL;
+        END;
+    END IF;
 
     $IF $$APEX_INSTALLED $THEN
         -- find and setup workspace
@@ -164,7 +180,7 @@ BEGIN
         -- create APEX session
         APEX_SESSION.CREATE_SESSION (
             p_app_id    => in_app_id,
-            p_page_id   => in_page_id,
+            p_page_id   => recent_page_id,
             p_username  => in_user_id
         );
     $END
@@ -173,7 +189,7 @@ BEGIN
     sess.load_session (
         in_user_id          => in_user_id,
         in_app_id           => in_app_id,
-        in_page_id          => in_page_id,
+        in_page_id          => recent_page_id,
         in_session_db       => NULL,
         in_session_apex     => NULL,
         in_created_at_min   => NULL
@@ -182,7 +198,7 @@ BEGIN
     -- store new values
     sess.update_session(in_src => 'C3');
     --
-    tree.log_module(in_user_id, in_message, in_app_id, in_page_id);
+    tree.log_module(in_user_id, in_message, in_app_id, recent_page_id);
     --
     COMMIT;
 EXCEPTION

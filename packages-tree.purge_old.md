@@ -47,11 +47,11 @@ BEGIN
         FROM logs e
         JOIN logs_lobs l
             ON l.log_parent = e.log_id
-        WHERE e.created_at < TRUNC(SYSDATE) - NVL(in_age, tree.table_rows_max_age)
+        WHERE e.created_at < TRUNC(SYSDATE) - COALESCE(in_age, tree.table_rows_max_age)
     );
     --
     DELETE FROM logs e
-    WHERE e.created_at < TRUNC(SYSDATE) - NVL(in_age, tree.table_rows_max_age);
+    WHERE e.created_at < TRUNC(SYSDATE) - COALESCE(in_age, tree.table_rows_max_age);
 
     -- purge whole partitions
     FOR c IN (
@@ -60,7 +60,7 @@ BEGIN
         WHERE p.table_name = tree.table_name
             AND p.partition_position > 1
             AND p.partition_position < (
-                SELECT MAX(partition_position) - NVL(in_age, tree.table_rows_max_age)
+                SELECT MAX(partition_position) - COALESCE(in_age, tree.table_rows_max_age)
                 FROM user_tab_partitions
                 WHERE table_name = tree.table_name
             )

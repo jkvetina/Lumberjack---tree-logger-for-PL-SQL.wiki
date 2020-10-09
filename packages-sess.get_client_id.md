@@ -11,7 +11,7 @@ body: [`sess.get_client_id`](../blob/master/packages/sess.sql#get_client_id)
 
 ```sql
 FUNCTION get_client_id (
-    in_user_id          sessions.user_id%TYPE := NULL
+    in_user_id          sessions.user_id%TYPE       := NULL
 )
 RETURN VARCHAR2;
 ```
@@ -27,8 +27,8 @@ FUNCTION get_client_id (
 RETURN VARCHAR2 AS      -- mimic APEX client_id
 BEGIN
     RETURN
-        NVL(in_user_id, sess.get_user_id()) || ':' ||
-        NVL(sess.get_session_apex(), SYS_CONTEXT('USERENV', 'SESSIONID'));
+        COALESCE(in_user_id, sess.get_user_id()) || ':' ||
+        COALESCE(sess.get_session_apex(), SYS_CONTEXT('USERENV', 'SESSIONID'));
 END;
 ```
 </p></details>

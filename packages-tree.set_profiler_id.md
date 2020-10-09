@@ -37,7 +37,7 @@ BEGIN
             AND e.action_name   = 'START_PROFILER';
     END IF;
     --
-    recent_profiler_id := NVL(log_id, in_log_id);
+    recent_profiler_id := COALESCE(log_id, in_log_id);
 END;
 ```
 </p></details>

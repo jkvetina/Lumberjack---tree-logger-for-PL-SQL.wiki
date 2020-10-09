@@ -94,14 +94,14 @@ BEGIN
                 ',  -- ' || CASE
                     WHEN c.data_type LIKE '%CHAR%' OR c.data_type = 'RAW' THEN
                         c.data_type ||
-                        DECODE(NVL(c.char_length, 0), 0, '',
+                        DECODE(COALESCE(c.char_length, 0), 0, '',
                             '(' || c.char_length || DECODE(c.char_used, 'C', ' CHAR', '') || ')'
                         )
                     WHEN c.data_type = 'NUMBER' AND c.data_precision = 38 THEN 'INTEGER'
                     WHEN c.data_type = 'NUMBER' THEN
                         c.data_type ||
-                        DECODE(NVL(c.data_precision || c.data_scale, 0), 0, '',
-                            DECODE(NVL(c.data_scale, 0), 0, '(' || c.data_precision || ')',
+                        DECODE(COALESCE(TO_NUMBER(c.data_precision || c.data_scale), 0), 0, '',
+                            DECODE(COALESCE(c.data_scale, 0), 0, '(' || c.data_precision || ')',
                                 '(' || c.data_precision || ',' || c.data_scale || ')'
                             )
                         )

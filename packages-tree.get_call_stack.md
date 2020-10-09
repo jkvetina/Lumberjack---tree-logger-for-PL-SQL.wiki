@@ -16,7 +16,7 @@ RETURN logs.message%TYPE;
 <!-- END -->
 
 <!-- SOURCE_CODE -->
-<details><summary>Show code (23 lines)</summary><p>
+<details><summary>Show code (20 lines)</summary><p>
 
 ```sql
 FUNCTION get_call_stack
@@ -29,16 +29,13 @@ BEGIN
     FOR i IN REVERSE 2 .. UTL_CALL_STACK.DYNAMIC_DEPTH LOOP  -- 2 = ignore this function
         out_module := UTL_CALL_STACK.CONCATENATE_SUBPROGRAM(UTL_CALL_STACK.SUBPROGRAM(i));
         CONTINUE WHEN
-            (out_module = internal_log_fn AND i <= 2)   -- skip target function
-            OR UTL_CALL_STACK.UNIT_LINE(i) IS NULL;     -- skip DML queries
+            UTL_CALL_STACK.OWNER(i) != USER                                 -- different user (APEX)
+            OR UTL_CALL_STACK.UNIT_LINE(i) IS NULL                          -- skip DML queries
+            OR REGEXP_LIKE(out_module, 'UT(\.|_[A-Z0-9_]*\.)[A-Z0-9_]+')    -- skip unit tests
+            OR (out_module = internal_log_fn AND i <= 2);                   -- skip target function
         --
         out_stack := out_stack || out_module || ' [' || UTL_CALL_STACK.UNIT_LINE(i) || ']' || CHR(10);
     END LOOP;
-
-    -- cleanup useless info
-    out_stack := REGEXP_REPLACE(out_stack, '\s+DBMS_SQL.EXECUTE [[]\d+[]]\s+> BLOCK [[]\d+[]]', '');
-    out_stack := REGEXP_REPLACE(out_stack, '\s+DBMS_SYS_SQL.EXECUTE(.*)', '');
-    out_stack := REGEXP_REPLACE(out_stack, '\s+UT(\.|_[A-Z0-9_]*\.)[A-Z0-9_]+ [[]\d+[]]', '');   -- ut/plsql
     --
     RETURN SUBSTR(out_stack, 1, tree.length_message);
 END;

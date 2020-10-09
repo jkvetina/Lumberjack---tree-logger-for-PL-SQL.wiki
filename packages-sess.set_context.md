@@ -14,7 +14,7 @@ For another example see also [`sess.update_contexts`](./packages-sess.update_con
 ```sql
 PROCEDURE set_context (
     in_name     VARCHAR2,
-    in_value    VARCHAR2        := NULL
+    in_value    VARCHAR2    := NULL
 );
 ```
 <!-- END -->
@@ -25,7 +25,7 @@ PROCEDURE set_context (
 ```sql
 PROCEDURE set_context (
     in_name     VARCHAR2,
-    in_value    VARCHAR2        := NULL
+    in_value    VARCHAR2    := NULL
 ) AS
 BEGIN
     IF SYS_CONTEXT(sess.app_namespace, sess.app_user_attr) IS NULL THEN

@@ -37,7 +37,7 @@ BEGIN
             AND e.action_name   = 'START_COVERAGE';
     END IF;
     --
-    recent_coverage_id := NVL(log_id, in_log_id);
+    recent_coverage_id := COALESCE(log_id, in_log_id);
 END;
 ```
 </p></details>

@@ -31,7 +31,7 @@ FUNCTION get_caller_name (
 RETURN logs.module_name%TYPE
 AS
     module_name         logs.module_name%TYPE;
-    offset              PLS_INTEGER                 := NVL(in_offset, 0);
+    offset              PLS_INTEGER                 := COALESCE(in_offset, 0);
 BEGIN
     -- find first caller before this package
     FOR i IN 2 .. UTL_CALL_STACK.DYNAMIC_DEPTH LOOP

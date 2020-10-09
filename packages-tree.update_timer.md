@@ -51,7 +51,7 @@ BEGIN
                 OR rec.log_parent   IN (curr_profiler_id, parent_profiler_id)
             )
         THEN
-            tree.stop_profiler(NVL(in_log_id, rec.log_parent));
+            tree.stop_profiler(COALESCE(in_log_id, rec.log_parent));
         END IF;
     $END
 
@@ -64,7 +64,7 @@ BEGIN
             REGEXP_REPLACE(EXTRACT(SECOND FROM LOCALTIMESTAMP - e.created_at), '^[\.,]', '00,'),
             '^(\d)[\.,]', '0\1,'
         ), 9, '0')
-    WHERE e.log_id = NVL(in_log_id, rec.log_parent);
+    WHERE e.log_id = COALESCE(in_log_id, rec.log_parent);
     --
     COMMIT;
 EXCEPTION

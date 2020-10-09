@@ -32,7 +32,7 @@ BEGIN
     INTO out_payload
     FROM session_context s
     WHERE s.namespace       = sess.app_namespace
-        AND s.attribute     != sess.app_user_attr            -- user_id has dedicated column
+        AND s.attribute     != sess.app_user_attr           -- user_id has dedicated column
         AND s.attribute     NOT LIKE '%\_\_' ESCAPE '\'     -- ignore private contexts
         AND s.value         IS NOT NULL;
     --

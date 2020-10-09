@@ -36,8 +36,8 @@ BEGIN
                 i.item_name                                 AS name,
                 APEX_UTIL.GET_SESSION_STATE(i.item_name)    AS value
             FROM apex_application_page_items i
-            WHERE i.application_id  = NV('APP_ID')
-                AND i.page_id       = NVL(in_page_id, NV('APP_PAGE_ID'))
+            WHERE i.application_id  = sess.get_app_id()
+                AND i.page_id       = COALESCE(in_page_id, sess.get_page_id())
                 AND i.item_name     LIKE in_filter
             ORDER BY i.item_name
         ) LOOP

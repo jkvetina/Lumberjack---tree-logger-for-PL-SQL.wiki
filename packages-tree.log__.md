@@ -26,7 +26,7 @@ ACCESSIBLE BY (
 <!-- END -->
 
 <!-- SOURCE_CODE -->
-<details><summary>Show code (166 lines)</summary><p>
+<details><summary>Show code (152 lines)</summary><p>
 
 ```sql
 FUNCTION log__ (
@@ -85,13 +85,13 @@ BEGIN
     END IF;
 
     -- get user and update session info
-    rec.user_id         := NVL(rec.user_id, sess.get_user_id());
-    rec.flag            := NVL(in_flag, '?');
-    rec.module_line     := NVL(rec.module_line, 0);
+    rec.user_id         := COALESCE(rec.user_id, sess.get_user_id());
+    rec.flag            := COALESCE(in_flag, '?');
+    rec.module_line     := COALESCE(rec.module_line, 0);
     --
     tree.set_session (
         in_module_name  => rec.module_name,
-        in_action_name  => NVL(in_action_name, rec.module_name || tree.splitter || rec.module_line)
+        in_action_name  => COALESCE(in_action_name, rec.module_name || tree.splitter || rec.module_line)
     );
 
     -- override flag for SESS package calls
@@ -106,32 +106,18 @@ BEGIN
 
     -- check whitelist first
     IF NOT whitelisted THEN
-        FOR i IN 1 .. rows_whitelist.COUNT LOOP
-            EXIT WHEN whitelisted;
-            --
-            IF (rec.page_id             = rows_whitelist(i).page_id         OR rows_whitelist(i).page_id        IS NULL)
-                AND (rec.user_id        LIKE rows_whitelist(i).user_id      OR rows_whitelist(i).user_id        IS NULL)
-                AND (rec.module_name    LIKE rows_whitelist(i).module_name  OR rows_whitelist(i).module_name    IS NULL)
-                AND (rec.flag           = rows_whitelist(i).flag            OR rows_whitelist(i).flag           IS NULL)
-            THEN
-                whitelisted := TRUE;
-            END IF;
-        END LOOP;
+        whitelisted := tree.is_listed (
+            in_list => rows_whitelist,
+            in_row  => rec
+        );
     END IF;
 
     -- check blacklist
     IF NOT whitelisted THEN
-        FOR i IN 1 .. rows_blacklist.COUNT LOOP
-            EXIT WHEN blacklisted;
-            --
-            IF (rec.page_id             = rows_blacklist(i).page_id         OR rows_blacklist(i).page_id        IS NULL)
-                AND (rec.user_id        LIKE rows_blacklist(i).user_id      OR rows_blacklist(i).user_id        IS NULL)
-                AND (rec.module_name    LIKE rows_blacklist(i).module_name  OR rows_blacklist(i).module_name    IS NULL)
-                AND (rec.flag           = rows_blacklist(i).flag            OR rows_blacklist(i).flag           IS NULL)
-            THEN
-                blacklisted := TRUE;
-            END IF;
-        END LOOP;
+        blacklisted := tree.is_listed (
+            in_list => rows_blacklist,
+            in_row  => rec
+        );
         --
         IF blacklisted THEN
             RETURN NULL;  -- exit function
@@ -139,8 +125,8 @@ BEGIN
     END IF;
 
     -- prepare record
-    rec.app_id          := NVL(sess.get_app_id(),    0);  -- default to zero to match sessions table
-    rec.page_id         := NVL(sess.get_page_id(),   0);
+    rec.app_id          := COALESCE(sess.get_app_id(),  0);  -- default to zero to match sessions table
+    rec.page_id         := COALESCE(sess.get_page_id(), 0);
     rec.action_name     := SUBSTR(COALESCE(rec.action_name, in_action_name, tree.empty_action), 1, tree.length_action);
     rec.arguments       := SUBSTR(in_arguments, 1, tree.length_arguments);
     rec.message         := SUBSTR(in_message,   1, tree.length_message);  -- may be overwritten later
@@ -154,7 +140,7 @@ BEGIN
 
     -- add error stack if available
     IF SQLCODE != 0 THEN
-        rec.action_name := NVL(NULLIF(rec.action_name, tree.empty_action), 'UNKNOWN_ERROR');
+        rec.action_name := COALESCE(NULLIF(rec.action_name, tree.empty_action), 'UNKNOWN_ERROR');
         rec.message     := SUBSTR(rec.message || tree.get_error_stack(), 1, tree.length_message);
     END IF;
 
@@ -170,7 +156,7 @@ BEGIN
     -- print message to console
     $IF $$OUTPUT_ENABLED $THEN
         DBMS_OUTPUT.PUT_LINE(
-            rec.log_id || ' ^' || NVL(rec.log_parent, 0) || ' [' || rec.flag || ']: ' ||
+            rec.log_id || ' ^' || COALESCE(rec.log_parent, 0) || ' [' || rec.flag || ']: ' ||
             --RPAD(' ', (rec.module_depth - 1) * 2, ' ') ||
             rec.module_name || ' [' || rec.module_line || '] ' || NULLIF(rec.action_name, tree.empty_action) ||
             RTRIM(': ' || SUBSTR(in_arguments, 1, 40), ': ')

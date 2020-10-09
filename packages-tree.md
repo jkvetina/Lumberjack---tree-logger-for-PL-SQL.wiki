@@ -25,7 +25,7 @@ Best way to start is with [`logs`](./tables-logs) table.
 | [`log_result`](./packages-tree.log_result)&nbsp;<sup title="Overload"></sup> | F + P | 8 | 18 | Store record in log with `R` flag |
 | [`log_warning`](./packages-tree.log_warning)&nbsp;<sup title="Overload"></sup> | F + P | 9 | 19 | Store record in log with `W` flag; pass `action_name` |
 | [`log_error`](./packages-tree.log_error)&nbsp;<sup title="Overload"></sup> | F + P | 9 | 19 | Store record in log with `E` flag; pass `action_name` |
-| [`raise_error`](./packages-tree.raise_error)&nbsp;<sup title="Overload"></sup> | P | 9 | 40 | Log error and `RAISE` app exception `action_name|log_id`; pass `error_name` for user in action |
+| [`raise_error`](./packages-tree.raise_error)&nbsp;<sup title="Overload"></sup> | P | 9 | 35 | Log error and `RAISE` app exception `action_name|log_id`; pass `error_name` for user in action |
 
 <br />
 
@@ -112,7 +112,7 @@ Best way to start is with [`logs`](./tables-logs) table.
 
 | Module name | Type | IN | Lines | Description |
 | :---------- | :--: | -: | ----: | :---------- |
-| [`start_profiler`](./packages-tree.start_profiler)&nbsp;<sup title="Overload">1</sup> | P | 1 | 38 | Start profiler (based on trigger in `logs_setup` table) |
+| [`start_profiler`](./packages-tree.start_profiler)&nbsp;<sup title="Overload">1</sup> | P | 1 | 33 | Start profiler (based on trigger in `logs_setup` table) |
 | [`start_profiler`](./packages-tree.start_profiler)&nbsp;<sup title="Overload">2</sup> | P | 1 | 24 | Start profiler manually |
 | [`stop_profiler`](./packages-tree.stop_profiler)&nbsp;<sup title="Overload"></sup> | P | 1 | 27 | Stop running profiler |
 | [`get_profiler_id`](./packages-tree.get_profiler_id)&nbsp;<sup title="Overload"></sup> | F |  | 5 | Returns `log_id` used by `LOGS_PROFILER` view |
@@ -130,7 +130,7 @@ Best way to start is with [`logs`](./tables-logs) table.
 | :---------- | :--: | :-----: | -: | --: | ----: | :---------- |
 | [`get_caller_name`](./packages-tree.get_caller_name)&nbsp;<sup title="Overload"></sup> | F |  | 3 |  | 29 | Returns procedure name which called this function with possible offset |
 | [`get_caller__`](./packages-tree.get_caller__)&nbsp;<sup title="Overload"></sup> | P | Y | 3 | 3 | 85 | Return detailed info about caller |
-| [`get_call_stack`](./packages-tree.get_call_stack)&nbsp;<sup title="Overload"></sup> | F |  |  |  | 23 | Returns clean call stack |
+| [`get_call_stack`](./packages-tree.get_call_stack)&nbsp;<sup title="Overload"></sup> | F |  |  |  | 20 | Returns clean call stack |
 | [`get_error_stack`](./packages-tree.get_error_stack)&nbsp;<sup title="Overload"></sup> | F |  |  |  | 23 | Returns error stack |
 
 <br />
@@ -143,7 +143,8 @@ Best way to start is with [`logs`](./tables-logs) table.
 | :---------- | :--: | :-----: | -: | ----: | :---------- |
 | [`get_arguments`](./packages-tree.get_arguments)&nbsp;<sup title="Overload"></sup> | F |  | 8 | 22 | Returns arguments merged into one string |
 | [`set_session`](./packages-tree.set_session)&nbsp;<sup title="Overload"></sup> | P |  | 2 | 13 | Update `DBMS_SESSION` and `DBMS_APPLICATION_INFO` with current module and action |
-| [`log__`](./packages-tree.log__)&nbsp;<sup title="Overload"></sup> | F | Y | 5 | 166 | Internal function which creates records in logs table; returns assigned `log_id` |
+| [`log__`](./packages-tree.log__)&nbsp;<sup title="Overload"></sup> | F | Y | 5 | 152 | Internal function which creates records in logs table; returns assigned `log_id` |
+| [`is_listed`](./packages-tree.is_listed)&nbsp;<sup title="Overload"></sup> | F |  | 2 | 19 | Check if we log current record or not |
 
 <br />
 

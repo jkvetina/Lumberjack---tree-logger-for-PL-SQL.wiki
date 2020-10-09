@@ -52,7 +52,7 @@ BEGIN
     tree.attach_clob (
         in_payload      => payload,
         in_lob_name     => 'DML_ERROR',
-        in_log_id       => NVL(error_id, in_log_id)
+        in_log_id       => COALESCE(error_id, in_log_id)
     );
 
     -- remove from DML ERR table

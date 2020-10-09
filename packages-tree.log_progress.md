@@ -39,7 +39,7 @@ BEGIN
     );
 
     -- find longops record
-    IF NVL(in_progress, 0) = 0 THEN
+    IF COALESCE(in_progress, 0) = 0 THEN
         -- first visit
         SELECT e.* INTO rec
         FROM logs e
@@ -66,7 +66,7 @@ BEGIN
         op_name         => rec.module_name,     -- 64 chars
         target_desc     => rec.action_name,     -- 32 chars
         context         => rec.log_id,
-        sofar           => NVL(in_progress, 0),
+        sofar           => COALESCE(in_progress, 0),
         totalwork       => 1,                   -- 1 = 100%
         units           => '%'
     );
