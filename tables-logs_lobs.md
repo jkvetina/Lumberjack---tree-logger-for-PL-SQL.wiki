@@ -9,10 +9,10 @@ Description of table which holds large objects related to existing `logs` record
 | -: | :----------------------------- | :--------------- | :-: | :-: | :-: | :------ |
 |  1 | `log_id`                         | NUMBER           | Y | Y |  | ID to have multiple LOBs attached to single row in LOGS |
 |  2 | `log_parent`                     | NUMBER           | Y |  | Y | Referenced log_id in LOBS table |
-|  3 | `lob_name`                       | VARCHAR2(255)    | Y |  |  | Optional name of the object/file |
-|  4 | `lob_length`                     | NUMBER           | Y |  |  | Length in bytes |
-|  5 | `payload_blob`                   | BLOB             | Y |  |  | BLOB payload |
-|  6 | `payload_clob`                   | CLOB             | Y |  |  | CLOB payload |
+|  3 | `lob_name`                       | VARCHAR2(255)    |  |  |  | Optional name of the object/file |
+|  4 | `lob_length`                     | NUMBER           |  |  |  | Length in bytes |
+|  5 | `payload_blob`                   | BLOB             |  |  |  | BLOB payload |
+|  6 | `payload_clob`                   | CLOB             |  |  |  | CLOB payload |
 <!-- END -->
 
 <br />

@@ -8,15 +8,15 @@ Description of table for application contexts storage.
 | ID | Column name                    | Data type        | NN  | PK  | UQ  | FK  | Comment |
 | -: | :----------------------------- | :--------------- | :-: | :-: | :-: | :-: | :------ |
 |  1 | `session_id`                     | NUMBER           | Y | Y |  |  | Session ID used as a reference in `logs.session_id` |
-|  2 | `user_id`                        | VARCHAR2(30)     | Y |  | Y | Y | User ID |
-|  3 | `app_id`                         | NUMBER(4)        | Y |  | Y |  | APEX application ID |
-|  4 | `page_id`                        | NUMBER(6)        | Y |  | Y |  | APEX page ID |
-|  5 | `contexts`                       | VARCHAR2(1000)   | Y |  |  |  | `SYS_CONTEXT` items |
-|  6 | `apex_globals`                   | VARCHAR2(1000)   | Y |  |  |  | APEX global items |
-|  7 | `apex_locals`                    | VARCHAR2(1000)   | Y |  |  |  | APEX local items |
+|  2 | `app_id`                         | NUMBER(4)        | Y |  | Y |  | APEX application ID |
+|  3 | `page_id`                        | NUMBER(6)        | Y |  | Y |  | APEX page ID |
+|  4 | `user_id`                        | VARCHAR2(30)     | Y |  | Y | Y | User ID |
+|  5 | `contexts`                       | VARCHAR2(1000)   |  |  |  |  | `SYS_CONTEXT` items |
+|  6 | `apex_globals`                   | VARCHAR2(1000)   |  |  |  |  | APEX global items |
+|  7 | `apex_locals`                    | VARCHAR2(1000)   |  |  |  |  | APEX local items |
 |  8 | `session_db`                     | NUMBER           | Y |  | Y |  | Database session ID |
 |  9 | `session_apex`                   | NUMBER           | Y |  | Y |  | APEX session ID |
-| 10 | `src`                            | VARCHAR2(2)      | Y |  |  |  | Caller to identify source of creation |
+| 10 | `src`                            | VARCHAR2(2)      |  |  |  |  | Caller to identify source of creation |
 | 11 | `created_at`                     | TIMESTAMP        | Y |  | Y |  | Timestamp of creation |
 <!-- END -->
 
