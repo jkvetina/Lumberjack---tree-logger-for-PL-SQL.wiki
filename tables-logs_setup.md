@@ -18,7 +18,7 @@ Description of table which is used to adjust what is logged and what not.
 <!-- END -->
 
 You can adjust tracking for specific users, flags and/or modules by using blacklisted or whitelisted records.\
-Whitelisted row (`track = "Y"`) precedes blacklisted (`track = "N"`) row and you can use "`%`" as LIKE in SQL.
+Whitelisted row (`track = 'Y'`) precedes blacklisted (`track = 'N'`) row and you can use `%` as LIKE in SQL.
 
 <br />
 
