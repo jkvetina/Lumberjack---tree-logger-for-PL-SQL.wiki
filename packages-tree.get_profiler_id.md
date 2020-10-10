@@ -7,7 +7,7 @@ body: [`tree.get_profiler_id`](../blob/master/packages/tree.sql#get_profiler_id)
 
 
 
-#### Signature (1) <!-- desc_spec($this, 1) -->
+#### Signature <!-- desc_spec($this, 1) -->
 
 ```sql
 FUNCTION get_profiler_id
