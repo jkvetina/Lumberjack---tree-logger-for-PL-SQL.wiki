@@ -13,8 +13,7 @@ Description of table which is used to adjust what is logged and what not.
 |  4 | `role_id`                        | VARCHAR2(30)     |  | Y | Y | Role ID; `NULL` or `%` for any role |
 |  5 | `flag`                           | CHAR(1)          |  | Y |  | Flag to differentiate logs; `NULL` for any flag |
 |  6 | `module_name`                    | VARCHAR2(30)     |  | Y |  | Module name; `NULL` for any module |
-|  7 | `track`                          | CHAR(1)          | Y |  |  | `Y` = track; `N` = dont track; `Y` > `N` |
-|  8 | `profiler`                       | CHAR(1)          | Y |  |  | `Y` = start DBMS_PROFILER |
+|  7 | `is_tracked`                     | CHAR(1)          | Y |  |  | `Y` = track; `N` = dont track; `Y` > `N` |
 <!-- END -->
 
 You can adjust tracking for specific users, flags and/or modules by using blacklisted or whitelisted records.\

@@ -4,31 +4,31 @@ Repository spec: [`tree.attach_blob`](../blob/master/packages/tree.spec.sql#atta
 body: [`tree.attach_blob`](../blob/master/packages/tree.sql#attach_blob)
 
 If you want to investigate large objects you want be able to do that with 4000 chars limit on `logs.message` nor `logs.arguments`.
-For this purposes you can call `tree.attach_blob` with binary payload and optional name and it will be attached to your recent `logs.log_id`.
+For this purposes you can call `tree.attach_blob` with `BLOB` payload and optional name and it will be attached to your recent `logs.log_id`.
 
 <br />
 
 
 
-#### Signature <!-- SIGNATURE -->
+#### Signature <!-- desc_spec($this, 1) -->
 
 ```sql
 PROCEDURE attach_blob (
-    in_payload          BLOB,
-    in_lob_name         logs_lobs.lob_name%TYPE     := NULL,
-    in_log_id           logs_lobs.log_id%TYPE       := NULL
+    in_payload          logs_lobs.payload_blob%TYPE,
+    in_lob_name         logs_lobs.lob_name%TYPE         := NULL,
+    in_log_id           logs_lobs.log_id%TYPE           := NULL
 );
 ```
 <!-- END -->
 
-<!-- SOURCE_CODE -->
+<!-- desc_body($this, 1) -->
 <details><summary>Show code (19 lines)</summary><p>
 
 ```sql
 PROCEDURE attach_blob (
-    in_payload          BLOB,
-    in_lob_name         logs_lobs.lob_name%TYPE     := NULL,
-    in_log_id           logs_lobs.log_id%TYPE       := NULL
+    in_payload          logs_lobs.payload_blob%TYPE,
+    in_lob_name         logs_lobs.lob_name%TYPE         := NULL,
+    in_log_id           logs_lobs.log_id%TYPE           := NULL
 ) AS
     PRAGMA AUTONOMOUS_TRANSACTION;
     --
@@ -63,8 +63,8 @@ BEGIN
 
     -- attaching file to recent log (in this case log_module call)
     tree.attach_blob (
-        in_payload  => NULL,
-        in_name     => 'FILE_NAME'  -- optional name
+        in_payload  => NULL,                        -- your BLOB
+        in_name     => 'FILE_NAME'                  -- optional name
     );
 END;
 ```

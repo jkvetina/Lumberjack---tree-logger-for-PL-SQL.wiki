@@ -13,6 +13,8 @@ Description of table which holds large objects related to existing `logs` record
 |  4 | `lob_length`                     | NUMBER           |  |  |  | Length in bytes |
 |  5 | `payload_blob`                   | BLOB             |  |  |  | BLOB payload |
 |  6 | `payload_clob`                   | CLOB             |  |  |  | CLOB payload |
+|  7 | `payload_xml`                    | XMLTYPE          |  |  |  | XML payload |
+|  8 | `payload_json`                   | CLOB             |  |  |  | JSON payload |
 <!-- END -->
 
 <br />

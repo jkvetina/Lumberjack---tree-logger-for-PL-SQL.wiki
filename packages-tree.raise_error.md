@@ -29,7 +29,7 @@ PROCEDURE raise_error (
 <!-- END -->
 
 <!-- SOURCE_CODE -->
-<details><summary>Show code (33 lines)</summary><p>
+<details><summary>Show code (35 lines)</summary><p>
 
 ```sql
 PROCEDURE raise_error (
@@ -46,6 +46,8 @@ PROCEDURE raise_error (
     log_id          logs.log_id%TYPE;
     action_name     logs.action_name%TYPE;
 BEGIN
+    ROLLBACK;
+    --
     action_name     := COALESCE(in_action, tree.get_caller_name(), 'UNEXPECTED_ERROR');
     log_id          := tree.log_error (
         in_action   => action_name,

@@ -26,7 +26,7 @@ ACCESSIBLE BY (
 <!-- END -->
 
 <!-- SOURCE_CODE -->
-<details><summary>Show code (152 lines)</summary><p>
+<details><summary>Show code (146 lines)</summary><p>
 
 ```sql
 FUNCTION log__ (
@@ -161,12 +161,6 @@ BEGIN
             rec.module_name || ' [' || rec.module_line || '] ' || NULLIF(rec.action_name, tree.empty_action) ||
             RTRIM(': ' || SUBSTR(in_arguments, 1, 40), ': ')
         );
-    $END
-
-    $IF $$PROFILER_INSTALLED $THEN
-        IF rec.flag != tree.flag_profiler AND rows_profiler.COUNT > 0 AND curr_profiler_id IS NULL THEN
-            tree.start_profiler(rec);
-        END IF;
     $END
     --
     RETURN rec.log_id;

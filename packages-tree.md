@@ -35,7 +35,7 @@ Best way to start is with [`logs`](./tables-logs) table.
 
 | Module name | Type | IN | Lines | Description |
 | :---------- | :--: | -: | ----: | :---------- |
-| [`update_timer`](./packages-tree.update_timer)&nbsp;<sup title="Overload"></sup> | P | 1 | 47 | Update `logs.timer` for current/requested record |
+| [`update_timer`](./packages-tree.update_timer)&nbsp;<sup title="Overload"></sup> | P | 1 | 33 | Update `logs.timer` for current/requested record |
 | [`log_progress`](./packages-tree.log_progress)&nbsp;<sup title="Overload"></sup> | P | 1 | 69 | Update/track progress for LONGOPS |
 
 <br />
@@ -57,9 +57,10 @@ Best way to start is with [`logs`](./tables-logs) table.
 
 | Module name | Type | IN | Lines | Description |
 | :---------- | :--: | -: | ----: | :---------- |
-| [`attach_clob`](./packages-tree.attach_clob)&nbsp;<sup title="Overload">1</sup> | P | 3 | 19 | Attach `CLOB` to current/requested `log_id` |
-| [`attach_clob`](./packages-tree.attach_clob)&nbsp;<sup title="Overload">2</sup> | P | 3 | 19 | Attach `XML` to current/requested `log_id` |
 | [`attach_blob`](./packages-tree.attach_blob)&nbsp;<sup title="Overload"></sup> | P | 3 | 19 | Attach `BLOB` to current/requested `log_id` |
+| [`attach_clob`](./packages-tree.attach_clob)&nbsp;<sup title="Overload"></sup> | P | 3 | 19 | Attach `CLOB` to current/requested `log_id` |
+| [`attach_xml`](./packages-tree.attach_xml)&nbsp;<sup title="Overload"></sup> | P | 3 | 19 | Attach `XML` to current/requested `log_id` |
+| [`attach_json`](./packages-tree.attach_json)&nbsp;<sup title="Overload"></sup> | P | 3 | 19 | Attach `JSON` to current/requested `log_id` |
 
 <br />
 
@@ -73,7 +74,7 @@ Best way to start is with [`logs`](./tables-logs) table.
 | [`process_dml_error`](./packages-tree.process_dml_error)&nbsp;<sup title="Overload"></sup> | P | 5 | 36 | Maps existing `DML` errors to proper row in `logs` table |
 | [`drop_dml_tables`](./packages-tree.drop_dml_tables)&nbsp;<sup title="Overload"></sup> | P | 1 | 21 | Drop `DML` error tables matching filter |
 | [`create_dml_tables`](./packages-tree.create_dml_tables)&nbsp;<sup title="Overload"></sup> | P | 1 | 38 | Recreates `DML` error tables matching filter |
-| [`create_dml_errors_view`](./packages-tree.create_dml_errors_view)&nbsp;<sup title="Overload"></sup> | P |  | 68 | Merge all `DML` error tables (`_E$`) into single view |
+| [`create_dml_errors_view`](./packages-tree.create_dml_errors_view)&nbsp;<sup title="Overload"></sup> | P |  | 71 | Merge all `DML` error tables (`_E$`) into single view |
 
 <br />
 
@@ -112,8 +113,7 @@ Best way to start is with [`logs`](./tables-logs) table.
 
 | Module name | Type | IN | Lines | Description |
 | :---------- | :--: | -: | ----: | :---------- |
-| [`start_profiler`](./packages-tree.start_profiler)&nbsp;<sup title="Overload">1</sup> | P | 1 | 33 | Start profiler (based on trigger in `logs_setup` table) |
-| [`start_profiler`](./packages-tree.start_profiler)&nbsp;<sup title="Overload">2</sup> | P | 1 | 24 | Start profiler manually |
+| [`start_profiler`](./packages-tree.start_profiler)&nbsp;<sup title="Overload"></sup> | P | 1 | 23 | Start profiler manually |
 | [`stop_profiler`](./packages-tree.stop_profiler)&nbsp;<sup title="Overload"></sup> | P | 1 | 27 | Stop running profiler |
 | [`get_profiler_id`](./packages-tree.get_profiler_id)&nbsp;<sup title="Overload"></sup> | F |  | 5 | Returns `log_id` used by `LOGS_PROFILER` view |
 | [`set_profiler_id`](./packages-tree.set_profiler_id)&nbsp;<sup title="Overload"></sup> | P | 1 | 19 | Set `log_id` for `LOGS_PROFILER` view |
@@ -143,7 +143,7 @@ Best way to start is with [`logs`](./tables-logs) table.
 | :---------- | :--: | :-----: | -: | ----: | :---------- |
 | [`get_arguments`](./packages-tree.get_arguments)&nbsp;<sup title="Overload"></sup> | F |  | 8 | 22 | Returns arguments merged into one string |
 | [`set_session`](./packages-tree.set_session)&nbsp;<sup title="Overload"></sup> | P |  | 2 | 13 | Update `DBMS_SESSION` and `DBMS_APPLICATION_INFO` with current module and action |
-| [`log__`](./packages-tree.log__)&nbsp;<sup title="Overload"></sup> | F | Y | 5 | 152 | Internal function which creates records in logs table; returns assigned `log_id` |
+| [`log__`](./packages-tree.log__)&nbsp;<sup title="Overload"></sup> | F | Y | 5 | 146 | Internal function which creates records in logs table; returns assigned `log_id` |
 | [`is_listed`](./packages-tree.is_listed)&nbsp;<sup title="Overload"></sup> | F |  | 2 | 19 | Check if we log current record or not |
 
 <br />
