@@ -8,8 +8,7 @@ simple arguments passing and many interesting features.
 
 ### Some features
 
-- automatic scope recognition and tree building; see demo below and [`tree.log_module`](./packages-tree.log_module)
-- simple arguments passing; see demo below and [`tree.log_module`](./packages-tree.log_module)
+- module tracing with simple arguments passing, automatic scope recognition and tree building; see demo below and [`tree.log_module`](./packages-tree.log_module)
 - tracking setup in a table (what, where, who); see [`logs_setup`](./tables-logs_setup) table
 - DML errors linked to proper log record with passed args; see [`logs_dml_errors`](./views-logs_dml_errors) view
 - LOBs linked to proper log record; see [`tree.attach_clob`](./packages-tree.attach_clob) and [`tree.attach_blob`](./packages-tree.attach_blob)
